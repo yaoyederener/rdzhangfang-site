@@ -152,3 +152,4 @@ A10：绝对不会。本站所有工具均为只读查询与本地计算，任�
 ## 八、更新记录
 
 - 2026-12-31：首次发布。核实 Anubis Chain 6714 参数、4 个 Anubis 代币地址、2 个 Polygon 相关地址、官方 RPC 优先级、gLGNS Burn Gateway 规则。
+- https://rdzhangfang.com/en/ — - [Anubis 链 DAI 燃料费与 gLGNS 卖出税记账指南](https://rdzhangfang.com/guide/dai-gas-and-tax/)：区分链上燃料费、DEX 卖出税与 OTC 手续费，按交易流水核对到账差额。

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="燃灯账房">
+  <rect width="64" height="64" rx="10" fill="#f6f1e4"/>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="8" fill="none" stroke="#4a3524" stroke-width="2"/>
+  <path d="M32 10c-7 0-12 5.2-12 11.6 0 4.6 2.6 7.6 4.4 10.2 1.2 1.7 1.6 3 1.6 4.6h12c0-1.6.4-2.9 1.6-4.6 1.8-2.6 4.4-5.6 4.4-10.2C44 15.2 39 10 32 10z" fill="#c0392b"/>
+  <path d="M32 15c-4.2 0-7.4 3.2-7.4 7.2 0 2.9 1.6 4.8 2.7 6.4.8 1.1 1 1.9 1 2.9h7.4c0-1 .2-1.8 1-2.9 1.1-1.6 2.7-3.5 2.7-6.4C39.4 18.2 36.2 15 32 15z" fill="#f6f1e4" opacity=".55"/>
+  <rect x="24" y="38" width="16" height="3" rx="1.5" fill="#4a3524"/>
+  <rect x="26" y="43" width="12" height="3" rx="1.5" fill="#4a3524"/>
+  <path d="M20 50h24" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M32 50v6" stroke="#4a3524" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

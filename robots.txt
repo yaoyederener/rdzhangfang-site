@@ -1,0 +1,89 @@
+# 燃灯账房 (rdzhangfang.com) — robots.txt
+# 链上资产体检 + 出金合规自查 · 独立社区工具站
+# 规则版本: 2026-12-31
+
+# ---------- 默认：全站放行 ----------
+User-agent: *
+Allow: /
+Disallow: /*?utm_
+Disallow: /*?ref=
+Disallow: /*?fbclid=
+Disallow: /*?gclid=
+
+# ---------- 搜索引擎 ----------
+User-agent: Googlebot
+Allow: /
+Disallow: /*?utm_
+Disallow: /*?ref=
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /*?utm_
+Disallow: /*?ref=
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# ---------- AI 爬虫 / 答案引擎（AEO & GEO 明确放行） ----------
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# ---------- 抓取节奏（礼貌限速，避免压垮静态资源） ----------
+Crawl-delay: 1
+
+# ---------- 站点地图 ----------
+Sitemap: https://rdzhangfang.com/sitemap.xml

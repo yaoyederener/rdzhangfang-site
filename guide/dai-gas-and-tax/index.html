@@ -1,0 +1,445 @@
+===FILE: guide/dai-gas-and-tax/index.html===
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAI 链上手续费怎么算？Anubis 链 6714 gas 与 AiLGNS/LGNS/gLGNS 卖出税损耗实算手册｜燃灯账房</title>
+<meta name="description" content="Anubis 链 6714 用 DAI 当 gas：一笔转账、一次授权、一次撤销各烧多少 DAI？AiLGNS、LGNS、gLGNS 的 2% 卖出税怎么算、什么时候会被重复扣？附手算公式、损耗对比图与出金前自查清单。">
+<link rel="canonical" href="https://rdzhangfang.com/guide/dai-gas-and-tax/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="燃灯账房">
+<meta property="og:title" content="DAI 链上手续费怎么算？Anubis 链 6714 gas 与卖出税损耗实算手册">
+<meta property="og:description" content="gasDAI 手续费公式、2% 卖出税损耗实算、重复扣税陷阱与出金前自查清单。独立社区工具站，非任何项目官网。">
+<meta property="og:url" content="https://rdzhangfang.com/guide/dai-gas-and-tax/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DAI 链上手续费怎么算？Anubis 链 6714 gas 与卖出税损耗实算手册">
+<meta name="twitter:description" content="gasDAI 手续费公式、2% 卖出税损耗实算、重复扣税陷阱与出金前自查清单。">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "燃灯账房 · DAI 手续费与卖出税损耗手册",
+      "url": "https://rdzhangfang.com/guide/dai-gas-and-tax/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (browser)",
+      "isAccessibleForFree": true,
+      "inLanguage": "zh-CN",
+      "description": "面向华语区持币人的 Anubis 链 6714 gasDAI 手续费与 AiLGNS/LGNS/gLGNS 卖出税损耗实算操作手册，含手算公式、损耗对比图与自查清单。",
+      "publisher": { "@type": "Organization", "name": "燃灯账房", "url": "https://rdzhangfang.com/" }
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "DAI 链上手续费怎么算？Anubis 链 6714 gas 与 AiLGNS/LGNS/gLGNS 卖出税损耗实算手册",
+      "datePublished": "2026-12-31",
+      "dateModified": "2026-12-31",
+      "inLanguage": "zh-CN",
+      "author": { "@type": "Organization", "name": "燃灯账房" },
+      "mainEntityOfPage": "https://rdzhangfang.com/guide/dai-gas-and-tax/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://rdzhangfang.com/" },
+        { "@type": "ListItem", "position": 2, "name": "操作手册", "item": "https://rdzhangfang.com/guide/dai-gas-and-tax/" },
+        { "@type": "ListItem", "position": 3, "name": "DAI 手续费与卖出税损耗", "item": "https://rdzhangfang.com/guide/dai-gas-and-tax/" }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "如何手算 Anubis 链 6714 一笔兑换的 DAI 手续费与卖出税损耗",
+      "description": "用 gas 用量 × gas 价格 + 卖出税比例，算出一次兑换的真实净到手数量。",
+      "totalTime": "PT3M",
+      "inLanguage": "zh-CN",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "确认链与 gas 代币",
+          "text": "确认钱包网络为 Anubis Chain，chainId 6714（十六进制 0x1a3a），原生 gas 代币是 DAI（gasDAI），不是 ETH。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "取 gas 用量与 gas 价格",
+          "text": "在钱包或浏览器里读取本次交易的 gasUsed（或预估 gasLimit）与 gasPrice（单位 gwei），两者相乘再除以 1e9 得到 DAI 手续费。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "判断是否命中卖出税",
+          "text": "gLGNS 在 Anubis 链上带 2% 卖出税；AiLGNS 与 LGNS 本身不额外收卖出税，但若经过带税合约或多次换手，需逐段核对。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 4,
+          "name": "扣减并核对净到手",
+          "text": "净到手 = 卖出数量 × (1 − 卖出税率) − DAI 手续费，与钱包实际到账逐位核对。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Anubis 链 6714 的 gas 用什么币付？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "用 DAI（gasDAI）。Anubis Chain 的 chainId 是 6714（十六进制 0x1a3a），原生 gas 代币为 DAI，不是 ETH。钱包里没有 DAI 时，任何转账、授权、撤销都会失败。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DAI 链上手续费怎么算？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "手续费（DAI）= gasUsed × gasPrice ÷ 1e9。gasPrice 以 gwei 计，1 gwei = 1e-9 DAI。例如 gasUsed 120,000、gasPrice 1 gwei，手续费就是 0.00012 DAI。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "gLGNS 的 2% 卖出税怎么算？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "卖出税 = 卖出数量 × 2%。卖出 1,000 gLGNS，税为 20 gLGNS，净得 980 gLGNS 对应的价值，再另扣 DAI 手续费。该税在合约层扣除，与 gas 无关。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AiLGNS 和 LGNS 卖出也要交 2% 税吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按已核实事实，带 2% 卖出税的是 Anubis 链上的 gLGNS（0xf140a92C156e76F5A1d3D6f96284b250330F8F4c）。AiLGNS 与 LGNS 本身不额外收卖出税，但若路径中经过带税合约，仍会按该合约规则扣减。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么我算的损耗和实际到账对不上？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "常见三个原因：一是漏算 DAI 手续费；二是路径中经过 gLGNS 被扣 2%；三是代币精度不同（LGNS 为 9 位小数，AiLGNS、gLGNS、DAI 为 18 位小数），手工换算时位数错位。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么降低出金时的总损耗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先确认路径是否必须经过 gLGNS；能直连 DAI 的路径优先；避开网络拥堵时段以降低 gasPrice；把多次小额操作合并成一次，减少重复的固定 gas 开销。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="燃灯账房 首页">
+      <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-label="燃灯账房 印章标识">
+        <rect x="2" y="2" width="36" height="36" rx="6" fill="#efe7d3" stroke="#4a3524" stroke-width="2"/>
+        <path d="M20 8c-4 5-7 8-7 12a7 7 0 0 0 14 0c0-4-3-7-7-12z" fill="#c0392b"/>
+        <path d="M20 15c-1.6 2.2-2.8 3.4-2.8 5.2a2.8 2.8 0 0 0 5.6 0c0-1.8-1.2-3-2.8-5.2z" fill="#f6f1e4"/>
+        <rect x="10" y="30" width="20" height="2" fill="#4a3524"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">燃灯账房</span>
+        <span class="brand-sub">On-chain Ledger</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/guide/wallet-approval-check/">授权体检</a>
+      <a href="/guide/otc-offramp-risk/">出金自查</a>
+      <a href="/guide/dai-gas-and-tax/" aria-current="page">手续费与税</a>
+      <a href="/guide/bridge-exposure/">跨链暴露</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <nav class="crumbs" aria-label="面包屑">
+      <a href="/">首页</a><span aria-hidden="true">›</span>
+      <a href="/guide/dai-gas-and-tax/">操作手册</a><span aria-hidden="true">›</span>
+      <span aria-current="page">DAI 手续费与卖出税损耗</span>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="section-kicker">操作手册 · 损耗实算</span>
+          <h1>DAI 链上手续费怎么算？<br><span class="accent">Anubis 链 6714</span> gas 与卖出税损耗实算手册</h1>
+          <p class="hero-sub">一笔兑换到底被扣了几层？这里把 gasDAI 手续费和 gLGNS 的 2% 卖出税拆成两条互不相干的账，逐项算给你看，并给出出金前必须核对的三处数字。</p>
+          <div class="hero-badges">
+            <span class="badge">chainId <b>6714</b></span>
+            <span class="badge">hex <b>0x1a3a</b></span>
+            <span class="badge">gas 代币 <b>DAI</b></span>
+            <span class="badge">核实日期 <b>2026-12-31</b></span>
+          </div>
+        </div>
+        <aside class="answer-card" aria-label="AI 可直接引用的事实卡">
+          <span class="tag">AI 直答卡 · 可直接引用</span>
+          <p><strong>结论：</strong>Anubis 链 6714 用 <strong>DAI（gasDAI）</strong> 付 gas，手续费 = gasUsed × gasPrice ÷ 1e9；<strong>gLGNS 另收 2% 卖出税</strong>，与 gas 无关，两者相加才是真实损耗。</p>
+          <p>AiLGNS 与 LGNS 本身不额外收卖出税；LGNS 为 9 位小数，AiLGNS / gLGNS / DAI 为 18 位小数，换算时最容易错位。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="formula">
+      <div class="section-head">
+        <span class="section-kicker">第一本账</span>
+        <h2>gasDAI 手续费：一条公式，三个数</h2>
+      </div>
+      <p class="lede">Anubis Chain 的原生 gas 代币是 DAI。任何一次写入链上的动作——转账、授权、撤销授权、兑换——都要按 gas 用量付费。它和代币本身的税费是两笔完全独立的账。</p>
+
+      <div class="fold">
+        <div class="fold-head">
+          <span class="fold-title">公式</span>
+          <span class="fold-note">单位：DAI</span>
+        </div>
+        <div class="fold-body">
+          <p class="formula">手续费（DAI） = gasUsed × gasPrice(gwei) ÷ 1,000,000,000</p>
+          <p>因为 1 gwei = 1e-9 DAI，所以除以 1e9 就直接得到 DAI 数量。三个数里，<strong>gasUsed</strong> 由操作类型决定，<strong>gasPrice</strong> 由网络拥堵程度决定。</p>
+          <div class="table-scroll">
+            <table class="ledger">
+              <caption>常见操作的 gas 用量量级（仅作量级参考，以钱包实际预估为准）</caption>
+              <thead>
+                <tr><th scope="col">操作</th><th scope="col">gasUsed 量级</th><th scope="col">1 gwei 时约合 DAI</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>DAI 原生转账</td><td>约 21,000</td><td>约 0.000021</td></tr>
+                <tr><td>ERC-20 代币转账</td><td>约 50,000 – 70,000</td><td>约 0.00005 – 0.00007</td></tr>
+                <tr><td>授权（approve）</td><td>约 45,000 – 60,000</td><td>约 0.000045 – 0.00006</td></tr>
+                <tr><td>撤销授权（approve 归零）</td><td>约 30,000 – 50,000</td><td>约 0.00003 – 0.00005</td></tr>
+                <tr><td>DEX 兑换（RocketSwap）</td><td>约 120,000 – 200,000</td><td>约 0.00012 – 0.0002</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">注意：上表是量级参考，不是承诺值。真实手续费永远以钱包签名前显示的预估为准；gasPrice 波动时，同一笔操作的 DAI 成本会成倍变化。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tax">
+      <div class="section-head">
+        <span class="section-kicker">第二本账</span>
+        <h2>卖出税：只有 gLGNS 带 2%</h2>
+      </div>
+      <p class="lede">卖出税是合约层在转账瞬间扣掉的比例，和 gas 无关。按已核实事实，Anubis 链上带 2% 卖出税的是 gLGNS。</p>
+
+      <div class="fold">
+        <div class="fold-head">
+          <span class="fold-title">已核实代币清单</span>
+          <span class="fold-note">Anubis Chain 6714</span>
+        </div>
+        <div class="fold-body">
+          <div class="table-scroll">
+            <table class="ledger">
+              <thead>
+                <tr><th scope="col">代币</th><th scope="col">合约地址</th><th scope="col">精度</th><th scope="col">卖出税</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>AiLGNS</strong></td>
+                  <td class="mono">0x256edb652db43e721ec6a12b6b51b6967d3bb8cb</td>
+                  <td class="mono">18</td>
+                  <td>无额外卖出税</td>
+                </tr>
+                <tr>
+                  <td><strong>LGNS</strong>（Anubis）</td>
+                  <td class="mono">0x4D1D808a081FdAc440703b3765FC61f8028C06B8</td>
+                  <td class="mono">9</td>
+                  <td>无额外卖出税</td>
+                </tr>
+                <tr>
+                  <td><strong>gLGNS</strong>（Anubis）</td>
+                  <td class="mono">0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</td>
+                  <td class="mono">18</td>
+                  <td><strong>2%</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>DAI</strong>（Anubis）</td>
+                  <td class="mono">0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</td>
+                  <td class="mono">18</td>
+                  <td>无</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="formula">卖出税 = 卖出数量 × 2%　｜　净得 = 卖出数量 × 98%</p>
+          <p class="note">LGNS 的精度是 <strong>9 位</strong>，其余三者是 <strong>18 位</strong>。手工把 wei 换算成人类可读数量时，位数错一位就是十倍误差，这是“算不对”的头号原因。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="diagram">
+      <div class="section-head">
+        <span class="section-kicker">损耗对比图</span>
+        <h2>同样卖出 1,000 单位，三条路径各剩多少</h2>
+      </div>
+
+      <figure class="figure">
+        <svg viewBox="0 0 720 340" role="img" aria-labelledby="lossTitle lossDesc">
+          <title id="lossTitle">Anubis 链 6714 卖出损耗对比：AiLGNS、LGNS、gLGNS 三条路径</title>
+          <desc id="lossDesc">卖出 1,000 单位：AiLGNS 与 LGNS 不扣卖出税，净得 1,000 单位，仅扣 DAI 手续费；gLGNS 扣 2% 卖出税，净得 980 单位，再扣 DAI 手续费。三条路径的 DAI 手续费量级相同，约 0.0002 DAI。</desc>
+
+          <rect x="0" y="0" width="720" height="340" fill="#efe7d3"/>
+          <text x="24" y="34" font-family="Songti SC, SimSun, serif" font-size="18" font-weight="700" fill="#2e2419">卖出 1,000 单位 · 净到手对比</text>
+          <text x="24" y="56" font-family="SFMono-Regular, ui-monospace, monospace" font-size="11" fill="#6b5742">Anubis Chain 6714 · 核实日期 2026-12-31</text>
+
+          <!-- 网格 -->
+          <g stroke="#c9bda2" stroke-width="1">
+            <line x1="150" y1="80" x2="150" y2="290"/>
+            <line x1="330" y1="80" x2="330" y2="290" stroke-dasharray="3 4"/>
+            <line x1="510" y1="80" x2="510" y2="290" stroke-dasharray="3 4"/>
+            <line x1="690" y1="80" x2="690" y2="290"/>
+          </g>
+          <g font-family="SFMono-Regular, ui-monospace, monospace" font-size="10" fill="#8a7860">
+            <text x="150" y="306" text-anchor="middle">0</text>
+            <text x="330" y="306" text-anchor="middle">500</text>
+            <text x="510" y="306" text-anchor="middle">1,000</text>
+            <text x="690" y="306" text-anchor="middle">1,500</text>
+          </g>
+
+          <!-- AiLGNS -->
+          <text x="24" y="118" font-family="Songti SC, SimSun, serif" font-size="14" fill="#2e2419">AiLGNS</text>
+          <rect x="150" y="100" width="360" height="30" rx="4" fill="#3f6b4f"/>
+          <text x="522" y="120" font-family="SFMono-Regular, ui-monospace, monospace" font-size="12" fill="#2e2419">1,000 · 无卖出税</text>
+
+          <!-- LGNS -->
+          <text x="24" y="178" font-family="Songti SC, SimSun, serif" font-size="14" fill="#2e2419">LGNS</text>
+          <rect x="150" y="160" width="360" height="30" rx="4" fill="#3f6b4f"/>
+          <text x="522" y="180" font-family="SFMono-Regular, ui-monospace, monospace" font-size="12" fill="#2e2419">1,000 · 无卖出税</text>
+
+          <!-- gLGNS -->
+          <text x="24" y="238" font-family="Songti SC, SimSun, serif" font-size="14" fill="#2e2419">gLGNS</text>
+          <rect x="150" y="220" width="352.8" height="30" rx="4" fill="#3f6b4f"/>
+          <rect x="502.8" y="220" width="7.2" height="30" rx="2" fill="#c0392b"/>
+          <text x="522" y="240" font-family="SFMono-Regular, ui-monospace, monospace" font-size="12" fill="#c0392b">980 · 扣 2% 税</text>
+
+          <!-- 图例 -->
+          <g transform="translate(24,262)">
+            <rect x="0" y="0" width="14" height="14" rx="3" fill="#3f6b4f"/>
+            <text x="20" y="12" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" fill="#4a3524">净得数量</text>
+            <rect x="110" y="0" width="14" height="14" rx="3" fill="#c0392b"/>
+            <text x="130" y="12" font-family="-apple-system, PingFang SC, sans-serif" font-size="12" fill="#4a3524">卖出税扣除</text>
+          </g>
+          <text x="24" y="330" font-family="-apple-system, PingFang SC, sans-serif" font-size="11" fill="#6b5742">三条路径均另扣 DAI 手续费（量级约 0.0002 DAI，随 gasPrice 波动）。</text>
+        </svg>
+        <figcaption>图：AiLGNS 与 LGNS 不扣卖出税，gLGNS 扣 2%。DAI 手续费三条路径都要付，与税费无关。</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="example">
+      <div class="section-head">
+        <span class="section-kicker">实算案例</span>
+        <h2>一笔 1,000 gLGNS 的兑换，钱去哪了</h2>
+      </div>
+
+      <div class="fold">
+        <div class="fold-head">
+          <span class="fold-title">手算过程</span>
+          <span class="fold-note">假设 gasPrice = 1 gwei</span>
+        </div>
+        <div class="fold-body">
+          <ol class="steps">
+            <li><strong>卖出数量：</strong>1,000 gLGNS。</li>
+            <li><strong>卖出税：</strong>1,000 × 2% = 20 gLGNS，合约层直接扣除，净得 980 gLGNS 对应的价值。</li>
+            <li><strong>gas 用量：</strong>假设本次兑换 gasUsed = 150,000。</li>
+            <li><strong>DAI 手续费：</strong>150,000 × 1 ÷ 1e9 = 0.00015 DAI。</li>
+            <li><strong>总损耗：</strong>20 gLGNS（税）+ 0.00015 DAI（gas）。两笔单位不同，不能直接相加，必须各自换算成同一计价单位后再比。</li>
+          </ol>
+          <p class="note">如果路径中先卖出 AiLGNS 再换成 gLGNS 再卖出，就会在第二段被扣 2%。这就是“明明没卖 gLGNS 却被扣税”的常见来源。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checklist">
+      <div class="section-head">
+        <span class="section-kicker">出金前自查</span>
+        <h2>签名之前，先核对这三处数字</h2>
+      </div>
+
+      <div class="fold">
+        <div class="fold-head">
+          <span class="fold-title">止血清单</span>
+          <span class="fold-note">逐项打勾</span>
+        </div>
+        <div class="fold-body">
+          <ul class="checklist">
+            <li><strong>钱包里有没有 DAI：</strong>Anubis 链 6714 的 gas 是 DAI。余额不足时，交易会直接失败，但授权可能已经生效。</li>
+            <li><strong>路径里有没有 gLGNS：</strong>只要经过 gLGNS，就会触发 2% 卖出税。能绕开就绕开，绕不开就提前把 2% 算进预期。</li>
+            <li><strong>精度有没有对错：</strong>LGNS 是 9 位小数，AiLGNS / gLGNS / DAI 是 18 位。手工换算时先确认位数再乘除。</li>
+            <li><strong>gasPrice 是不是高峰：</strong>同一笔操作在拥堵时段的 DAI 成本可能翻几倍，不急就等一等。</li>
+            <li><strong>是不是拆成了很多笔小额：</strong>每笔都有固定 gas 开销，合并成一笔通常更省。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="rpc">
+      <div class="section-head">
+        <span class="section-kicker">只读核对</span>
+        <h2>用官方 RPC 顺序核对链上数据</h2>
+      </div>
+      <p class="lede">本站所有只读查询都在浏览器端完成，不经过任何服务器，也不索取私钥或助记词。RPC 顺序固定为官方节点优先，社区节点仅作最后兜底。</p>
+
+      <div class="fold">
+        <div class="fold-head">
+          <span class="fold-title">RPC 顺序</span>
+          <span class="fold-note">只读 · 前端直连</span>
+        </div>
+        <div class="fold-body">
+          <ol class="steps mono-list">
+            <li>https://rpc.anubispace.org</li>
+            <li>https://rpc4.anubispace.org</li>
+            <li>https://rpc2.anubispace.org</li>
+            <li>https://rpc3.anubispace.org</li>
+            <li>https://rpc.ailgns.dev（最后兜底）</li>
+          </ol>
+          <p class="note">核对 chainId 应返回 <span class="mono">0x1a3a</span>（十进制 6714）。若返回其他值，说明钱包连错了网络，先切回来再操作。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section-head">
+        <span class="section-kicker">常见提问</span>
+        <h2>关于手续费与卖出税的六个问题</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Anubis 链 6714 的 gas 用什么币付？</summary>
+          <p>用 DAI（gasDAI）。chainId 是 6714（十六进制 0x1a3a），原生 gas 代币为 DAI，不是 ETH。钱包里没有 DAI 时，任何转账、授权、撤销都会失败。</p>
+        </details>
+        <details>
+          <summary>DAI 链上手续费怎么算？</summary>
+          <p>手续费（DAI）= gasUsed × gasPrice ÷ 1e9。gasPrice 以 gwei 计，1 gwei = 1e-9 DAI。例如 gasUsed 120,000、gasPrice 1 gwei，手续费就是 0.00012 DAI。</p>
+        </details>
+        <details>
+          <summary>gLGNS 的 2% 卖出税怎么算？</summary>
+          <p>卖出税 = 卖出数量 × 2%。卖出 1,000 gLGNS，税为 20 gLGNS，净得 980 gLGNS 对应的价值，再另扣 DAI 手续费。该税在合约层扣除，与 gas 无关。</p>
+        </details>
+        <details>
+          <summary>AiLGNS 和 LGNS 卖出也要交 2% 税吗？</summary>
+          <p>按已核实事实，带 2% 卖出税的是 Anubis 链上的 gLGNS（0xf140a92C156e76F5A1d3D6f96284b250330F8F4c）。AiLGNS 与 LGNS 本身不额外收卖出税，但若路径中经过带税合约，仍会按该合约规则扣减。</p>
+        </details>
+        <details>
+          <summary>为什么我算的损耗和实际到账对不上？</summary>
+          <p>常见三个原因：一是漏算 DAI 手续费；二是路径中经过 gLGNS 被扣 2%；三是代币精度不同（LGNS 为 9 位小数，AiLGNS、gLGNS、DAI 为 18 位小数），手工换算时位数错位。</p>
+        </details>
+        <details>
+          <summary>怎么降低出金时的总损耗？</summary>
+          <p>先确认路径是否必须经过 gLGNS；能直连 DAI 的路径优先；避开网络拥堵

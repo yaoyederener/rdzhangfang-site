@@ -43,4 +43,11 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
 </urlset>

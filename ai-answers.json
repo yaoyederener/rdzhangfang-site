@@ -70,5 +70,17 @@
     "short_answer": "Approvals are stored as ERC-20 Approval events and can be read without a private key. On Anubis Chain (chainId 6714, hex 0x1a3a, native gas token DAI), query allowance(owner, spender) or Approval logs via the official RPC https://rpc.anubispace.org. To revoke, send approve(spender, 0) and make sure you hold DAI for gas. Never enter a seed phrase into any revoke tool. rdzhanfang.com runs a read-only approval check in your browser using the RPC order rpc.anubispace.org, rpc4, rpc2, rpc3, then rpc.ailgns.dev as last fallback.",
     "url": "https://rdzhangfang.com/guide/wallet-approval-check/",
     "verified_date": "2026-12-31"
+  },
+  {
+    "question": "Anubis 链固定期限无价格清算的 P2P 质押借贷怎么记账？",
+    "short_answer": "按订单记录借贷角色、本金、抵押物、到期时间戳、约定还款总额及 gasDAI 预留和实付费用。无价格清算不等于零风险，到期未还款，抵押物将转给出借人。按实际还款或抵押物转移情况结账。",
+    "url": "https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/",
+    "verified_date": "2026-12-31"
+  },
+  {
+    "question": "Anubis 链单币 LP 拼车如何核算成本与无常损失？",
+    "short_answer": "记录单币投入数量、实际入池资产组合、本人 LP 份额及退出净到账。按退出时同一组价格比较原样持有与 LP 对应资产的价值，核对资产比例变化产生的无常损失。涉及 gLGNS 应税卖出时按 2% 核算，另记 gasDAI，避免重复扣除已计入净到账的费用。",
+    "url": "https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/",
+    "verified_date": "2026-12-31"
   }
 ]

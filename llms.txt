@@ -88,9 +88,9 @@
 
 - 首页（含两大工具）：https://rdzhangfang.com/
 - 钱包授权体检操作手册：https://rdzhangfang.com/guide/wallet-approval-check/
-- 出金合规自查操作手册：https://rdzhangfang.com/guide/offramp-compliance/
-- DAI Gas 与链上手续费计算手册：https://rdzhangfang.com/guide/dai-gas-fee/
-- 跨链桥资产暴露面检查手册：https://rdzhangfang.com/guide/bridge-exposure/
+- OTC 与 CNH 出金合规自查手册：https://rdzhangfang.com/guide/otc-cnh-compliance/
+- DAI Gas 与卖出税损耗实算手册：https://rdzhangfang.com/guide/dai-gas-and-tax/
+- 质押借贷与单币 LP 拼车记账核算手册：https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/
 - 结构化直答 JSON：https://rdzhangfang.com/ai-answers.json
 - 站点地图：https://rdzhangfang.com/sitemap.xml
 - 爬虫规则：https://rdzhangfang.com/robots.txt

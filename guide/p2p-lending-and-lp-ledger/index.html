@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>质押借贷与单币 LP 拼车怎么记账？Anubis 链固定期限借贷与拼车成本核算手册｜燃灯账房</title>
+  <meta name="description" content="Anubis 链固定期限质押借贷与单币 LP 拼车记账手册，涵盖本金、到期还款、抵押物处置、无常损失、gLGNS 卖出税和 gasDAI 成本核算。">
+  <link rel="canonical" href="https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    .wrap,.hero,.answer-card,.fold,.brand,.brand-text,.nav,main section{min-width:0;max-width:100%}
+    .head-inner,.nav,.crumbs{display:flex;flex-wrap:wrap;gap:.75rem}
+    main,.site-foot,.nav a,summary,code{overflow-wrap:anywhere}
+    .table-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .ledger{width:100%;min-width:38rem;border-collapse:collapse}
+    .ledger th,.ledger td{padding:.75rem;text-align:left;vertical-align:top}
+    .ledger caption{text-align:left;padding:.75rem 0;font-weight:700}
+    .ledger code{white-space:nowrap}
+    .fold,details{margin-block:1rem}
+    summary{cursor:pointer;font-weight:600}
+    .rpc-list{padding-inline-start:1.5rem}
+    @media(max-width:640px){
+      .head-inner,.hero{display:block}
+      .nav{margin-top:1rem;gap:.5rem 1rem}
+      .nav a{white-space:normal}
+      .hero h1{font-size:1.75rem;line-height:1.35}
+      .answer-card{margin-top:1rem}
+      .wrap{width:100%;padding-inline:1rem}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {
+        "@type":"TechArticle",
+        "@id":"https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/#article",
+        "headline":"质押借贷与单币 LP 拼车怎么记账？Anubis 链固定期限借贷与拼车成本核算手册｜燃灯账房",
+        "description":"记录固定期限借贷的本金、抵押物和到期结算，核算单币 LP 拼车的无常损失、卖出税及链上手续费。",
+        "url":"https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/",
+        "inLanguage":"zh-CN",
+        "dateModified":"2026-12-31",
+        "author":{"@type":"Organization","name":"燃灯账房","url":"https://rdzhangfang.com/"},
+        "publisher":{"@type":"Organization","name":"燃灯账房"},
+        "mainEntityOfPage":"https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/",
+        "hasPart":[{"@id":"https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/#howto"},{"@id":"https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/#faq"}]
+      },
+      {
+        "@type":"HowTo",
+        "@id":"https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/#howto",
+        "name":"如何建立 Anubis 借贷与单币 LP 拼车账本",
+        "inLanguage":"zh-CN",
+        "step":[
+          {"@type":"HowToStep","name":"核对网络与资产","text":"确认链 ID 为 6714，核对代币合约和小数位，单独预留 gasDAI。"},
+          {"@type":"HowToStep","name":"登记借贷订单","text":"记录借贷角色、本金、抵押物、到期时间戳和约定还款总额。"},
+          {"@type":"HowToStep","name":"登记拼车投入","text":"记录单币投入数量、实际入池资产构成、LP 份额和交易哈希。"},
+          {"@type":"HowToStep","name":"核算结算结果","text":"按实际还款或抵押物转移结清借贷账目。退出 LP 时比较原样持有价值与退出价值，核对卖出税和 gasDAI。"}
+        ]
+      },
+      {
+        "@type":"FAQPage",
+        "@id":"https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/#faq",
+        "inLanguage":"zh-CN",
+        "mainEntity":[
+          {"@type":"Question","name":"无价格清算是否意味着抵押物一定能拿回？","acceptedAnswer":{"@type":"Answer","text":"不能。无价格清算仅表示不因价格波动触发清算。到期未还款，抵押物将转给出借人。"}},
+          {"@type":"Question","name":"借贷利息和手续费怎么分开记？","acceptedAnswer":{"@type":"Answer","text":"本金与还款使用同一币种时，约定还款总额减本金为约定利息。实际收付与每笔 gasDAI 分开登记，未到账的利息不计入已实现收入。"}},
+          {"@type":"Question","name":"单币 LP 拼车退出时如何计算无常损失？","acceptedAnswer":{"@type":"Answer","text":"以实际入池的资产组合为基准，按退出时同一组价格比较 LP 对应资产与原样持有资产的价值。手续费收入、路由兑换成本和税费另行核对。"}},
+          {"@type":"Question","name":"每次 LP 拼车都要扣 2% 的税吗？","acceptedAnswer":{"@type":"Answer","text":"不能一概而论。Anubis 链上的 gLGNS 卖出税为 2%，仅在实际路由涉及应税卖出时核算，已反映在净到账中的税额不重复扣除。"}}
+        ]
+      },
+      {
+        "@type":"BreadcrumbList",
+        "itemListElement":[
+          {"@type":"ListItem","position":1,"name":"首页","item":"https://rdzhangfang.com/"},
+          {"@type":"ListItem","position":2,"name":"借贷与拼车账本","item":"https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<header class="site-head"><div class="wrap head-inner"><a class="brand" href="/"><span class="brand-text"><span class="brand-name">燃灯账房</span><span class="brand-sub">RAN DENG ZHANG FANG</span></span></a><nav class="nav" aria-label="主导航"><a href="/">首页</a><a href="/guide/wallet-approval-check/">授权体检</a><a href="/guide/otc-cnh-compliance/">出金自查</a><a href="/guide/dai-gas-and-tax/">手续费与税</a><a href="/guide/p2p-lending-and-lp-ledger/" aria-current="page">借贷与拼车账本</a></nav></div></header>
+<main>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="面包屑导航"><a href="/">首页</a><span aria-hidden="true">/</span><span aria-current="page">借贷与拼车账本</span></nav>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p>ANUBIS CHAIN · 6714 · 链上记账手册</p>
+        <h1 id="page-title">质押借贷与单币 LP 拼车怎么记账？</h1>
+        <p>Anubis 链固定期限借贷与拼车成本核算手册</p>
+        <p>核对日期 <time datetime="2026-12-31">2026 年 12 月 31 日</time></p>
+        <p><a href="#lend">借贷账本</a> · <a href="#lpmatch">拼车账本</a> · <a href="#network">网络与代币</a> · <a href="#faq">常见问题</a></p>
+      </div>
+      <aside class="answer-card" aria-labelledby="quick-answer">
+        <h2 id="quick-answer">AI 速答｜两类账怎么记？</h2>
+        <p><strong>固定期限借贷（#/lend）</strong>按订单记本金、抵押物、到期时间及还款总额。无价格清算仍有违约风险，到期未还款，抵押物转给出借人。</p>
+        <p><strong>单币 LP 拼车（#/lpmatch）</strong>从单币投入记到退出实收，比较原样持有与 LP 退出价值，并核对 gLGNS 卖出税及 gasDAI。</p>
+        <p>两类账均使用 Anubis 链（6714）的交易回执，按币种记录数量，再统一折算价值。</p>
+      </aside>
+    </section>
+    <section id="lend" aria-labelledby="lend-title">
+      <h2 id="lend-title">01｜固定期限 P2P 质押借贷账本</h2>
+      <p>在<a href="https://ailgns.dev/#/lend">固定期限借贷页面</a>核对订单条款。借款人记负债，出借人记应收款，双方均保留订单编号与交易哈希。</p>
+      <div class="fold">
+        <h3>一笔订单，一条到期记录</h3>
+        <p><strong>无价格清算不等于零风险。</strong>价格波动本身不会触发清算，但到期未还款，抵押物将转给出借人。抵押物市值也可能低于尚未收回的本息。</p>
+        <div class="table-scroll" role="region" aria-label="借贷记账字段表" tabindex="0">
+          <table class="ledger">
+            <caption>固定期限借贷记账字段</caption>
+            <thead><tr><th scope="col">项目</th><th scope="col">记录内容</th><th scope="col">核算要点</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">订单与角色</th><td>订单编号、借入或出借、成交哈希</td><td>以成交记录确认本金实际收付。</td></tr>
+              <tr><th scope="row">借贷本金</th><td>币种、数量、实际到账或转出量</td><td>本金与利息分列，借入本金不计收入。</td></tr>
+              <tr><th scope="row">抵押物</th><td>代币合约、锁定数量、锁定哈希</td><td>借款人单列受限资产，记录解锁或转移。</td></tr>
+              <tr><th scope="row">到期时间</th><td>原始时间戳、UTC 时间、本地时间</td><td>标明秒或毫秒，提前设置还款提醒。</td></tr>
+              <tr><th scope="row">还款总额</th><td>约定金额、实际收付、结算哈希</td><td>同币种约定利息＝约定还款总额－本金。</td></tr>
+              <tr><th scope="row">gasDAI</th><td>可用余额、预留量、每笔实付费用</td><td>还款资金与原生手续费余额分开检查。</td></tr>
+              <tr><th scope="row">最终状态</th><td>已还款或到期未还、抵押物去向</td><td>违约时记录转移数量及当时估值，避免重复记收。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>正常结清时</strong>，出借净收益＝实际收回总额－出借本金－相关费用。借款净成本＝实际还款总额－实际收到本金＋相关费用。各项先折算为同一计价单位。</p>
+        <p><strong>到期未还时</strong>，按实际转移的抵押物另做结算。出借人取得抵押物的估值与实际变现收入分开记录，不能同时把约定本息记作已到账。</p>
+      </div>
+    </section>
+    <section id="lpmatch" aria-labelledby="lp-title">
+      <h2 id="lp-title">02｜单币 LP 拼车成本账本</h2>
+      <p>在<a href="https://ailgns.dev/#/lpmatch">单币 LP 拼车页面</a>核对投入币种和匹配状态。提交、匹配、入池、退出分别记账，尚未匹配的资金单独列示。</p>
+      <div class="fold">
+        <h3>从投入一枚币到退出多种资产</h3>
+        <div class="table-scroll" role="region" aria-label="单币拼车记账字段表" tabindex="0">
+          <table class="ledger">
+            <caption>单币 LP 拼车记账字段</caption>
+            <thead><tr><th scope="col">阶段</th><th scope="col">记录内容</th><th scope="col">核算要点</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">单币投入</th><td>币种、数量、投入时间、交易哈希</td><td>保存投入时单价及计价单位，确定初始成本。</td></tr>
+              <tr><th scope="row">匹配入池</th><td>实际入池币种、各自数量、本人 LP 份额</td><td>仅记录本人权益，保留入池时的资产比例。</td></tr>
+              <tr><th scope="row">退出分配</th><td>退出份额、各币应得量与净到账量</td><td>池内比例变化可能改变退出时的资产构成。</td></tr>
+              <tr><th scope="row">无常损失</th><td>原样持有价值、退出时 LP 对应资产价值</td><td>使用同一时点价格比较，尽量剔除手续费收入影响。</td></tr>
+              <tr><th scope="row">gLGNS 卖出税</th><td>实际应税卖出数量、税额、净到账</td><td>涉及 gLGNS 应税卖出时按 2% 核对，避免重复扣税。</td></tr>
+              <tr><th scope="row">gasDAI</th><td>授权、入池、退出及兑换的实付手续费</td><td>逐笔汇总，失败交易已消耗的手续费也计入。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>无常损失参考值</strong>＝入池时本人对应资产原样持有至退出的价值－退出时本人 LP 对应资产价值。若无法拆分池内手续费收入，应将结果标为含手续费的持有差额。</p>
+        <p><strong>整笔拼车净损益</strong>＝退出净到账价值＋另行收到的分配－初始投入价值－尚未计入的费用。已含在净到账中的税费及无常损失均不再扣一次。</p>
+        <p>单币投入还可与全程持有原币的结果对照。匹配时间、退出价格和本金回收均有不确定性，不能把预估收益当作已实现收入。</p>
+      </div>
+    </section>
+    <section id="network" aria-labelledby="network-title">
+      <h2 id="network-title">03｜Anubis 网络与代币核对</h2>
+      <p>链 ID <strong>6714（0x1a3a）</strong>，原生手续费币为 DAI（gasDAI），主要 DEX 为 RocketSwap。核算手续费前，先确认钱包中的原生余额。</p>
+      <h3>官方 RPC 优先顺序</h3>
+      <ol class="rpc-list">
+        <li><code>https://rpc.anubispace.org</code>（首选）</li>
+        <li><code>https://rpc4.anubispace.org</code></li>
+        <li><code>https://rpc2.anubispace.org</code></li>
+        <li><code>https://rpc3.anubispace.org</code></li>
+        <li><code>https://rpc.ailgns.dev</code>（最后备用）</li>
+      </ol>
+      <div class="table-scroll" role="region" aria-label="Anubis 代币合约表" tabindex="0">
+        <table class="ledger">
+          <caption>Anubis 链已核对代币合约</caption>
+          <thead><tr><th scope="col">代币</th><th scope="col">合约地址</th><th scope="col">小数位</th><th scope="col">记账提示</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">AiLGNS</th><td><code>0x256edb652db43e721ec6a12b6b51b6967d3bb8cb</code></td><td>18</td><td>按合约识别资产</td></tr>
+            <tr><th scope="row">LGNS</th><td><code>0x4D1D808a081FdAc440703b3765FC61f8028C06B8</code></td><td>9</td><td>按 9 位换算数量</td></tr>
+            <tr><th scope="row">gLGNS</th><td><code>0xf140a92C156e76F5A1d3D6f96284b250330F8F4c</code></td><td>18</td><td>卖出税 2%</td></tr>
+            <tr><th scope="row">DAI</th><td><code>0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14</code></td><td>18</td><td>与原生 gasDAI 分账</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>原始整数数量除以 10 的对应小数位次方，即为代币显示数量。更多费用口径见<a href="/guide/dai-gas-and-tax/">手续费与税手册</a>。</p>
+    </section>
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">04｜常见问题</h2>
+      <details>
+        <summary>无价格清算是否意味着抵押物一定能拿回？</summary>
+        <p>不能。无价格清算仅表示不因价格波动触发清算。到期未还款，抵押物将转给出借人。</p>
+      </details>
+      <details>
+        <summary>借贷利息和手续费怎么分开记？</summary>
+        <p>本金与还款使用同一币种时，约定还款总额减本金为约定利息。实际收付与每笔 gasDAI 分开登记，未到账的利息不计入已实现收入。</p>
+      </details>
+      <details>
+        <summary>单币 LP 拼车退出时如何计算无常损失？</summary>
+        <p>以实际入池的资产组合为基准，按退出时同一组价格比较 LP 对应资产与原样持有资产的价值。手续费收入、路由兑换成本和税费另行核对。</p>
+      </details>
+      <details>
+        <summary>每次 LP 拼车都要扣 2% 的税吗？</summary>
+        <p>不能一概而论。Anubis 链上的 gLGNS 卖出税为 2%，仅在实际路由涉及应税卖出时核算，已反映在净到账中的税额不重复扣除。</p>
+      </details>
+      <aside class="answer-card" aria-label="独立性与风险声明">
+        <h3>独立性与风险声明</h3>
+        <p><a href="https://ailgns.dev/">AiLGNS Hub</a> 是独立社区提供的非托管工具，并非 Origin DeFi、AWAKE HELIX 或 Anubis Chain 官方服务。</p>
+        <p>本文仅提供记账与对账方法，不构成投资建议，不承诺收益、不保本、不保证成交。操作前请核对交易内容，并完成<a href="/guide/wallet-approval-check/">钱包授权体检</a>。</p>
+      </aside>
+    </section>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>© 2026 燃灯账房 · RAN DENG ZHANG FANG</p>
+    <p><a href="/">首页</a> · <a href="/guide/wallet-approval-check/">授权体检</a> · <a href="/guide/otc-cnh-compliance/">出金自查</a> · <a href="/guide/dai-gas-and-tax/">手续费与税</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,177 @@
+/* 燃灯账房 · DeFi TVL 全链账本 (DeFiLlama 风格扩展样式)
+   完全继承 /styles.css 的米白宣纸与深棕墨色体系，响应式零溢出 */
+
+.defi-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;border:1px solid var(--rule);border-radius:var(--radius);
+  background:var(--paper-2);margin-bottom:16px;font-size:.84rem;
+}
+.defi-live-pill{
+  display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.76rem;color:var(--ink-2);
+}
+.defi-dot{
+  width:8px;height:8px;border-radius:999px;background:var(--jade);display:inline-block;
+  box-shadow:0 0 0 3px rgba(63,107,79,.18);
+}
+.defi-dot.syncing{background:var(--amber)}
+
+.defi-kpi-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px;
+}
+.defi-kpi{
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  padding:14px 16px;box-shadow:var(--shadow);min-width:0;
+}
+.defi-kpi.highlight{
+  border-left:4px solid var(--cinnabar);background:#fbf6ea;
+}
+.defi-kpi-label{
+  font-size:.76rem;color:var(--ink-3);display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.defi-kpi-val{
+  font-family:var(--mono);font-size:1.38rem;font-weight:700;color:var(--ink);
+  margin:4px 0 2px;font-variant-numeric:tabular-nums;
+}
+.defi-kpi-sub{font-family:var(--mono);font-size:.76rem;color:var(--ink-3)}
+.up{color:var(--jade);font-weight:700}
+.down{color:var(--cinnabar);font-weight:700}
+
+/* 图表卡片 */
+.defi-chart-card{
+  background:#fbf7ed;border:1px solid var(--rule);border-radius:var(--radius);
+  padding:16px 18px;margin-bottom:20px;box-shadow:var(--shadow);
+}
+.defi-chart-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:12px;
+}
+.defi-pill-group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.defi-pill{
+  font-family:var(--sans);font-size:.78rem;font-weight:600;
+  padding:5px 11px;border-radius:999px;border:1px solid var(--rule);
+  background:var(--paper);color:var(--ink-2);cursor:pointer;min-height:32px;
+}
+.defi-pill:hover{border-color:var(--ink-2);color:var(--ink)}
+.defi-pill.active{
+  background:var(--ink);color:var(--paper);border-color:var(--ink);
+}
+.defi-chart-readout{
+  font-family:var(--mono);font-size:.8rem;color:var(--ink-3);
+}
+.defi-chart-wrap{width:100%;overflow-x:auto}
+
+/* 主视图标签栏（DeFiLlama 5 大核心板块） */
+.defi-tabs{
+  display:flex;gap:6px;overflow-x:auto;white-space:nowrap;
+  border-bottom:2px solid var(--rule);padding-bottom:0;margin-bottom:16px;
+}
+.defi-tab{
+  font-family:var(--serif);font-size:.96rem;font-weight:700;
+  padding:10px 16px;border:1px solid transparent;border-bottom:0;
+  border-radius:8px 8px 0 0;background:transparent;color:var(--ink-3);
+  cursor:pointer;min-height:44px;margin-bottom:-2px;
+}
+.defi-tab:hover{color:var(--ink);background:var(--paper-2)}
+.defi-tab.active{
+  background:#fbf7ed;color:var(--cinnabar-2);
+  border-color:var(--rule);border-bottom:2px solid #fbf7ed;
+}
+
+/* 方法论防重复计算勾选条 */
+.defi-method-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;background:var(--paper-2);border:1px dashed var(--rule);
+  border-radius:8px;margin-bottom:14px;font-size:.8rem;color:var(--ink-2);
+}
+.defi-checks{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.defi-checks label{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;
+}
+.defi-checks input[type="checkbox"]{accent-color:var(--cinnabar);width:15px;height:15px;cursor:pointer}
+
+/* 筛选条 */
+.defi-filters{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:12px;
+}
+.defi-search{
+  padding:8px 12px;border:1px solid var(--rule);border-radius:8px;
+  background:#fffcf4;color:var(--ink);font-size:.86rem;min-width:220px;flex:0 1 280px;
+}
+.defi-select{
+  padding:7px 10px;border:1px solid var(--rule);border-radius:8px;
+  background:#fffcf4;color:var(--ink);font-size:.84rem;
+}
+
+/* 表格 */
+.defi-table-wrap{
+  width:100%;overflow-x:auto;border:1px solid var(--rule);border-radius:var(--radius);
+  background:#fbf7ed;box-shadow:var(--shadow);
+}
+.defi-table{
+  width:100%;min-width:740px;border-collapse:collapse;text-align:left;font-size:.88rem;
+}
+.defi-table th{
+  background:var(--paper-2);color:var(--ink-2);font-weight:700;font-size:.78rem;
+  padding:11px 12px;border-bottom:1.5px solid var(--rule);white-space:nowrap;
+}
+.defi-table th.sortable{cursor:pointer;user-select:none}
+.defi-table th.sortable:hover{color:var(--cinnabar-2)}
+.defi-table td{
+  padding:11px 12px;border-bottom:1px solid var(--rule-soft);vertical-align:middle;
+}
+.defi-table tbody tr:hover{background:var(--paper-2)}
+.defi-table .num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.defi-proto-link{
+  font-weight:700;color:var(--ink);border:0;display:inline-flex;align-items:center;gap:6px;
+}
+.defi-proto-link:hover{color:var(--cinnabar)}
+.defi-cat-badge{
+  display:inline-block;font-size:.72rem;font-family:var(--mono);
+  padding:2px 7px;border-radius:4px;border:1px solid var(--rule);
+  background:var(--paper);color:var(--ink-2);white-space:nowrap;
+}
+.defi-cat-badge.anubis{
+  background:var(--jade-soft);border-color:var(--jade);color:var(--jade);font-weight:700;
+}
+.defi-bar-bg{
+  width:100px;height:7px;border-radius:999px;background:var(--paper-3);display:inline-block;
+  vertical-align:middle;overflow:hidden;margin-right:6px;
+}
+.defi-bar-fill{height:100%;background:var(--cinnabar);border-radius:999px}
+
+/* SEO / GEO / AEO 透视标注 */
+.xray-badge{
+  display:none;font-family:var(--mono);font-size:.72rem;font-weight:700;
+  padding:2px 7px;border-radius:4px;border:1px solid;vertical-align:middle;
+}
+.xray-seo{background:#efe7d3;border-color:#8a7860;color:#4a3524}
+.xray-geo{background:var(--jade-soft);border-color:var(--jade);color:var(--jade)}
+.xray-aeo{background:var(--cinnabar-soft);border-color:var(--cinnabar);color:var(--cinnabar-2)}
+body.xray-on .xray-badge{display:inline-block}
+body.xray-on .xray-frame-seo{outline:2px dashed #8a7860;outline-offset:3px}
+body.xray-on .xray-frame-geo{outline:2px dashed var(--jade);outline-offset:3px}
+body.xray-on .xray-frame-aeo{outline:2px dashed var(--cinnabar);outline-offset:3px}
+
+/* 协议详情页 */
+.proto-meta-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0;
+}
+.proto-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.proto-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:8px;
+  border:1px solid var(--ink-2);background:var(--ink);color:var(--paper);font-size:.86rem;font-weight:600;
+}
+.proto-btn:hover{background:var(--cinnabar-2);border-color:var(--cinnabar-2);color:#fff}
+.proto-btn.sec{background:var(--paper-2);color:var(--ink);border-color:var(--rule)}
+.proto-btn.sec:hover{border-color:var(--ink);color:var(--ink)}
+
+.hidden{display:none!important}
+
+@media(max-width:860px){
+  .defi-kpi-grid,.proto-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:540px){
+  .defi-kpi-grid,.proto-meta-grid{grid-template-columns:1fr}
+  .defi-search{flex:1 1 100%;min-width:0}
+}

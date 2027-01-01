@@ -153,3 +153,21 @@ A10：绝对不会。本站所有工具均为只读查询与本地计算，任�
 
 - 2026-12-31：首次发布。核实 Anubis Chain 6714 参数、4 个 Anubis 代币地址、2 个 Polygon 相关地址、官方 RPC 优先级、gLGNS Burn Gateway 规则。
 - https://rdzhangfang.com/en/ — - [Anubis 链 DAI 燃料费与 gLGNS 卖出税记账指南](https://rdzhangfang.com/guide/dai-gas-and-tax/)：区分链上燃料费、DEX 卖出税与 OTC 手续费，按交易流水核对到账差额。
+
+## 九、DeFi TVL 全链账本（DeFiLlama 视角 · SEO / GEO / AEO，2027-01-01 新增）
+
+- 全链 DeFi TVL 交互式账本（中文主入口，支持剔除质押/借贷重复计算与 Anubis 6714 只读 RPC）：https://rdzhangfang.com/defi/
+- Multi-Chain DeFi TVL Ledger (English): https://rdzhangfang.com/en/defi/
+- 公链 TVL 排行榜（12 条主流链 + Anubis 6714）：https://rdzhangfang.com/defi/chains/
+- 独立协议实体页（10 个规范实体页，含 JSON-LD Dataset & FAQPage）：
+- Lido (LDO, Liquid Staking, TVL $31.80B): https://rdzhangfang.com/defi/protocols/lido/
+- Aave V3 (AAVE, Lending, TVL $21.40B): https://rdzhangfang.com/defi/protocols/aave/
+- EigenLayer (EIGEN, Restaking, TVL $16.90B): https://rdzhangfang.com/defi/protocols/eigenlayer/
+- Sky / MakerDAO (MKR, CDP, TVL $10.85B): https://rdzhangfang.com/defi/protocols/sky-makerdao/
+- Uniswap (UNI, DEX, TVL $6.42B): https://rdzhangfang.com/defi/protocols/uniswap/
+- Ethena (ENA, Basis Trading, TVL $5.89B): https://rdzhangfang.com/defi/protocols/ethena/
+- Pendle (PENDLE, Yield, TVL $4.72B): https://rdzhangfang.com/defi/protocols/pendle/
+- Jito (JTO, Liquid Staking, TVL $3.48B): https://rdzhangfang.com/defi/protocols/jito/
+- Hyperliquid (HYPE, Derivatives, TVL $2.94B): https://rdzhangfang.com/defi/protocols/hyperliquid/
+- RocketSwap / Anubis 6714 核心池 (AiLGNS, DEX, TVL $198.40M): https://rdzhangfang.com/defi/protocols/anubis-dex/
+- 实际链上 OTC 挂单、单币 LP 拼车、0-KYC 永续与跨链操作入口：https://ailgns.dev/

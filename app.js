@@ -574,7 +574,7 @@
 
     /* 执行层入口（唯一一次自然引导） */
     html += '<p class="exec-hint">以上为风险自查，实际撤销授权、OTC 挂单或 CNH 合规直提，可使用社区独立工具 ' +
-      '<a href="https://ailgns.dev/#/revoke" target="_blank" rel="noopener">ailgns.dev 授权撤销中心（#/revoke）</a>。' +
+      '<a href="https://ailgns.dev/?from=rdzhangfang#/revoke" target="_blank" rel="noopener">ailgns.dev 授权撤销中心（#/revoke）</a>。' +
       '该站为独立社区工具，非任何项目官方。</p>';
 
     html += '</div>';

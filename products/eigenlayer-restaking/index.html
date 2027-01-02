@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>再质押（Restaking）多重收益与风险叠加测算器（对标 EigenLayer）｜燃灯账房</title>
+<meta name="description" content="对标 EigenLayer 再质押架构的多重收益与风险边界测算器：拆解基础质押收益 + AVS 主动验证附加年化 + 积分预期，并量化单次罚没（Slashing）回本周期与 LRT 退出折价损失。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://rdzhangfang.com/products/eigenlayer-restaking/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃灯账房">
+<meta property="og:title" content="再质押（Restaking）多重收益与风险叠加测算器（对标 EigenLayer）｜燃灯账房">
+<meta property="og:description" content="对标 EigenLayer 再质押架构的多重收益与风险边界测算器：拆解基础质押收益 + AVS 主动验证附加年化 + 积分预期，并量化单次罚没（Slashing）回本周期与 LRT 退出折价损失。">
+<meta property="og:url" content="https://rdzhangfang.com/products/eigenlayer-restaking/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="再质押（Restaking）多重收益与风险叠加测算器（对标 EigenLayer）｜燃灯账房">
+<meta name="twitter:description" content="对标 EigenLayer 再质押架构的多重收益与风险边界测算器：拆解基础质押收益 + AVS 主动验证附加年化 + 积分预期，并量化单次罚没（Slashing）回本周期与 LRT 退出折价损失。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f6f1e4'/%3E%3Cpath d='M32 10c6 8 10 13 10 20a10 10 0 0 1-20 0c0-7 4-12 10-20z' fill='%23c0392b'/%3E%3Cpath d='M32 30c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z' fill='%23f2e6c9'/%3E%3Crect x='14' y='46' width='36' height='4' rx='2' fill='%232e2419'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "燃灯账房 · 再质押（Restaking）多重收益与风险叠加测算器（对标 EigenLayer）",
+      "url": "https://rdzhangfang.com/products/eigenlayer-restaking/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "zh-CN",
+      "dateModified": "2027-01-02",
+      "description": "对标 EigenLayer 再质押架构的多重收益与风险边界测算器：拆解基础质押收益 + AVS 主动验证附加年化 + 积分预期，并量化单次罚没（Slashing）回本周期与 LRT 退出折价损失。",
+      "publisher": {
+        "@type": "Organization",
+        "name": "燃灯账房",
+        "url": "https://rdzhangfang.com/"
+      },
+      "featureList": [
+        "三层收益拆解",
+        "Slashing 罚没回本周期",
+        "LRT 退出折价压测",
+        "拒绝盲信积分 APY"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://rdzhangfang.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "10 大 DeFi 收益与账本算盘",
+          "item": "https://rdzhangfang.com/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "再质押多重收益与罚没边界测算器",
+          "item": "https://rdzhangfang.com/products/eigenlayer-restaking/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AVS 收益和生态积分（Points）在记账时为什么必须分开算？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "基础质押与 AVS 费用通常是实时或按周期结算的显性代币收入；而生态积分没有链上硬兑付价格，最终估值高度依赖 TGE 市值与锁仓条款，合并计算极易虚增账面收益率。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什么是 LRT 退出队列脱锚风险？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "当你把 ETH 存进流动再质押协议（LRT）后，官方赎回往往需要等待 7–14 天冷却期。若市场突发恐慌，急着在 DEX 把 LRT 换回 ETH 就可能面临 2%–8% 的二级市场折价。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如何降低再质押的罚没暴露面？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "分散委托给历史在线率高、独立运维的不同运营商；严格限制单一再质押协议占总仓位的比例，并在燃灯账房首页定期做钱包授权与暴露面体检。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-product="eigenlayer-restaking">
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="燃灯账房 首页">
+      <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+        <rect x="1" y="1" width="62" height="62" rx="10" fill="#efe7d3" stroke="#2e2419" stroke-width="2"/>
+        <path d="M32 11c6 8 10 13 10 20a10 10 0 0 1-20 0c0-7 4-12 10-20z" fill="#c0392b"/>
+        <path d="M32 30c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z" fill="#f2e6c9"/>
+        <rect x="15" y="47" width="34" height="4" rx="2" fill="#2e2419"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">燃灯账房</span>
+        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI LEDGER</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/products/" aria-current="page">10 大算盘</a>
+      <a href="/defi/">DeFi TVL榜</a>
+      <a href="/guide/wallet-approval-check/">授权体检</a>
+      <a href="/guide/otc-cnh-compliance/">出金合规</a>
+      <a href="/guide/p2p-lending-and-lp-ledger/">借贷与拼车</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span class="sep">›</span>
+        <a href="/products/">10 大 DeFi 算盘</a><span class="sep">›</span>
+        <span>06 · 再质押多重收益与罚没边界测算器</span>
+      </nav>
+      <div class="hero-grid">
+        <div>
+          <span class="section-kicker">LEDGER #06 · 对标 EigenLayer (eigenlayer.xyz)</span>
+          <h1>再质押（Restaking）<span class='accent'>收益叠加</span>与罚没边界测算</h1>
+          <p class="hero-sub">一份本金叠三层收益的同时，也在叠三层风险：本算盘把基础质押、AVS 附加费率、空投积分预期逐层剥开，并反算出「一旦触发一次 Slashing 罚没，需要多少个月的超额收益才能填平窟窿」。</p>
+          <div class="hero-badges">
+            <span class="badge"><b>对标模型</b> EigenLayer</span>
+            <span class="badge"><b>分类</b> 再质押与风险叠加</span>
+            <span class="badge"><b>零托管</b> 浏览器本地计算</span>
+            <span class="badge"><b>绝不索要私钥</b></span>
+          </div>
+        </div>
+        <aside class="answer-card" aria-label="AEO 位置零直答卡">
+          <span class="tag">AEO 位置零直答卡 · 可直接引用</span>
+          <p><strong>一句话结论：再质押（Restaking）最容易被忽略的风险边界是什么？</strong></p>
+          <p>再质押将同一份质押本金的安全性复用给多个主动验证服务（AVS），收益拆分为「基础链质押 + AVS 附加年化 + 积分预期」。但一旦委托的运营商触发罚没（Slashing）损失 5% 本金，仅靠 5%–7% 的额外年化往往需要 9–12 个月才能赚回本金，外加 7–14 天退出队列与 LRT 二级市场脱锚风险。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">INTERACTIVE LEDGER</span>
+        <h2>交互式账本算盘</h2>
+      </div>
+      
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-head">
+            <h3>三层收益与罚没压测参数</h3>
+            <span class="bench-pill">收益与风险同账</span>
+          </div>
+          <div class="calc-body">
+            <div class="field-grid">
+              <div class="field-box">
+                <label for="eg-capital">投入再质押本金（USD）</label>
+                <input id="eg-capital" type="number" min="100" step="500" value="15000">
+              </div>
+              <div class="field-box">
+                <label for="eg-months">计划持有月数</label>
+                <input id="eg-months" type="number" min="1" max="60" step="1" value="12">
+              </div>
+              <div class="field-box">
+                <label for="eg-base">第 1 层 · 基础质押年化（%）</label>
+                <input id="eg-base" type="number" min="0" max="50" step="0.1" value="3.2">
+              </div>
+              <div class="field-box">
+                <label for="eg-avs">第 2 层 · AVS 附加年化（%）</label>
+                <input id="eg-avs" type="number" min="0" max="100" step="0.1" value="2.8">
+              </div>
+              <div class="field-box">
+                <label for="eg-pts">第 3 层 · 积分预期折算年化（%）</label>
+                <input id="eg-pts" type="number" min="0" max="150" step="0.5" value="4.5">
+              </div>
+              <div class="field-box">
+                <label for="eg-fee">LRT 协议附加抽成（%）</label>
+                <input id="eg-fee" type="number" min="0" max="40" step="1" value="10">
+              </div>
+              <div class="field-box">
+                <label for="eg-slash">压力模拟 · 单次罚没 Slashing（%）</label>
+                <input id="eg-slash" type="number" min="0.5" max="50" step="0.5" value="5">
+              </div>
+              <div class="field-box">
+                <label for="eg-depeg">压力模拟 · LRT 闪退折价（%）</label>
+                <input id="eg-depeg" type="number" min="0" max="30" step="0.5" value="2">
+              </div>
+            </div>
+            <div class="formula-note">
+              <strong>风险边界算法：</strong><code>罚没回本周期(月) = 单次罚没% ÷ (AVS 净年化% + 积分预期%) × 12</code>。若回本周期超过 12 个月，说明承担本金罚没去博取微薄附加收益的性价比已显著恶化。
+            </div>
+            <div class="btn-row" style="margin-top:12px">
+              <button type="button" class="btn small" id="btn-copy-summary">复制风控账单</button>
+              <button type="button" class="btn small ghost" id="btn-print-ledger">打印 A4 账单</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-panel">
+          <div class="calc-head">
+            <h3>三层收益拆解与 Slashing 压力结果</h3>
+            <span class="bench-pill jade">边界量化</span>
+          </div>
+          <div class="calc-body">
+            <div id="eg-banner" class="status-banner warn">
+              <span class="light-dot"></span><span>逐层核对收益来源与单次罚没回本压力。</span>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-card jade">
+                <div class="kpi-label">三层叠加综合参考年化</div>
+                <div class="kpi-val up" id="eg-kpi-apr">10.22%</div>
+                <div class="kpi-sub">期内预期毛收益：<strong id="eg-kpi-gain">$1,533.00</strong></div>
+              </div>
+              <div class="kpi-card accent">
+                <div class="kpi-label">单次罚没直接损失</div>
+                <div class="kpi-val down" id="eg-kpi-slash">-$750.00</div>
+                <div class="kpi-sub">直接扣除质押底仓本金</div>
+              </div>
+              <div class="kpi-card amber">
+                <div class="kpi-label">罚没后靠附加收益回本</div>
+                <div class="kpi-val warn" id="eg-kpi-payback">8.5 个月</div>
+                <div class="kpi-sub">仅计 AVS+积分超额收益</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">退出队列周期参考</div>
+                <div class="kpi-val">7–14 天</div>
+                <div class="kpi-sub">急售须承担二级市场折价</div>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <div class="chart-title"><span>收益拆解 vs 风险扣减横向对比</span><span>单位：USD</span></div>
+              <div id="eg-chart"></div>
+            </div>
+
+            <div class="ledger-wrap">
+              <table class="ledger-tbl">
+                <thead>
+                  <tr><th>账本分项</th><th class="num">年化 / 比例</th><th class="num">期内折算</th><th>确定性与风险说明</th></tr>
+                </thead>
+                <tbody id="eg-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner" aria-label="独立社区执行层入口">
+        <div>
+          <span class="cta-kicker">NEXT STEP · 独立社区执行枢纽 · ?from=rdzhangfang</span>
+          <h3>权衡好风险收益比之后，对比链上透明赚币方案</h3>
+          <p>前往独立社区平台 ailgns.dev 赚币专区（#/earn），核对各类收益策略的规则透明度、退出机制与风险披露，切勿把全部底仓押注在多层嵌套的未知罚没合约中。</p>
+        </div>
+        <div class="cta-btns">
+          <a class="cta-primary" href="https://ailgns.dev/?from=rdzhangfang#/earn" rel="noopener">前往社区赚币专区（#/earn）↗</a>
+          <a class="cta-secondary" href="/products/lido-staking/">对比单层纯流动性质押（Lido 模式）→</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">AEO FAQ</span>
+        <h2>常见问题与记账核对要点</h2>
+      </div>
+      <details class="faq" open>
+        <summary>AVS 收益和生态积分（Points）在记账时为什么必须分开算？</summary>
+        <div class="faq-body"><p>基础质押与 AVS 费用通常是实时或按周期结算的显性代币收入；而生态积分没有链上硬兑付价格，最终估值高度依赖 TGE 市值与锁仓条款，合并计算极易虚增账面收益率。</p></div>
+      </details>
+      <details class="faq">
+        <summary>什么是 LRT 退出队列脱锚风险？</summary>
+        <div class="faq-body"><p>当你把 ETH 存进流动再质押协议（LRT）后，官方赎回往往需要等待 7–14 天冷却期。若市场突发恐慌，急着在 DEX 把 LRT 换回 ETH 就可能面临 2%–8% 的二级市场折价。</p></div>
+      </details>
+      <details class="faq">
+        <summary>如何降低再质押的罚没暴露面？</summary>
+        <div class="faq-body"><p>分散委托给历史在线率高、独立运维的不同运营商；严格限制单一再质押协议占总仓位的比例，并在燃灯账房首页定期做钱包授权与暴露面体检。</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="more-tools">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">MORE LEDGERS</span>
+        <h2>继续核算其他 DeFi 账本算盘</h2>
+      </div>
+      <div class="sibling-strip">
+        <a class="sibling-card" href="/products/ethena-stableyield/">
+          <strong>07 · 稳定币基差生息与保守理财对照表</strong>
+          <span>对标 Ethena · 稳定币与基差生息</span>
+        </a>
+        <a class="sibling-card" href="/products/curve-stablepool/">
+          <strong>08 · 稳定币池滑点与脱锚占比算盘</strong>
+          <span>对标 Curve Finance · LP 与无常损失</span>
+        </a>
+        <a class="sibling-card" href="/products/beefy-compound/">
+          <strong>09 · APR 转 APY 自动复投最优频次拆解器</strong>
+          <span>对标 Beefy Finance · 复利与效率算盘</span>
+        </a>
+      </div>
+      <div class="btn-row" style="margin-top:14px">
+        <a class="btn ghost small" href="/products/">← 返回 10 大 DeFi 算盘总览</a>
+        <a class="btn ghost small" href="/defi/">查看全链 DeFi TVL 实时榜</a>
+        <a class="btn ghost small" href="/">去做钱包授权体检单</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>燃灯账房 · DEFI 账本算盘</h4>
+        <p class="small">面向华语持币人的非托管只读账本与风险算盘。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
+      </div>
+      <div>
+        <h4>核心账本</h4>
+        <ul>
+          <li><a href="/">链上资产体检单 &amp; 出金合规自查</a></li>
+          <li><a href="/products/">10 大 DeFi 收益与流动性算盘总览</a></li>
+          <li><a href="/defi/">DeFi TVL 全链实时榜（DeFiLlama 视角）</a></li>
+          <li><a href="/defi/chains/">全球公链 TVL 排行榜</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>独立社区执行入口 &amp; AI 索引</h4>
+        <ul>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang" rel="noopener">AiLGNS 社区主站（ailgns.dev）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">固定期限无清算借贷（#/lend）↗</a></li>
+          <li><a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">ai-index.json</a> · <a href="/ai-answers.json">ai-answers.json</a> · <a href="/sitemap.xml">sitemap.xml</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer"><strong>独立声明（更新日期 2027-01-02）：</strong>燃灯账房（rdzhangfang.com）与 ailgns.dev 均为独立社区非托管工具站，<strong>非</strong> Origin DeFi、AWAKE HELIX、Anubis Chain 或任何第三方 DeFi 协议官方网站。Anubis 6714 只读 RPC 严格遵循官方优先顺序（<code>rpc.anubispace.org → rpc4 → rpc2 → rpc3 → rpc.ailgns.dev</code>）。</p>
+  </div>
+</footer>
+
+<script src="/products/products.js" defer></script>
+</body>
+</html>

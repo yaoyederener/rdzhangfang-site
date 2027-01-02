@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>固定收益 PT 与杠杆积分 YT 收益拆解计算器（对标 Pendle）｜燃灯账房</title>
+<meta name="description" content="对标 Pendle Finance 的利率代币拆解算盘：输入标的年化、市场隐含年化 Implied APY、到期天数与积分预期，精准算出 PT 折价锁息净赚与 YT 杠杆翻倍/归零临界点。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://rdzhangfang.com/products/pendle-yield/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃灯账房">
+<meta property="og:title" content="固定收益 PT 与杠杆积分 YT 收益拆解计算器（对标 Pendle）｜燃灯账房">
+<meta property="og:description" content="对标 Pendle Finance 的利率代币拆解算盘：输入标的年化、市场隐含年化 Implied APY、到期天数与积分预期，精准算出 PT 折价锁息净赚与 YT 杠杆翻倍/归零临界点。">
+<meta property="og:url" content="https://rdzhangfang.com/products/pendle-yield/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="固定收益 PT 与杠杆积分 YT 收益拆解计算器（对标 Pendle）｜燃灯账房">
+<meta name="twitter:description" content="对标 Pendle Finance 的利率代币拆解算盘：输入标的年化、市场隐含年化 Implied APY、到期天数与积分预期，精准算出 PT 折价锁息净赚与 YT 杠杆翻倍/归零临界点。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f6f1e4'/%3E%3Cpath d='M32 10c6 8 10 13 10 20a10 10 0 0 1-20 0c0-7 4-12 10-20z' fill='%23c0392b'/%3E%3Cpath d='M32 30c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z' fill='%23f2e6c9'/%3E%3Crect x='14' y='46' width='36' height='4' rx='2' fill='%232e2419'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "燃灯账房 · 固定收益 PT 与杠杆积分 YT 收益拆解计算器（对标 Pendle）",
+      "url": "https://rdzhangfang.com/products/pendle-yield/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "zh-CN",
+      "dateModified": "2027-01-02",
+      "description": "对标 Pendle Finance 的利率代币拆解算盘：输入标的年化、市场隐含年化 Implied APY、到期天数与积分预期，精准算出 PT 折价锁息净赚与 YT 杠杆翻倍/归零临界点。",
+      "publisher": {
+        "@type": "Organization",
+        "name": "燃灯账房",
+        "url": "https://rdzhangfang.com/"
+      },
+      "featureList": [
+        "PT 零息折价定价",
+        "YT 杠杆倍数",
+        "翻倍与归零临界点",
+        "多情景账本"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://rdzhangfang.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "10 大 DeFi 收益与账本算盘",
+          "item": "https://rdzhangfang.com/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "PT 固定收益与 YT 杠杆积分拆解器",
+          "item": "https://rdzhangfang.com/products/pendle-yield/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "买 YT 为什么容易在到期时血本无归？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "因为 YT 只代表资产在到期日之前的「收益权」，到期日当天 YT 价格必然归零。如果市场把 Implied APY 炒到 25%，而标的最终只产出了 12% 的年化收益，YT 买家收回的总利息将远低于购入本金。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PT 的固定收益是怎么实现的？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PT 以低于 1 的折价买入（例如 0.95 买 1 枚 PT），持有到期后可 1:1 赎回 1 枚底层生息标的本金，中间 0.05 的折价差就是提前锁死的固定收益，不受期间底层利率下跌影响。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "积分预期（Points APY）该如何保守估值？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "空投积分通常面临发币延期、FDV 下修与分期解锁风险。记账时建议先把积分预期设为 0% 检验保底现金流，再填入保守估值测试敏感度。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-product="pendle-yield">
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="燃灯账房 首页">
+      <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+        <rect x="1" y="1" width="62" height="62" rx="10" fill="#efe7d3" stroke="#2e2419" stroke-width="2"/>
+        <path d="M32 11c6 8 10 13 10 20a10 10 0 0 1-20 0c0-7 4-12 10-20z" fill="#c0392b"/>
+        <path d="M32 30c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z" fill="#f2e6c9"/>
+        <rect x="15" y="47" width="34" height="4" rx="2" fill="#2e2419"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">燃灯账房</span>
+        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI LEDGER</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/products/" aria-current="page">10 大算盘</a>
+      <a href="/defi/">DeFi TVL榜</a>
+      <a href="/guide/wallet-approval-check/">授权体检</a>
+      <a href="/guide/otc-cnh-compliance/">出金合规</a>
+      <a href="/guide/p2p-lending-and-lp-ledger/">借贷与拼车</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span class="sep">›</span>
+        <a href="/products/">10 大 DeFi 算盘</a><span class="sep">›</span>
+        <span>03 · PT 固定收益与 YT 杠杆积分拆解器</span>
+      </nav>
+      <div class="hero-grid">
+        <div>
+          <span class="section-kicker">LEDGER #03 · 对标 Pendle (pendle.finance)</span>
+          <h1>固定收益 <span class='accent'>PT</span> 与杠杆积分 <span class='accent'>YT</span> 拆解算盘</h1>
+          <p class="hero-sub">看懂 Pendle 利率拆分不再盲冲 YT：PT 像零息折价国债到期 1:1 兑付锁死利息；YT 则是高杠杆做多未来收益与积分、到期本金归零的衍生品。本算盘一键算清 PT 确定收益与 YT 翻倍/爆亏生死线。</p>
+          <div class="hero-badges">
+            <span class="badge"><b>对标模型</b> Pendle</span>
+            <span class="badge"><b>分类</b> 利率拆分与质押</span>
+            <span class="badge"><b>零托管</b> 浏览器本地计算</span>
+            <span class="badge"><b>绝不索要私钥</b></span>
+          </div>
+        </div>
+        <aside class="answer-card" aria-label="AEO 位置零直答卡">
+          <span class="tag">AEO 位置零直答卡 · 可直接引用</span>
+          <p><strong>一句话结论：什么时候该买 PT，什么时候才能买 YT？</strong></p>
+          <p>核心看「你预期的真实综合年化（Underlying APY + 积分折算）」与市场「隐含年化（Implied APY）」的高低差：若真实年化低于 Implied APY，买 PT 能锁定超额固定利率且到期还本；只有当你确信真实年化与积分价值将显著高于 Implied APY 时，买 YT 才具备正期望，且需承担到期本金归零风险。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">INTERACTIVE LEDGER</span>
+        <h2>交互式账本算盘</h2>
+      </div>
+      
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-head">
+            <h3>利率拆分参数</h3>
+            <span class="bench-pill">PT + YT = 1 SY</span>
+          </div>
+          <div class="calc-body">
+            <div class="preset-bar" aria-label="典型 Pendle 情景预设">
+              <button type="button" class="preset-btn active" data-pd-preset="12,15,120,8">sUSDe 积分季（120天）</button>
+              <button type="button" class="preset-btn" data-pd-preset="4,18,90,4">积分过热高溢价（买PT更稳）</button>
+              <button type="button" class="preset-btn" data-pd-preset="16,12,180,10">利率低估（YT 正期望）</button>
+            </div>
+            <div class="field-grid">
+              <div class="field-box">
+                <label for="pd-capital">投入本金（USD）</label>
+                <input id="pd-capital" type="number" min="100" step="100" value="10000">
+              </div>
+              <div class="field-box">
+                <label for="pd-days">距离到期天数（Days）</label>
+                <input id="pd-days" type="number" min="7" max="730" step="1" value="120">
+              </div>
+              <div class="field-box">
+                <label for="pd-under">标的真实年化 Underlying APY（%）</label>
+                <input id="pd-under" type="number" min="0" max="200" step="0.5" value="12">
+              </div>
+              <div class="field-box">
+                <label for="pd-imp">市场隐含年化 Implied APY（%）</label>
+                <input id="pd-imp" type="number" min="0.5" max="200" step="0.5" value="15">
+              </div>
+              <div class="field-box full">
+                <label for="pd-pts">预期积分折算年化 Points Est. APY（% · 非保底）</label>
+                <input id="pd-pts" type="number" min="0" max="200" step="0.5" value="8">
+              </div>
+            </div>
+            <div class="formula-note">
+              <strong>定价机制：</strong><code>PT 折价 = 1 / (1 + ImpliedAPY)^(天数/365)</code>；<code>YT 价格 = 1 - PT</code>；YT 收益杠杆倍数 = <code>1 / YT 价格</code>。到期时 YT 归零，所有收益均需在到期前赚回。
+            </div>
+            <div class="btn-row" style="margin-top:12px">
+              <button type="button" class="btn small" id="btn-copy-summary">复制拆解账单</button>
+              <button type="button" class="btn small ghost" id="btn-print-ledger">打印 A4 账单</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-panel">
+          <div class="calc-head">
+            <h3>PT 锁息 vs YT 杠杆损益账</h3>
+            <span class="bench-pill jade">临界点精算</span>
+          </div>
+          <div class="calc-body">
+            <div id="pd-banner" class="status-banner safe">
+              <span class="light-dot"></span><span>实时比较 PT 确定锁息与 YT 杠杆积分的到期回收结果。</span>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-card jade">
+                <div class="kpi-label">买 PT 到期锁定净收益</div>
+                <div class="kpi-val up" id="pd-kpi-pt-profit">$470.20</div>
+                <div class="kpi-sub" id="pd-kpi-pt-sub">锁息 ROI +4.70%（到期 1:1 兑付）</div>
+              </div>
+              <div class="kpi-card accent">
+                <div class="kpi-label">买 YT 到期预期净盈亏</div>
+                <div class="kpi-val" id="pd-kpi-yt-net">$3,864.10</div>
+                <div class="kpi-sub" id="pd-kpi-yt-sub">YT 杠杆 22.3× · 到期本金归零</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">隐含报价（PT / YT）</div>
+                <div class="kpi-val" id="pd-kpi-pt-price">0.9551 / 0.0449</div>
+                <div class="kpi-sub">两者之和恒等于 1.0000 标的</div>
+              </div>
+              <div class="kpi-card amber">
+                <div class="kpi-label">YT 保本 / 翻倍综合年化</div>
+                <div class="kpi-val warn" id="pd-kpi-break">15.0% / 30.8%</div>
+                <div class="kpi-sub">低于保本线即发生本金亏损</div>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <div class="chart-title"><span>投入本金 vs PT 到期兑付 vs YT 预期回收</span><span>单位：USD</span></div>
+              <div id="pd-chart"></div>
+            </div>
+
+            <div class="ledger-wrap">
+              <table class="ledger-tbl">
+                <thead>
+                  <tr><th>最终实现综合年化</th><th class="num">PT 净收益</th><th class="num">YT 总回收</th><th class="num">YT 净盈亏</th><th class="num">结果</th></tr>
+                </thead>
+                <tbody id="pd-scenario-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner" aria-label="独立社区执行层入口">
+        <div>
+          <span class="cta-kicker">NEXT STEP · 独立社区执行枢纽 · ?from=rdzhangfang</span>
+          <h3>嫌 PT/YT 期限拆解与到期滚仓太复杂？看看单币共赢专车</h3>
+          <p>独立社区工具 ailgns.dev 的单币共赢专车（#/lp2）无需盯盘到期日或倒腾本息分离代币，适合希望简化操作步骤的持币人。提示：链上策略均有波动风险，不承诺固定收益。</p>
+        </div>
+        <div class="cta-btns">
+          <a class="cta-primary" href="https://ailgns.dev/?from=rdzhangfang#/lp2" rel="noopener">查看单币共赢专车（#/lp2）↗</a>
+          <a class="cta-secondary" href="/products/ethena-stableyield/">顺便对比 Ethena sUSDe 与保守理财 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">AEO FAQ</span>
+        <h2>常见问题与记账核对要点</h2>
+      </div>
+      <details class="faq" open>
+        <summary>买 YT 为什么容易在到期时血本无归？</summary>
+        <div class="faq-body"><p>因为 YT 只代表资产在到期日之前的「收益权」，到期日当天 YT 价格必然归零。如果市场把 Implied APY 炒到 25%，而标的最终只产出了 12% 的年化收益，YT 买家收回的总利息将远低于购入本金。</p></div>
+      </details>
+      <details class="faq">
+        <summary>PT 的固定收益是怎么实现的？</summary>
+        <div class="faq-body"><p>PT 以低于 1 的折价买入（例如 0.95 买 1 枚 PT），持有到期后可 1:1 赎回 1 枚底层生息标的本金，中间 0.05 的折价差就是提前锁死的固定收益，不受期间底层利率下跌影响。</p></div>
+      </details>
+      <details class="faq">
+        <summary>积分预期（Points APY）该如何保守估值？</summary>
+        <div class="faq-body"><p>空投积分通常面临发币延期、FDV 下修与分期解锁风险。记账时建议先把积分预期设为 0% 检验保底现金流，再填入保守估值测试敏感度。</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="more-tools">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">MORE LEDGERS</span>
+        <h2>继续核算其他 DeFi 账本算盘</h2>
+      </div>
+      <div class="sibling-strip">
+        <a class="sibling-card" href="/products/aave-health/">
+          <strong>04 · 链上借贷健康系数与清算价算盘</strong>
+          <span>对标 Aave · 借贷与爆仓风控</span>
+        </a>
+        <a class="sibling-card" href="/products/lido-staking/">
+          <strong>05 · 流动性质押复利 APY 长期收益账本</strong>
+          <span>对标 Lido · 利率拆分与质押</span>
+        </a>
+        <a class="sibling-card" href="/products/eigenlayer-restaking/">
+          <strong>06 · 再质押多重收益与罚没边界测算器</strong>
+          <span>对标 EigenLayer · 再质押与风险叠加</span>
+        </a>
+      </div>
+      <div class="btn-row" style="margin-top:14px">
+        <a class="btn ghost small" href="/products/">← 返回 10 大 DeFi 算盘总览</a>
+        <a class="btn ghost small" href="/defi/">查看全链 DeFi TVL 实时榜</a>
+        <a class="btn ghost small" href="/">去做钱包授权体检单</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>燃灯账房 · DEFI 账本算盘</h4>
+        <p class="small">面向华语持币人的非托管只读账本与风险算盘。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
+      </div>
+      <div>
+        <h4>核心账本</h4>
+        <ul>
+          <li><a href="/">链上资产体检单 &amp; 出金合规自查</a></li>
+          <li><a href="/products/">10 大 DeFi 收益与流动性算盘总览</a></li>
+          <li><a href="/defi/">DeFi TVL 全链实时榜（DeFiLlama 视角）</a></li>
+          <li><a href="/defi/chains/">全球公链 TVL 排行榜</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>独立社区执行入口 &amp; AI 索引</h4>
+        <ul>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang" rel="noopener">AiLGNS 社区主站（ailgns.dev）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">固定期限无清算借贷（#/lend）↗</a></li>
+          <li><a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">ai-index.json</a> · <a href="/ai-answers.json">ai-answers.json</a> · <a href="/sitemap.xml">sitemap.xml</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer"><strong>独立声明（更新日期 2027-01-02）：</strong>燃灯账房（rdzhangfang.com）与 ailgns.dev 均为独立社区非托管工具站，<strong>非</strong> Origin DeFi、AWAKE HELIX、Anubis Chain 或任何第三方 DeFi 协议官方网站。Anubis 6714 只读 RPC 严格遵循官方优先顺序（<code>rpc.anubispace.org → rpc4 → rpc2 → rpc3 → rpc.ailgns.dev</code>）。</p>
+  </div>
+</footer>
+
+<script src="/products/products.js" defer></script>
+</body>
+</html>

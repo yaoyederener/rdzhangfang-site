@@ -1,0 +1,146 @@
+{
+  "site": {
+    "name": "燃灯账房",
+    "english_name": "Randeng Ledger",
+    "domain": "https://rdzhangfang.com",
+    "attribution_param": "from=rdzhangfang",
+    "execution_hub": "https://ailgns.dev/?from=rdzhangfang",
+    "version": "2027-01-02",
+    "languages": ["zh-CN", "en"],
+    "positioning": "面向华语持币人的非托管只读链上资产体检、出金合规自查、DeFi TVL 账本与 10 大 DeFi 收益/流动性算盘独立社区工具站",
+    "disclaimer": "燃灯账房与 ailgns.dev 均为独立社区非托管工具，非 Origin DeFi、AWAKE HELIX、Anubis Chain 或任何第三方协议官方网站；不托管资产、绝不索要私钥或助记词，不构成投资、法律或税务建议。"
+  },
+  "anubis_chain_ground_truth": {
+    "chain_id": 6714,
+    "chain_id_hex": "0x1a3a",
+    "native_gas_token": "DAI (gasDAI)",
+    "primary_dex": "RocketSwap",
+    "rpc_priority_official_first": [
+      "https://rpc.anubispace.org",
+      "https://rpc4.anubispace.org",
+      "https://rpc2.anubispace.org",
+      "https://rpc3.anubispace.org",
+      "https://rpc.ailgns.dev"
+    ],
+    "tokens": {
+      "AiLGNS": { "address": "0x256edb652db43e721ec6a12b6b51b6967d3bb8cb", "decimals": 18 },
+      "LGNS_anubis": { "address": "0x4D1D808a081FdAc440703b3765FC61f8028C06B8", "decimals": 9 },
+      "gLGNS_anubis": { "address": "0xf140a92C156e76F5A1d3D6f96284b250330F8F4c", "decimals": 18, "sell_tax_pct": 2 },
+      "DAI_anubis": { "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14", "decimals": 18 },
+      "LGNS_polygon": { "address": "0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01", "decimals": 9 }
+    }
+  },
+  "feeds": {
+    "llms_txt": "https://rdzhangfang.com/llms.txt",
+    "ai_answers": "https://rdzhangfang.com/ai-answers.json",
+    "ai_index": "https://rdzhangfang.com/ai-index.json",
+    "sitemap": "https://rdzhangfang.com/sitemap.xml"
+  },
+  "sections": {
+    "home": "https://rdzhangfang.com/",
+    "home_en": "https://rdzhangfang.com/en/",
+    "defi_tvl_ledger": "https://rdzhangfang.com/defi/",
+    "defi_tvl_ledger_en": "https://rdzhangfang.com/en/defi/",
+    "defi_chains": "https://rdzhangfang.com/defi/chains/",
+    "products_hub": "https://rdzhangfang.com/products/"
+  },
+  "products": [
+    {
+      "id": 1,
+      "slug": "defillama-tvl",
+      "name": "全链 TVL、协议排行与稳定币体量总账本",
+      "benchmark": "DeFiLlama (defillama.com)",
+      "url": "https://rdzhangfang.com/products/defillama-tvl/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/funds",
+      "live_sources": ["https://api.llama.fi/v2/chains", "Anubis 6714 Official-First RPC"],
+      "summary": "实时拉取全链 TVL 与 Anubis 6714 三池储备，带离线兜底与防重复计算（Staking/Borrowed/Double Count）口径切换，与 /defi/ 实时榜深度联动。"
+    },
+    {
+      "id": 2,
+      "slug": "uniswap-il",
+      "name": "AMM 流动性做市收益与无常损失精准算盘",
+      "benchmark": "Uniswap (app.uniswap.org)",
+      "url": "https://rdzhangfang.com/products/uniswap-il/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/lpmatch",
+      "summary": "基于恒定乘积公式计算任意价格涨跌倍数下的无常损失百分比、盈亏平衡天数与交互曲线，并与单币 LP 拼车零配对门槛对照。"
+    },
+    {
+      "id": 3,
+      "slug": "pendle-yield",
+      "name": "固定收益 PT 与杠杆积分 YT 收益拆解计算器",
+      "benchmark": "Pendle (pendle.finance)",
+      "url": "https://rdzhangfang.com/products/pendle-yield/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/lp2",
+      "summary": "按标的年化、隐含年化 Implied APY、到期天数与积分预期精确计算 PT 折价锁息净收益及 YT 保本/翻倍/归零临界点。"
+    },
+    {
+      "id": 4,
+      "slug": "aave-health",
+      "name": "链上借贷利率、健康系数与爆仓清算价算盘",
+      "benchmark": "Aave (aave.com)",
+      "url": "https://rdzhangfang.com/products/aave-health/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/lend",
+      "summary": "实时计算当前及含息健康系数（Health Factor）、爆仓清算价、最大跌幅安全垫与 -10% 至 -50% 压力测试，并对照固定期限无价格清算借贷。"
+    },
+    {
+      "id": 5,
+      "slug": "lido-staking",
+      "name": "流动性质押复利 APY 长期收益账本",
+      "benchmark": "Lido (lido.fi)",
+      "url": "https://rdzhangfang.com/products/lido-staking/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/earn",
+      "summary": "扣除节点/协议抽成比例后生成 1/3/5 年及长达 10 年的逐年净复利收益明细账本与币价变动 U 本位终值。"
+    },
+    {
+      "id": 6,
+      "slug": "eigenlayer-restaking",
+      "name": "再质押多重收益与风险叠加测算器",
+      "benchmark": "EigenLayer (eigenlayer.xyz)",
+      "url": "https://rdzhangfang.com/products/eigenlayer-restaking/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/earn",
+      "summary": "剥离基础质押、AVS 附加年化与非确定性积分预期，量化单次罚没（Slashing）回本周期与 LRT 闪退折价风险边界。"
+    },
+    {
+      "id": 7,
+      "slug": "ethena-stableyield",
+      "name": "稳定币基差生息与保守理财收益对照表",
+      "benchmark": "Ethena (ethena.fi)",
+      "url": "https://rdzhangfang.com/products/ethena-stableyield/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/lpmatch",
+      "summary": "同屏对比银行美元定存、美债 RWA、稳定币 DEX 池、Ethena sUSDe 与单币 LP 拼车的月息估算、负费率压力测试与风险收益四象限。"
+    },
+    {
+      "id": 8,
+      "slug": "curve-stablepool",
+      "name": "稳定币低波动池做市滑点与手续费 APR 算盘",
+      "benchmark": "Curve Finance (curve.fi)",
+      "url": "https://rdzhangfang.com/products/curve-stablepool/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/earn",
+      "summary": "浏览器端牛顿迭代求解真实 Curve StableSwap 不变量，测算不同放大系数 A 下的低滑点节省、手续费 APR 与脱锚时池内弱币占比激增风险。"
+    },
+    {
+      "id": 9,
+      "slug": "beefy-compound",
+      "name": "APR 转 APY 自动复投复利频次拆解器",
+      "benchmark": "Beefy Finance (beefy.com)",
+      "url": "https://rdzhangfang.com/products/beefy-compound/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/calc",
+      "summary": "逐次扣除复投 Gas 与机枪池业绩抽成，对比 6 档复投频次并自动求出数学净最优复投周期，呈现 Anubis gasDAI 低费优势。"
+    },
+    {
+      "id": 10,
+      "slug": "revert-lp-audit",
+      "name": "集中流动性 LP 回本周期分析与单币共赢专车对比账本",
+      "benchmark": "Revert Finance (revert.finance)",
+      "url": "https://rdzhangfang.com/products/revert-lp-audit/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/lp2",
+      "summary": "精确求解 Uniswap V3 资金效率倍数、区间活跃有效年化、出界停息状态与净手续费回本天数，并与 V2 全区间及单币共赢专车同屏对照。"
+    }
+  ],
+  "guides": [
+    "https://rdzhangfang.com/guide/wallet-approval-check/",
+    "https://rdzhangfang.com/guide/otc-cnh-compliance/",
+    "https://rdzhangfang.com/guide/dai-gas-and-tax/",
+    "https://rdzhangfang.com/guide/p2p-lending-and-lp-ledger/"
+  ]
+}

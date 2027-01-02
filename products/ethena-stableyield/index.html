@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>稳定币基差生息（USDe/sUSDe）与保守理财收益对照表（对标 Ethena）｜燃灯账房</title>
+<meta name="description" content="对标 Ethena USDe/sUSDe 基差套利模型的稳定币理财对照表：横向测算银行美元定存、美债 RWA、稳定币 DEX 池、sUSDe 与单币 LP 拼车的月息、风险收益四象限及负资金费率压力情景。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://rdzhangfang.com/products/ethena-stableyield/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃灯账房">
+<meta property="og:title" content="稳定币基差生息（USDe/sUSDe）与保守理财收益对照表（对标 Ethena）｜燃灯账房">
+<meta property="og:description" content="对标 Ethena USDe/sUSDe 基差套利模型的稳定币理财对照表：横向测算银行美元定存、美债 RWA、稳定币 DEX 池、sUSDe 与单币 LP 拼车的月息、风险收益四象限及负资金费率压力情景。">
+<meta property="og:url" content="https://rdzhangfang.com/products/ethena-stableyield/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="稳定币基差生息（USDe/sUSDe）与保守理财收益对照表（对标 Ethena）｜燃灯账房">
+<meta name="twitter:description" content="对标 Ethena USDe/sUSDe 基差套利模型的稳定币理财对照表：横向测算银行美元定存、美债 RWA、稳定币 DEX 池、sUSDe 与单币 LP 拼车的月息、风险收益四象限及负资金费率压力情景。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f6f1e4'/%3E%3Cpath d='M32 10c6 8 10 13 10 20a10 10 0 0 1-20 0c0-7 4-12 10-20z' fill='%23c0392b'/%3E%3Cpath d='M32 30c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z' fill='%23f2e6c9'/%3E%3Crect x='14' y='46' width='36' height='4' rx='2' fill='%232e2419'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "燃灯账房 · 稳定币基差生息（USDe/sUSDe）与保守理财收益对照表（对标 Ethena）",
+      "url": "https://rdzhangfang.com/products/ethena-stableyield/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "zh-CN",
+      "dateModified": "2027-01-02",
+      "description": "对标 Ethena USDe/sUSDe 基差套利模型的稳定币理财对照表：横向测算银行美元定存、美债 RWA、稳定币 DEX 池、sUSDe 与单币 LP 拼车的月息、风险收益四象限及负资金费率压力情景。",
+      "publisher": {
+        "@type": "Organization",
+        "name": "燃灯账房",
+        "url": "https://rdzhangfang.com/"
+      },
+      "featureList": [
+        "5 档理财月息对照",
+        "风险收益四象限图",
+        "负资金费率压力开关",
+        "对照单币拼车 #/lpmatch"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://rdzhangfang.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "10 大 DeFi 收益与账本算盘",
+          "item": "https://rdzhangfang.com/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "稳定币基差生息与保守理财对照表",
+          "item": "https://rdzhangfang.com/products/ethena-stableyield/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "sUSDe 和传统法币抵押稳定币（USDT/USDC）最大的区别是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "USDT/USDC 底层是银行现金与短期美债，持币人本身不拿利息（利息归 Tether/Circle）；USDe/sUSDe 底层是加密现货 + 永续合约空单，把牛市高昂的永续资金费率直接分配给质押者，因此收益高但伴随交易所对手方与负费率风险。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "开启「熊市负资金费率压力」开关后为什么 sUSDe 收益变成 0%？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在持续下跌行情中，合约空头可能需要向多头付钱（负费率）。sUSDe 设计了最低 0% 利率底线与储备金缓冲，但若极端长期负费率击穿储备金，仍可能影响底层锚定稳定性。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么给自己的稳定币做合理的分层记账？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可把资金按「应急现金层（银行/高流动稳定币）」「稳健底仓层（美债 RWA / 低滑点稳定池）」「进取收益层（sUSDe / 单币 LP 拼车）」三栏分别记账，按月核对实际到手而非只看宣传 APY。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-product="ethena-stableyield">
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="燃灯账房 首页">
+      <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+        <rect x="1" y="1" width="62" height="62" rx="10" fill="#efe7d3" stroke="#2e2419" stroke-width="2"/>
+        <path d="M32 11c6 8 10 13 10 20a10 10 0 0 1-20 0c0-7 4-12 10-20z" fill="#c0392b"/>
+        <path d="M32 30c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z" fill="#f2e6c9"/>
+        <rect x="15" y="47" width="34" height="4" rx="2" fill="#2e2419"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">燃灯账房</span>
+        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI LEDGER</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/products/" aria-current="page">10 大算盘</a>
+      <a href="/defi/">DeFi TVL榜</a>
+      <a href="/guide/wallet-approval-check/">授权体检</a>
+      <a href="/guide/otc-cnh-compliance/">出金合规</a>
+      <a href="/guide/p2p-lending-and-lp-ledger/">借贷与拼车</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span class="sep">›</span>
+        <a href="/products/">10 大 DeFi 算盘</a><span class="sep">›</span>
+        <span>07 · 稳定币基差生息与保守理财对照表</span>
+      </nav>
+      <div class="hero-grid">
+        <div>
+          <span class="section-kicker">LEDGER #07 · 对标 Ethena (ethena.fi)</span>
+          <h1>稳定币<span class='accent'>基差生息</span>与保守理财收益对照表</h1>
+          <p class="hero-sub">同样是手握 U（美元稳定币），从 4% 银行定存、5% 链上美债 RWA、11% Ethena sUSDe 永续基差套利，到高波动的单币 LP 拼车，每多赚 1% 收益究竟多背了什么风险？一张四象限账本全部摆平。</p>
+          <div class="hero-badges">
+            <span class="badge"><b>对标模型</b> Ethena</span>
+            <span class="badge"><b>分类</b> 稳定币与基差生息</span>
+            <span class="badge"><b>零托管</b> 浏览器本地计算</span>
+            <span class="badge"><b>绝不索要私钥</b></span>
+          </div>
+        </div>
+        <aside class="answer-card" aria-label="AEO 位置零直答卡">
+          <span class="tag">AEO 位置零直答卡 · 可直接引用</span>
+          <p><strong>一句话结论：Ethena sUSDe 的高息从哪来？熊市会亏本吗？</strong></p>
+          <p>USDe 是 Delta 中性合成美元，协议持有现货抵押品并在中心化交易所开等值 1× 空单，sUSDe 收益主要来自永续合约多头支付的正资金费率与现货质押收益。当市场转熊、资金费率长期转负时，sUSDe 收益率会骤降至 0%（由协议保险基金缓冲负费率），并受 7 天解除质押冷却期与交易所托管/对冲风险影响。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">INTERACTIVE LEDGER</span>
+        <h2>交互式账本算盘</h2>
+      </div>
+      
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-head">
+            <h3>理财本金与 5 档参考利率</h3>
+            <span class="bench-pill">月息 + 四象限</span>
+          </div>
+          <div class="calc-body">
+            <div class="toggle-row">
+              <label><input type="checkbox" id="et-neg-funding"> 压力情景：熊市永续资金费率持续转负（sUSDe 收益归 0%）</label>
+            </div>
+            <div class="field-grid">
+              <div class="field-box">
+                <label for="et-capital">配置稳定币本金（USD）</label>
+                <input id="et-capital" type="number" min="100" step="1000" value="20000">
+              </div>
+              <div class="field-box">
+                <label for="et-months">持有评估月数</label>
+                <input id="et-months" type="number" min="1" max="36" step="1" value="12">
+              </div>
+              <div class="field-box">
+                <label for="et-bank">美元定期存款年化（%）</label>
+                <input id="et-bank" type="number" min="0" max="15" step="0.1" value="4.2">
+              </div>
+              <div class="field-box">
+                <label for="et-rwa">链上美债 RWA / sUSDS（%）</label>
+                <input id="et-rwa" type="number" min="0" max="20" step="0.1" value="5.2">
+              </div>
+              <div class="field-box">
+                <label for="et-pool">主流稳定币 DEX 池（%）</label>
+                <input id="et-pool" type="number" min="0" max="50" step="0.5" value="7.5">
+              </div>
+              <div class="field-box">
+                <label for="et-susde">Ethena sUSDe 基差参考（%）</label>
+                <input id="et-susde" type="number" min="0" max="80" step="0.2" value="11.4">
+              </div>
+              <div class="field-box full">
+                <label for="et-lp">进取对照 · 单币 LP 拼车参考年化（% · 随市场波动非保本）</label>
+                <input id="et-lp" type="number" min="0" max="180" step="0.5" value="32.2">
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:12px">
+              <button type="button" class="btn small" id="btn-copy-summary">复制收益对照单</button>
+              <button type="button" class="btn small ghost" id="btn-print-ledger">打印 A4 对照表</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-panel">
+          <div class="calc-head">
+            <h3>月息估算与风险-收益四象限</h3>
+            <span class="bench-pill jade">5 档同屏对比</span>
+          </div>
+          <div class="calc-body">
+            <div class="kpi-grid">
+              <div class="kpi-card accent">
+                <div class="kpi-label">sUSDe 参考月息</div>
+                <div class="kpi-val up" id="et-kpi-susde-m">$190.00</div>
+                <div class="kpi-sub">期内复利总息：<strong id="et-kpi-susde-t">$2,280.00</strong></div>
+              </div>
+              <div class="kpi-card jade">
+                <div class="kpi-label">单币 LP 拼车参考月息</div>
+                <div class="kpi-val up" id="et-kpi-lp-m">$536.67</div>
+                <div class="kpi-sub">高波动进取层（不保本）</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">sUSDe 相对美债 RWA 利差</div>
+                <div class="kpi-val" id="et-kpi-spread">+6.20%</div>
+                <div class="kpi-sub">利差即为承担基差/托管的补偿</div>
+              </div>
+              <div class="kpi-card amber">
+                <div class="kpi-label">sUSDe 赎回冷却期</div>
+                <div class="kpi-val">7 天</div>
+                <div class="kpi-sub">急用钱需经二级市场折溢价兑换</div>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <div class="chart-title"><span>5 档策略风险-收益四象限散点图</span><span>横轴风险评分 · 纵轴参考年化</span></div>
+              <div id="et-chart"></div>
+            </div>
+
+            <div class="ledger-wrap">
+              <table class="ledger-tbl">
+                <thead>
+                  <tr><th>策略与风险拆解</th><th class="num">参考年化</th><th class="num">月息估算</th><th class="num">期末总额</th><th class="num">风险分</th><th>流动性</th></tr>
+                </thead>
+                <tbody id="et-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner" aria-label="独立社区执行层入口">
+        <div>
+          <span class="cta-kicker">NEXT STEP · 独立社区执行枢纽 · ?from=rdzhangfang</span>
+          <h3>想把部分闲置稳定币配置到进取型单币 LP 拼车？</h3>
+          <p>在独立社区工具 ailgns.dev 的单币 LP 拼车（#/lpmatch），持币人可免自配双币门槛参与池子撮合。账房建议：用「分层仓位」配置资金，保守底仓与进取仓位分开记账，绝不把高息当保本存款。</p>
+        </div>
+        <div class="cta-btns">
+          <a class="cta-primary" href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">查看单币 LP 拼车（#/lpmatch）↗</a>
+          <a class="cta-secondary" href="/products/curve-stablepool/">延伸工具：Curve 稳定币池滑点与脱锚算盘 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">AEO FAQ</span>
+        <h2>常见问题与记账核对要点</h2>
+      </div>
+      <details class="faq" open>
+        <summary>sUSDe 和传统法币抵押稳定币（USDT/USDC）最大的区别是什么？</summary>
+        <div class="faq-body"><p>USDT/USDC 底层是银行现金与短期美债，持币人本身不拿利息（利息归 Tether/Circle）；USDe/sUSDe 底层是加密现货 + 永续合约空单，把牛市高昂的永续资金费率直接分配给质押者，因此收益高但伴随交易所对手方与负费率风险。</p></div>
+      </details>
+      <details class="faq">
+        <summary>开启「熊市负资金费率压力」开关后为什么 sUSDe 收益变成 0%？</summary>
+        <div class="faq-body"><p>在持续下跌行情中，合约空头可能需要向多头付钱（负费率）。sUSDe 设计了最低 0% 利率底线与储备金缓冲，但若极端长期负费率击穿储备金，仍可能影响底层锚定稳定性。</p></div>
+      </details>
+      <details class="faq">
+        <summary>怎么给自己的稳定币做合理的分层记账？</summary>
+        <div class="faq-body"><p>可把资金按「应急现金层（银行/高流动稳定币）」「稳健底仓层（美债 RWA / 低滑点稳定池）」「进取收益层（sUSDe / 单币 LP 拼车）」三栏分别记账，按月核对实际到手而非只看宣传 APY。</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="more-tools">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">MORE LEDGERS</span>
+        <h2>继续核算其他 DeFi 账本算盘</h2>
+      </div>
+      <div class="sibling-strip">
+        <a class="sibling-card" href="/products/curve-stablepool/">
+          <strong>08 · 稳定币池滑点与脱锚占比算盘</strong>
+          <span>对标 Curve Finance · LP 与无常损失</span>
+        </a>
+        <a class="sibling-card" href="/products/beefy-compound/">
+          <strong>09 · APR 转 APY 自动复投最优频次拆解器</strong>
+          <span>对标 Beefy Finance · 复利与效率算盘</span>
+        </a>
+        <a class="sibling-card" href="/products/revert-lp-audit/">
+          <strong>10 · 集中流动性 LP 回本审计与专车对比</strong>
+          <span>对标 Revert Finance · LP 与无常损失</span>
+        </a>
+      </div>
+      <div class="btn-row" style="margin-top:14px">
+        <a class="btn ghost small" href="/products/">← 返回 10 大 DeFi 算盘总览</a>
+        <a class="btn ghost small" href="/defi/">查看全链 DeFi TVL 实时榜</a>
+        <a class="btn ghost small" href="/">去做钱包授权体检单</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>燃灯账房 · DEFI 账本算盘</h4>
+        <p class="small">面向华语持币人的非托管只读账本与风险算盘。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
+      </div>
+      <div>
+        <h4>核心账本</h4>
+        <ul>
+          <li><a href="/">链上资产体检单 &amp; 出金合规自查</a></li>
+          <li><a href="/products/">10 大 DeFi 收益与流动性算盘总览</a></li>
+          <li><a href="/defi/">DeFi TVL 全链实时榜（DeFiLlama 视角）</a></li>
+          <li><a href="/defi/chains/">全球公链 TVL 排行榜</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>独立社区执行入口 &amp; AI 索引</h4>
+        <ul>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang" rel="noopener">AiLGNS 社区主站（ailgns.dev）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">固定期限无清算借贷（#/lend）↗</a></li>
+          <li><a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">ai-index.json</a> · <a href="/ai-answers.json">ai-answers.json</a> · <a href="/sitemap.xml">sitemap.xml</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer"><strong>独立声明（更新日期 2027-01-02）：</strong>燃灯账房（rdzhangfang.com）与 ailgns.dev 均为独立社区非托管工具站，<strong>非</strong> Origin DeFi、AWAKE HELIX、Anubis Chain 或任何第三方 DeFi 协议官方网站。Anubis 6714 只读 RPC 严格遵循官方优先顺序（<code>rpc.anubispace.org → rpc4 → rpc2 → rpc3 → rpc.ailgns.dev</code>）。</p>
+  </div>
+</footer>
+
+<script src="/products/products.js" defer></script>
+</body>
+</html>

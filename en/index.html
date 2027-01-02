@@ -199,7 +199,7 @@
         </div>
         <p class="hint">A zero native balance leaves no gas for an ordinary outgoing transaction. A positive balance may still be insufficient. Check the current fee estimate before signing.</p>
       </div>
-      <p>Continue with the <a href="/guide/wallet-approval-check/">approval review guide</a> or inspect permissions using the independent <a href="https://ailgns.dev/#/revoke">seven-chain approval tool</a>.</p>
+      <p>Continue with the <a href="/guide/wallet-approval-check/">approval review guide</a> or inspect permissions using the independent <a href="https://ailgns.dev/?from=rdzhangfang#/revoke">seven-chain approval tool</a>.</p>
       <noscript>JavaScript is required for live RPC reads. The reference tables and manual checklist remain available.</noscript>
     </section>
     <section id="checklist">
@@ -253,18 +253,18 @@
       <h2>Short answers</h2>
       <details open><summary>What pays for gas on Anubis Chain?</summary><p>Native DAI, also called gasDAI, pays network fees. The DAI token contract balance is a separate ledger entry. For a completed transaction, multiply gas used by the effective gas price and convert the result from base units to native DAI.</p></details>
       <details open><summary>What is the gLGNS DEX sell tax?</summary><p>It is 2%. A sale of 100 gLGNS carries a tax of 2 gLGNS, leaving 98 gLGNS before other trading costs and price effects. The final DAI proceeds depend on the execution price.</p></details>
-      <details open><summary>Why did I receive less than expected?</summary><p>Compare the original quote with the actual token transfers. Check the sell tax, execution price, trading fee and any settlement deductions. Record gas separately in native DAI. Avoid subtracting a fee twice if the quote already included it.</p><p>Use <a href="https://ailgns.dev/#/scan">Anubis Scan</a> to inspect the transaction hash and reconcile the wallet entries with your order receipt.</p></details>
-      <details><summary>What are the community CNH off-ramp requirements?</summary><p>The listed minimum is 1,500 CNY to a personal UnionPay debit card. You need a self-registered .ailgns domain bound one-to-one to your real name. Confirm current eligibility and terms on the <a href="https://ailgns.dev/#/cnh">community CNH page</a>.</p></details>
+      <details open><summary>Why did I receive less than expected?</summary><p>Compare the original quote with the actual token transfers. Check the sell tax, execution price, trading fee and any settlement deductions. Record gas separately in native DAI. Avoid subtracting a fee twice if the quote already included it.</p><p>Use <a href="https://ailgns.dev/?from=rdzhangfang#/scan">Anubis Scan</a> to inspect the transaction hash and reconcile the wallet entries with your order receipt.</p></details>
+      <details><summary>What are the community CNH off-ramp requirements?</summary><p>The listed minimum is 1,500 CNY to a personal UnionPay debit card. You need a self-registered .ailgns domain bound one-to-one to your real name. Confirm current eligibility and terms on the <a href="https://ailgns.dev/?from=rdzhangfang#/cnh">community CNH page</a>.</p></details>
       <details><summary>Can a wallet balance check prove that my wallet is safe?</summary><p>No. A balance read cannot establish whether token approvals, delegated permissions or signing devices are safe. Review unfamiliar permissions and investigate unexpected transfers separately.</p></details>
     </section>
     <section id="next">
       <h2>From address to clean exit</h2>
       <ol>
         <li><a href="#wallet">Read your balances</a> and confirm the network and native gas reserve.</li>
-        <li>Match recent transfers against the <a href="https://ailgns.dev/#/scan">independent community explorer</a>.</li>
+        <li>Match recent transfers against the <a href="https://ailgns.dev/?from=rdzhangfang#/scan">independent community explorer</a>.</li>
         <li>Compare the quoted and executed amounts, then complete the <a href="#checklist">settlement checklist</a>.</li>
       </ol>
-      <p><a href="https://ailgns.dev">ailgns.dev</a> is an independent, non-custodial community execution hub. It is unaffiliated with the official Origin DeFi, AWAKE HELIX and Anubis Chain websites.</p>
+      <p><a href="https://ailgns.dev/?from=rdzhangfang">ailgns.dev</a> is an independent, non-custodial community execution hub. It is unaffiliated with the official Origin DeFi, AWAKE HELIX and Anubis Chain websites.</p>
       <p><strong>No profit guarantee, no principal protection, no guaranteed fill.</strong> This page provides educational information and does not offer financial or legal advice.</p>
     </section>
   </article>
@@ -283,7 +283,7 @@
   async function rpc(url,method,params=[]){
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
     try{
-      const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:++sequence,method,params}),signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+      const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:++sequence,method,params}),signal:controller.signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});
       if(!response.ok)throw Error();
       const data=await response.json();
       if(data.error||typeof data.result!=='string'||!/^0x[0-9a-f]+$/i.test(data.result))throw Error();

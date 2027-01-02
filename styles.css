@@ -379,3 +379,44 @@ table{display:block;overflow-x:auto;max-width:100%}
 /* arena-mobile-guard-2 */
 html,body,main,.wrap,article,section,figure{max-width:100vw;overflow-x:clip}
 .wrap *{min-width:0}
+
+/* ---------- 首页 10 大 DeFi 算盘入口与手册卡 ---------- */
+.home-prod-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;
+}
+.home-prod-card{
+  display:flex;flex-direction:column;gap:4px;padding:14px 16px;
+  background:#fbf7ed;border:1px solid var(--rule);border-radius:var(--radius);
+  box-shadow:var(--shadow);color:var(--ink);border-bottom:1px solid var(--rule);
+  transition:transform .14s, border-color .14s, background .14s;
+}
+.home-prod-card:hover{
+  transform:translateY(-2px);border-color:var(--cinnabar);background:#fffcf4;color:var(--ink);
+}
+.home-prod-card .hp-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.home-prod-card .hp-num{
+  font-family:var(--mono);font-size:.72rem;font-weight:700;padding:1px 7px;
+  border-radius:4px;background:var(--ink-2);color:#fbf8ee;
+}
+.home-prod-card .hp-bench{
+  font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--cinnabar-2);
+  background:var(--cinnabar-soft);padding:1px 7px;border-radius:999px;
+}
+.home-prod-card strong{font-family:var(--serif);font-size:.98rem;color:var(--ink);margin-top:2px}
+.home-prod-card span:last-child{font-size:.8rem;color:var(--ink-3);line-height:1.5}
+
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.guide-card{
+  display:flex;flex-direction:column;gap:6px;padding:16px;
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:var(--radius);
+  box-shadow:var(--shadow);color:var(--ink);
+}
+.guide-card:hover{border-color:var(--cinnabar);background:#fbf7ed;color:var(--ink)}
+.guide-num{font-family:var(--mono);font-size:.74rem;color:var(--cinnabar-2);font-weight:700}
+.guide-card h3{margin:0;font-size:1rem;color:var(--ink)}
+.guide-card p{margin:0;font-size:.86rem;color:var(--ink-2);flex:1}
+.guide-more{font-size:.82rem;font-weight:700;color:var(--cinnabar-2)}
+
+@media (max-width:640px){
+  .home-prod-grid,.guide-grid{grid-template-columns:1fr}
+}

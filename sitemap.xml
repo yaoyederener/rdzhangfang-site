@@ -148,4 +148,81 @@
   <priority>0.85</priority>
 </url>
 
+<url>
+  <loc>https://rdzhangfang.com/products/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.95</priority>
+</url>
+
+<url>
+  <loc>https://rdzhangfang.com/products/defillama-tvl/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <changefreq>daily</changefreq>
+  <priority>0.9</priority>
+</url>
+
+<url>
+  <loc>https://rdzhangfang.com/products/uniswap-il/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+</url>
+
+<url>
+  <loc>https://rdzhangfang.com/products/pendle-yield/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+</url>
+
+<url>
+  <loc>https://rdzhangfang.com/products/aave-health/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+</url>
+
+<url>
+  <loc>https://rdzhangfang.com/products/lido-staking/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+</url>
+
+<url>
+  <loc>https://rdzhangfang.com/products/eigenlayer-restaking/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+</url>
+
+<url>
+  <loc>https://rdzhangfang.com/products/ethena-stableyield/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+</url>
+
+<url>
+  <loc>https://rdzhangfang.com/products/curve-stablepool/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+</url>
+
+<url>
+  <loc>https://rdzhangfang.com/products/beefy-compound/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+</url>
+
+<url>
+  <loc>https://rdzhangfang.com/products/revert-lp-audit/</loc>
+  <lastmod>2027-01-02</lastmod>
+  <changefreq>weekly</changefreq>
+  <priority>0.9</priority>
+</url>
+
 </urlset>

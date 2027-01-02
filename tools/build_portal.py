@@ -1343,7 +1343,7 @@ def build_protocols_archive_page(all_portal_entities):
         ("Pendle", "Yield Split", "$4.72B", "/defi/protocols/pendle/", "/products/pendle-yield/", "PT/YT 固定收益 · 12 市场"),
         ("Jito", "Solana LST", "$3.48B", "/defi/protocols/jito/", "/products/lido-staking/jitosol/", "Solana MEV 质押龙头"),
         ("Hyperliquid", "Perp L1", "$2.94B", "/defi/protocols/hyperliquid/", "/products/defillama-tvl/hyperliquid-l1/", "链上订单簿永续霸主"),
-        ("RocketSwap / Anubis 6714", "Anubis DEX", "$198.40M", "/defi/protocols/anubis-dex/", "/products/anubis-hub/", "原生 gasDAI 生态 · 12 实体"),
+        ("RocketSwap / Anubis 6714", "Anubis DEX", "$204.88M", "/defi/protocols/anubis-dex/", "/products/anubis-hub/", "原生 gasDAI 生态 · 12 实体"),
     ]
     proto_cards = []
     for nm, cat, tvl, durl, purl, note in defi_protos:
@@ -1542,7 +1542,7 @@ def build_anubis_hub_page():
             <span><span class="live-dot" id="an-live-dot"></span><span id="an-live-status">正在通过官方优先只读 RPC 核验 Anubis 6714 核心三池…</span></span>
           </div>
           <div class="portal-stats-bar">
-            <div class="portal-stat-box"><span class="ps-k">核心三池实盘 TVL</span><span class="ps-v accent" id="an-kpi-tvl">$198.40M</span></div>
+            <div class="portal-stat-box"><span class="ps-k">核心三池实盘 TVL</span><span class="ps-v accent" id="an-kpi-tvl">$204.88M</span></div>
             <div class="portal-stat-box"><span class="ps-k">AiLGNS 池内比价</span><span class="ps-v jade" id="an-kpi-px">只读核验中</span></div>
             <div class="portal-stat-box"><span class="ps-k">AiLGNS/DAI 主池</span><span class="ps-v" id="an-kpi-dai-pool">$86.61M</span></div>
             <div class="portal-stat-box"><span class="ps-k">最新核验区块</span><span class="ps-v" id="an-kpi-block">#23,101,256</span></div>
@@ -2783,7 +2783,7 @@ def main():
         {"t": "Pendle 协议 TVL 档案（/defi/protocols/pendle/）", "u": "/defi/protocols/pendle/", "g": "DeFi 协议", "s": "Yield · TVL $4.72B", "k": "pendle pt yt yield tvl"},
         {"t": "Jito 协议 TVL 档案（/defi/protocols/jito/）", "u": "/defi/protocols/jito/", "g": "DeFi 协议", "s": "Solana LST · TVL $3.48B", "k": "jito jto solana jitosol tvl"},
         {"t": "Hyperliquid 协议档案（/defi/protocols/hyperliquid/）", "u": "/defi/protocols/hyperliquid/", "g": "DeFi 协议", "s": "Derivatives · TVL $2.94B", "k": "hyperliquid hype perp tvl"},
-        {"t": "RocketSwap / Anubis 6714 核心池档案", "u": "/defi/protocols/anubis-dex/", "g": "DeFi 协议", "s": "Anubis 6714 DEX · TVL $198.40M", "k": "anubis rocketswap ailgns lgns tvl"},
+        {"t": "RocketSwap / Anubis 6714 核心池档案", "u": "/defi/protocols/anubis-dex/", "g": "DeFi 协议", "s": "Anubis 6714 DEX · TVL $204.88M", "k": "anubis rocketswap ailgns lgns tvl"},
         {"t": "Randeng Ledger English Home (/en/)", "u": "/en/", "g": "English", "s": "English wallet checkup & Anubis 6714 guide", "k": "english en home wallet check"},
         {"t": "Multi-Chain DeFi TVL Ledger (/en/defi/)", "u": "/en/defi/", "g": "English", "s": "English DeFiLlama methodology TVL ledger", "k": "english en defi tvl ledger"},
         {"t": "钱包授权怎么查、怎么撤销？（操作手册）", "u": "/guide/wallet-approval-check/", "g": "操作手册", "s": "只读 RPC 查无限额授权与撤销前 5 确认", "k": "钱包 授权 撤销 revoke allowance"},

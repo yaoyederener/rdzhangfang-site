@@ -1,13 +1,17 @@
 {
   "site": {
     "name": "燃灯账房",
-    "english_name": "Randeng Ledger",
+    "english_name": "Randeng Ledger Mega DeFi Portal",
     "domain": "https://rdzhangfang.com",
     "attribution_param": "from=rdzhangfang",
     "execution_hub": "https://ailgns.dev/?from=rdzhangfang",
     "version": "2027-01-02",
-    "languages": ["zh-CN", "en"],
-    "positioning": "面向华语持币人的非托管只读链上资产体检、出金合规自查、DeFi TVL 账本与 10 大 DeFi 收益/流动性算盘独立社区工具站",
+    "total_indexable_pages": 155,
+    "languages": [
+      "zh-CN",
+      "en"
+    ],
+    "positioning": "全站 155+ 页非托管只读 DeFi 收益、TVL、无常损失、PT/YT、借贷清算、流动性质押、再质押、稳定币生息、Curve 滑点、自动复投、V3 集中流动性实体门户与链上体检/出金合规工具站",
     "disclaimer": "燃灯账房与 ailgns.dev 均为独立社区非托管工具，非 Origin DeFi、AWAKE HELIX、Anubis Chain 或任何第三方协议官方网站；不托管资产、绝不索要私钥或助记词，不构成投资、法律或税务建议。"
   },
   "anubis_chain_ground_truth": {
@@ -23,11 +27,27 @@
       "https://rpc.ailgns.dev"
     ],
     "tokens": {
-      "AiLGNS": { "address": "0x256edb652db43e721ec6a12b6b51b6967d3bb8cb", "decimals": 18 },
-      "LGNS_anubis": { "address": "0x4D1D808a081FdAc440703b3765FC61f8028C06B8", "decimals": 9 },
-      "gLGNS_anubis": { "address": "0xf140a92C156e76F5A1d3D6f96284b250330F8F4c", "decimals": 18, "sell_tax_pct": 2 },
-      "DAI_anubis": { "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14", "decimals": 18 },
-      "LGNS_polygon": { "address": "0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01", "decimals": 9 }
+      "AiLGNS": {
+        "address": "0x256edb652db43e721ec6a12b6b51b6967d3bb8cb",
+        "decimals": 18
+      },
+      "LGNS_anubis": {
+        "address": "0x4D1D808a081FdAc440703b3765FC61f8028C06B8",
+        "decimals": 9
+      },
+      "gLGNS_anubis": {
+        "address": "0xf140a92C156e76F5A1d3D6f96284b250330F8F4c",
+        "decimals": 18,
+        "sell_tax_pct": 2
+      },
+      "DAI_anubis": {
+        "address": "0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14",
+        "decimals": 18
+      },
+      "LGNS_polygon": {
+        "address": "0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01",
+        "decimals": 9
+      }
     }
   },
   "feeds": {
@@ -36,105 +56,732 @@
     "ai_index": "https://rdzhangfang.com/ai-index.json",
     "sitemap": "https://rdzhangfang.com/sitemap.xml"
   },
-  "sections": {
+  "mega_portals": {
     "home": "https://rdzhangfang.com/",
-    "home_en": "https://rdzhangfang.com/en/",
+    "products_hall": "https://rdzhangfang.com/products/",
     "defi_tvl_ledger": "https://rdzhangfang.com/defi/",
     "defi_tvl_ledger_en": "https://rdzhangfang.com/en/defi/",
-    "defi_chains": "https://rdzhangfang.com/defi/chains/",
-    "products_hub": "https://rdzhangfang.com/products/"
+    "chains_14_hub": "https://rdzhangfang.com/products/defillama-tvl/chains/",
+    "pools_46_ranking": "https://rdzhangfang.com/products/pools/",
+    "protocols_archive": "https://rdzhangfang.com/products/protocols/",
+    "yield_matrix": "https://rdzhangfang.com/products/yield-matrix/",
+    "anubis_6714_hub": "https://rdzhangfang.com/products/anubis-hub/",
+    "glossary_30_terms": "https://rdzhangfang.com/products/glossary/"
   },
-  "products": [
+  "strategy_comparisons": [
+    {
+      "slug": "pt-vs-yt",
+      "title": "Pendle PT 固定收益 vs YT 杠杆积分：深度收益与归零风险对照",
+      "url": "https://rdzhangfang.com/products/compare/pt-vs-yt/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/lp2"
+    },
+    {
+      "slug": "uniswap-v2-vs-v3",
+      "title": "Uniswap V2 全区间 vs V3 集中流动性 vs 单币 LP 拼车深度对照",
+      "url": "https://rdzhangfang.com/products/compare/uniswap-v2-vs-v3/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/lpmatch"
+    },
+    {
+      "slug": "aave-vs-fixed-lend",
+      "title": "Aave 价格清算借贷 vs 固定期限无价格清算 P2P 借贷深度对照",
+      "url": "https://rdzhangfang.com/products/compare/aave-vs-fixed-lend/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/lend"
+    },
+    {
+      "slug": "steth-vs-eigenlayer",
+      "title": "Lido 原生 LST 流动性质押 vs EigenLayer LRT 再质押深度风控对照",
+      "url": "https://rdzhangfang.com/products/compare/steth-vs-eigenlayer/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/earn"
+    },
+    {
+      "slug": "susde-vs-rwa",
+      "title": "Ethena sUSDe 永续基差 vs 美债 RWA（sUSDS / sDAI / USDY）对照",
+      "url": "https://rdzhangfang.com/products/compare/susde-vs-rwa/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/lpmatch"
+    },
+    {
+      "slug": "curve-vs-uniswap",
+      "title": "Curve StableSwap 稳定池 vs Uniswap V3 0.01% 稳定币池深度对照",
+      "url": "https://rdzhangfang.com/products/compare/curve-vs-uniswap/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/earn"
+    },
+    {
+      "slug": "manual-vs-auto-compound",
+      "title": "手动复投 vs Beefy 自动机枪池 vs Anubis 原生 gasDAI 低费复利对照",
+      "url": "https://rdzhangfang.com/products/compare/manual-vs-auto-compound/",
+      "cta": "https://ailgns.dev/?from=rdzhangfang#/calc"
+    }
+  ],
+  "sub_portals": [
     {
       "id": 1,
       "slug": "defillama-tvl",
-      "name": "全链 TVL、协议排行与稳定币体量总账本",
-      "benchmark": "DeFiLlama (defillama.com)",
+      "name": "全链 TVL 与稳定币体量总账本",
+      "benchmark": "DeFiLlama",
       "url": "https://rdzhangfang.com/products/defillama-tvl/",
       "cta": "https://ailgns.dev/?from=rdzhangfang#/funds",
-      "live_sources": ["https://api.llama.fi/v2/chains", "Anubis 6714 Official-First RPC"],
-      "summary": "实时拉取全链 TVL 与 Anubis 6714 三池储备，带离线兜底与防重复计算（Staking/Borrowed/Double Count）口径切换，与 /defi/ 实时榜深度联动。"
+      "entity_count": 15,
+      "entities": [
+        {
+          "slug": "ethereum",
+          "name": "Ethereum（以太坊主网）",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/ethereum/"
+        },
+        {
+          "slug": "solana",
+          "name": "Solana 主网",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/solana/"
+        },
+        {
+          "slug": "bsc",
+          "name": "BNB Smart Chain (BSC)",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/bsc/"
+        },
+        {
+          "slug": "arbitrum",
+          "name": "Arbitrum One",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/arbitrum/"
+        },
+        {
+          "slug": "base",
+          "name": "Base（Coinbase L2）",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/base/"
+        },
+        {
+          "slug": "polygon",
+          "name": "Polygon PoS",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/polygon/"
+        },
+        {
+          "slug": "tron",
+          "name": "TRON（波场链）",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/tron/"
+        },
+        {
+          "slug": "avalanche",
+          "name": "Avalanche C-Chain",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/avalanche/"
+        },
+        {
+          "slug": "optimism",
+          "name": "OP Mainnet (Optimism)",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/optimism/"
+        },
+        {
+          "slug": "sui",
+          "name": "Sui 主网",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/sui/"
+        },
+        {
+          "slug": "ton",
+          "name": "TON（The Open Network）",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/ton/"
+        },
+        {
+          "slug": "mantle",
+          "name": "Mantle Network",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/mantle/"
+        },
+        {
+          "slug": "hyperliquid-l1",
+          "name": "Hyperliquid L1",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/hyperliquid-l1/"
+        },
+        {
+          "slug": "anubis-6714",
+          "name": "Anubis Chain (6714)",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/anubis-6714/"
+        }
+      ]
     },
     {
       "id": 2,
       "slug": "uniswap-il",
-      "name": "AMM 流动性做市收益与无常损失精准算盘",
-      "benchmark": "Uniswap (app.uniswap.org)",
+      "name": "AMM 做市收益与无常损失算盘",
+      "benchmark": "Uniswap",
       "url": "https://rdzhangfang.com/products/uniswap-il/",
       "cta": "https://ailgns.dev/?from=rdzhangfang#/lpmatch",
-      "summary": "基于恒定乘积公式计算任意价格涨跌倍数下的无常损失百分比、盈亏平衡天数与交互曲线，并与单币 LP 拼车零配对门槛对照。"
+      "entity_count": 14,
+      "entities": [
+        {
+          "slug": "eth-usdt",
+          "name": "ETH / USDT",
+          "url": "https://rdzhangfang.com/products/uniswap-il/eth-usdt/"
+        },
+        {
+          "slug": "eth-usdc",
+          "name": "ETH / USDC",
+          "url": "https://rdzhangfang.com/products/uniswap-il/eth-usdc/"
+        },
+        {
+          "slug": "wbtc-eth",
+          "name": "WBTC / ETH",
+          "url": "https://rdzhangfang.com/products/uniswap-il/wbtc-eth/"
+        },
+        {
+          "slug": "sol-usdc",
+          "name": "SOL / USDC",
+          "url": "https://rdzhangfang.com/products/uniswap-il/sol-usdc/"
+        },
+        {
+          "slug": "bnb-usdt",
+          "name": "BNB / USDT",
+          "url": "https://rdzhangfang.com/products/uniswap-il/bnb-usdt/"
+        },
+        {
+          "slug": "arb-eth",
+          "name": "ARB / ETH",
+          "url": "https://rdzhangfang.com/products/uniswap-il/arb-eth/"
+        },
+        {
+          "slug": "op-eth",
+          "name": "OP / ETH",
+          "url": "https://rdzhangfang.com/products/uniswap-il/op-eth/"
+        },
+        {
+          "slug": "matic-usdc",
+          "name": "POL (MATIC) / USDC",
+          "url": "https://rdzhangfang.com/products/uniswap-il/matic-usdc/"
+        },
+        {
+          "slug": "link-eth",
+          "name": "LINK / ETH",
+          "url": "https://rdzhangfang.com/products/uniswap-il/link-eth/"
+        },
+        {
+          "slug": "uni-eth",
+          "name": "UNI / ETH",
+          "url": "https://rdzhangfang.com/products/uniswap-il/uni-eth/"
+        },
+        {
+          "slug": "lgns-dai",
+          "name": "LGNS / DAI",
+          "url": "https://rdzhangfang.com/products/uniswap-il/lgns-dai/"
+        },
+        {
+          "slug": "ailgns-dai",
+          "name": "AiLGNS / DAI",
+          "url": "https://rdzhangfang.com/products/uniswap-il/ailgns-dai/"
+        },
+        {
+          "slug": "glgns-dai",
+          "name": "gLGNS / DAI（含 2% 卖出税精算）",
+          "url": "https://rdzhangfang.com/products/uniswap-il/glgns-dai/"
+        },
+        {
+          "slug": "usdt-dai",
+          "name": "USDT / DAI",
+          "url": "https://rdzhangfang.com/products/uniswap-il/usdt-dai/"
+        }
+      ]
     },
     {
       "id": 3,
       "slug": "pendle-yield",
-      "name": "固定收益 PT 与杠杆积分 YT 收益拆解计算器",
-      "benchmark": "Pendle (pendle.finance)",
+      "name": "PT 固定收益与 YT 杠杆积分拆解器",
+      "benchmark": "Pendle",
       "url": "https://rdzhangfang.com/products/pendle-yield/",
       "cta": "https://ailgns.dev/?from=rdzhangfang#/lp2",
-      "summary": "按标的年化、隐含年化 Implied APY、到期天数与积分预期精确计算 PT 折价锁息净收益及 YT 保本/翻倍/归零临界点。"
+      "entity_count": 12,
+      "entities": [
+        {
+          "slug": "pt-susde",
+          "name": "PT-sUSDe / YT-sUSDe",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-susde/"
+        },
+        {
+          "slug": "pt-usde",
+          "name": "PT-USDe / YT-USDe",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-usde/"
+        },
+        {
+          "slug": "pt-eeth",
+          "name": "PT-eETH / YT-eETH",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-eeth/"
+        },
+        {
+          "slug": "pt-weeth",
+          "name": "PT-weETH / YT-weETH",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-weeth/"
+        },
+        {
+          "slug": "pt-ezeth",
+          "name": "PT-ezETH / YT-ezETH",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-ezeth/"
+        },
+        {
+          "slug": "pt-rseth",
+          "name": "PT-rsETH / YT-rsETH",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-rseth/"
+        },
+        {
+          "slug": "pt-wsteth",
+          "name": "PT-wstETH / YT-wstETH",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-wsteth/"
+        },
+        {
+          "slug": "pt-sfrxeth",
+          "name": "PT-sfrxETH / YT-sfrxETH",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-sfrxeth/"
+        },
+        {
+          "slug": "pt-sdai",
+          "name": "PT-sDAI / YT-sDAI",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-sdai/"
+        },
+        {
+          "slug": "pt-susds",
+          "name": "PT-sUSDS / YT-sUSDS",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-susds/"
+        },
+        {
+          "slug": "pt-lbtc",
+          "name": "PT-LBTC / YT-LBTC",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-lbtc/"
+        },
+        {
+          "slug": "pt-solvbtc",
+          "name": "PT-SolvBTC.BBN / YT",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-solvbtc/"
+        }
+      ]
     },
     {
       "id": 4,
       "slug": "aave-health",
-      "name": "链上借贷利率、健康系数与爆仓清算价算盘",
-      "benchmark": "Aave (aave.com)",
+      "name": "链上借贷健康系数与清算价算盘",
+      "benchmark": "Aave",
       "url": "https://rdzhangfang.com/products/aave-health/",
       "cta": "https://ailgns.dev/?from=rdzhangfang#/lend",
-      "summary": "实时计算当前及含息健康系数（Health Factor）、爆仓清算价、最大跌幅安全垫与 -10% 至 -50% 压力测试，并对照固定期限无价格清算借贷。"
+      "entity_count": 12,
+      "entities": [
+        {
+          "slug": "eth",
+          "name": "ETH (WETH) 抵押清算模型",
+          "url": "https://rdzhangfang.com/products/aave-health/eth/"
+        },
+        {
+          "slug": "wsteth",
+          "name": "wstETH 抵押清算与 E-Mode 模型",
+          "url": "https://rdzhangfang.com/products/aave-health/wsteth/"
+        },
+        {
+          "slug": "wbtc",
+          "name": "WBTC 抵押清算模型",
+          "url": "https://rdzhangfang.com/products/aave-health/wbtc/"
+        },
+        {
+          "slug": "cbeth",
+          "name": "cbETH 抵押清算模型",
+          "url": "https://rdzhangfang.com/products/aave-health/cbeth/"
+        },
+        {
+          "slug": "reth",
+          "name": "rETH (Rocket Pool) 抵押清算模型",
+          "url": "https://rdzhangfang.com/products/aave-health/reth/"
+        },
+        {
+          "slug": "usdc",
+          "name": "USDC 稳定币抵押清算模型",
+          "url": "https://rdzhangfang.com/products/aave-health/usdc/"
+        },
+        {
+          "slug": "usdt",
+          "name": "USDT 抵押清算与风控模型",
+          "url": "https://rdzhangfang.com/products/aave-health/usdt/"
+        },
+        {
+          "slug": "dai",
+          "name": "DAI 抵押清算与 Anubis 对照模型",
+          "url": "https://rdzhangfang.com/products/aave-health/dai/"
+        },
+        {
+          "slug": "link",
+          "name": "LINK 抵押清算模型",
+          "url": "https://rdzhangfang.com/products/aave-health/link/"
+        },
+        {
+          "slug": "aave",
+          "name": "AAVE 代币抵押清算模型",
+          "url": "https://rdzhangfang.com/products/aave-health/aave/"
+        },
+        {
+          "slug": "lgns-collateral",
+          "name": "LGNS 抵押借贷 vs 无价格清算 P2P 对比模型",
+          "url": "https://rdzhangfang.com/products/aave-health/lgns-collateral/"
+        },
+        {
+          "slug": "ailgns-collateral",
+          "name": "AiLGNS 抵押借贷与风控边界模型",
+          "url": "https://rdzhangfang.com/products/aave-health/ailgns-collateral/"
+        }
+      ]
     },
     {
       "id": 5,
       "slug": "lido-staking",
       "name": "流动性质押复利 APY 长期收益账本",
-      "benchmark": "Lido (lido.fi)",
+      "benchmark": "Lido",
       "url": "https://rdzhangfang.com/products/lido-staking/",
       "cta": "https://ailgns.dev/?from=rdzhangfang#/earn",
-      "summary": "扣除节点/协议抽成比例后生成 1/3/5 年及长达 10 年的逐年净复利收益明细账本与币价变动 U 本位终值。"
+      "entity_count": 10,
+      "entities": [
+        {
+          "slug": "steth",
+          "name": "Lido stETH（Rebase 龙头）",
+          "url": "https://rdzhangfang.com/products/lido-staking/steth/"
+        },
+        {
+          "slug": "wsteth",
+          "name": "Lido wstETH（DeFi 封装首选）",
+          "url": "https://rdzhangfang.com/products/lido-staking/wsteth/"
+        },
+        {
+          "slug": "reth",
+          "name": "Rocket Pool rETH",
+          "url": "https://rdzhangfang.com/products/lido-staking/reth/"
+        },
+        {
+          "slug": "cbeth",
+          "name": "Coinbase cbETH",
+          "url": "https://rdzhangfang.com/products/lido-staking/cbeth/"
+        },
+        {
+          "slug": "frxeth",
+          "name": "Frax sfrxETH",
+          "url": "https://rdzhangfang.com/products/lido-staking/frxeth/"
+        },
+        {
+          "slug": "jitosol",
+          "name": "Jito JitoSOL（Solana MEV 质押）",
+          "url": "https://rdzhangfang.com/products/lido-staking/jitosol/"
+        },
+        {
+          "slug": "msol",
+          "name": "Marinade mSOL",
+          "url": "https://rdzhangfang.com/products/lido-staking/msol/"
+        },
+        {
+          "slug": "bnbsol",
+          "name": "Binance Staked SOL (BNSOL) / slisBNB",
+          "url": "https://rdzhangfang.com/products/lido-staking/bnbsol/"
+        },
+        {
+          "slug": "s-avax",
+          "name": "BENQI sAVAX",
+          "url": "https://rdzhangfang.com/products/lido-staking/s-avax/"
+        },
+        {
+          "slug": "lgns-stake",
+          "name": "LGNS / AiLGNS 生态质押与社区赚币复利账本",
+          "url": "https://rdzhangfang.com/products/lido-staking/lgns-stake/"
+        }
+      ]
     },
     {
       "id": 6,
       "slug": "eigenlayer-restaking",
-      "name": "再质押多重收益与风险叠加测算器",
-      "benchmark": "EigenLayer (eigenlayer.xyz)",
+      "name": "再质押多重收益与罚没边界测算器",
+      "benchmark": "EigenLayer",
       "url": "https://rdzhangfang.com/products/eigenlayer-restaking/",
       "cta": "https://ailgns.dev/?from=rdzhangfang#/earn",
-      "summary": "剥离基础质押、AVS 附加年化与非确定性积分预期，量化单次罚没（Slashing）回本周期与 LRT 闪退折价风险边界。"
+      "entity_count": 10,
+      "entities": [
+        {
+          "slug": "etherfi-eeth",
+          "name": "ether.fi (eETH / weETH)",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/etherfi-eeth/"
+        },
+        {
+          "slug": "renzo-ezeth",
+          "name": "Renzo (ezETH)",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/renzo-ezeth/"
+        },
+        {
+          "slug": "kelp-rseth",
+          "name": "Kelp DAO (rsETH)",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/kelp-rseth/"
+        },
+        {
+          "slug": "puffer-pufeth",
+          "name": "Puffer Finance (pufETH)",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/puffer-pufeth/"
+        },
+        {
+          "slug": "swell-rsweth",
+          "name": "Swell Network (rswETH)",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/swell-rsweth/"
+        },
+        {
+          "slug": "symbiotic",
+          "name": "Symbiotic（多资产无许可再质押）",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/symbiotic/"
+        },
+        {
+          "slug": "eigenda",
+          "name": "EigenDA（旗舰数据可用层 AVS）",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/eigenda/"
+        },
+        {
+          "slug": "lagrange",
+          "name": "Lagrange（ZK 协处理器 AVS）",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/lagrange/"
+        },
+        {
+          "slug": "omni-network",
+          "name": "Omni Network（以太坊 Rollup 互操作 AVS）",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/omni-network/"
+        },
+        {
+          "slug": "karak",
+          "name": "Karak Network（通用全链再质押）",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/karak/"
+        }
+      ]
     },
     {
       "id": 7,
       "slug": "ethena-stableyield",
-      "name": "稳定币基差生息与保守理财收益对照表",
-      "benchmark": "Ethena (ethena.fi)",
+      "name": "稳定币基差生息与保守理财对照表",
+      "benchmark": "Ethena",
       "url": "https://rdzhangfang.com/products/ethena-stableyield/",
       "cta": "https://ailgns.dev/?from=rdzhangfang#/lpmatch",
-      "summary": "同屏对比银行美元定存、美债 RWA、稳定币 DEX 池、Ethena sUSDe 与单币 LP 拼车的月息估算、负费率压力测试与风险收益四象限。"
+      "entity_count": 10,
+      "entities": [
+        {
+          "slug": "susde",
+          "name": "Ethena sUSDe（永续基差生息龙头）",
+          "url": "https://rdzhangfang.com/products/ethena-stableyield/susde/"
+        },
+        {
+          "slug": "usde",
+          "name": "Ethena USDe（零息合成美元底座）",
+          "url": "https://rdzhangfang.com/products/ethena-stableyield/usde/"
+        },
+        {
+          "slug": "susds",
+          "name": "Sky sUSDS（原 MakerDAO 升级储蓄稳币）",
+          "url": "https://rdzhangfang.com/products/ethena-stableyield/susds/"
+        },
+        {
+          "slug": "sdai",
+          "name": "Spark / Maker sDAI（经典 DSR 储蓄币）",
+          "url": "https://rdzhangfang.com/products/ethena-stableyield/sdai/"
+        },
+        {
+          "slug": "usd0pp",
+          "name": "Usual USD0++（4 年锁仓国债债券）",
+          "url": "https://rdzhangfang.com/products/ethena-stableyield/usd0pp/"
+        },
+        {
+          "slug": "sfrxusd",
+          "name": "Frax sfrxUSD（机构 RWA 多策略生息美元）",
+          "url": "https://rdzhangfang.com/products/ethena-stableyield/sfrxusd/"
+        },
+        {
+          "slug": "pyusd",
+          "name": "PayPal PYUSD（支付巨头合规激励池）",
+          "url": "https://rdzhangfang.com/products/ethena-stableyield/pyusd/"
+        },
+        {
+          "slug": "usdy",
+          "name": "Ondo USDY（链上短期美债生息票据）",
+          "url": "https://rdzhangfang.com/products/ethena-stableyield/usdy/"
+        },
+        {
+          "slug": "dai-anubis",
+          "name": "DAI (Anubis 6714 原生 gasDAI 生息对照)",
+          "url": "https://rdzhangfang.com/products/ethena-stableyield/dai-anubis/"
+        },
+        {
+          "slug": "usdt-anubis",
+          "name": "USDT 跨链入出与 Anubis 生态理财分层对照",
+          "url": "https://rdzhangfang.com/products/ethena-stableyield/usdt-anubis/"
+        }
+      ]
     },
     {
       "id": 8,
       "slug": "curve-stablepool",
-      "name": "稳定币低波动池做市滑点与手续费 APR 算盘",
-      "benchmark": "Curve Finance (curve.fi)",
+      "name": "稳定币池滑点与脱锚占比算盘",
+      "benchmark": "Curve Finance",
       "url": "https://rdzhangfang.com/products/curve-stablepool/",
       "cta": "https://ailgns.dev/?from=rdzhangfang#/earn",
-      "summary": "浏览器端牛顿迭代求解真实 Curve StableSwap 不变量，测算不同放大系数 A 下的低滑点节省、手续费 APR 与脱锚时池内弱币占比激增风险。"
+      "entity_count": 10,
+      "entities": [
+        {
+          "slug": "3pool",
+          "name": "Curve 3pool (DAI / USDC / USDT)",
+          "url": "https://rdzhangfang.com/products/curve-stablepool/3pool/"
+        },
+        {
+          "slug": "steth-eth",
+          "name": "Curve stETH / ETH 锚定池",
+          "url": "https://rdzhangfang.com/products/curve-stablepool/steth-eth/"
+        },
+        {
+          "slug": "tricrypto2",
+          "name": "Curve Tricrypto2 (USDT / WBTC / WETH)",
+          "url": "https://rdzhangfang.com/products/curve-stablepool/tricrypto2/"
+        },
+        {
+          "slug": "crvusd-usdc",
+          "name": "Curve crvUSD / USDC 核心锚定池",
+          "url": "https://rdzhangfang.com/products/curve-stablepool/crvusd-usdc/"
+        },
+        {
+          "slug": "crvusd-usdt",
+          "name": "Curve crvUSD / USDT 稳定锚定池",
+          "url": "https://rdzhangfang.com/products/curve-stablepool/crvusd-usdt/"
+        },
+        {
+          "slug": "frax-usdc",
+          "name": "Curve FRAX / USDC Basepool",
+          "url": "https://rdzhangfang.com/products/curve-stablepool/frax-usdc/"
+        },
+        {
+          "slug": "susd-pool",
+          "name": "Curve sUSD / 3CRV 历史老牌池",
+          "url": "https://rdzhangfang.com/products/curve-stablepool/susd-pool/"
+        },
+        {
+          "slug": "pyusd-usdc",
+          "name": "Curve PYUSD / USDC 合规稳定池",
+          "url": "https://rdzhangfang.com/products/curve-stablepool/pyusd-usdc/"
+        },
+        {
+          "slug": "usde-usdc",
+          "name": "Curve USDe / USDC 合成锚定池",
+          "url": "https://rdzhangfang.com/products/curve-stablepool/usde-usdc/"
+        },
+        {
+          "slug": "dai-usdt-anubis",
+          "name": "DAI / USDT 低滑点稳币池模型（Anubis 6714 参考）",
+          "url": "https://rdzhangfang.com/products/curve-stablepool/dai-usdt-anubis/"
+        }
+      ]
     },
     {
       "id": 9,
       "slug": "beefy-compound",
-      "name": "APR 转 APY 自动复投复利频次拆解器",
-      "benchmark": "Beefy Finance (beefy.com)",
+      "name": "APR 转 APY 自动复投最优频次拆解器",
+      "benchmark": "Beefy Finance",
       "url": "https://rdzhangfang.com/products/beefy-compound/",
       "cta": "https://ailgns.dev/?from=rdzhangfang#/calc",
-      "summary": "逐次扣除复投 Gas 与机枪池业绩抽成，对比 6 档复投频次并自动求出数学净最优复投周期，呈现 Anubis gasDAI 低费优势。"
+      "entity_count": 10,
+      "entities": [
+        {
+          "slug": "arbitrum-eth-usdc",
+          "name": "Arbitrum ETH/USDC 自动复投策略",
+          "url": "https://rdzhangfang.com/products/beefy-compound/arbitrum-eth-usdc/"
+        },
+        {
+          "slug": "base-aerodrome",
+          "name": "Base Aerodrome AERO 复投机枪池",
+          "url": "https://rdzhangfang.com/products/beefy-compound/base-aerodrome/"
+        },
+        {
+          "slug": "polygon-quickswap",
+          "name": "Polygon QuickSwap 低费复投策略",
+          "url": "https://rdzhangfang.com/products/beefy-compound/polygon-quickswap/"
+        },
+        {
+          "slug": "bsc-pancake",
+          "name": "BSC PancakeSwap CAKE 复投机枪池",
+          "url": "https://rdzhangfang.com/products/beefy-compound/bsc-pancake/"
+        },
+        {
+          "slug": "optimism-velodrome",
+          "name": "Optimism Velodrome 复投策略",
+          "url": "https://rdzhangfang.com/products/beefy-compound/optimism-velodrome/"
+        },
+        {
+          "slug": "eth-convex",
+          "name": "Ethereum主网 Curve / Convex 复投成本警报",
+          "url": "https://rdzhangfang.com/products/beefy-compound/eth-convex/"
+        },
+        {
+          "slug": "sonic-shadow",
+          "name": "Sonic (原 Fantom) Shadow 高息复投策略",
+          "url": "https://rdzhangfang.com/products/beefy-compound/sonic-shadow/"
+        },
+        {
+          "slug": "avax-traderjoe",
+          "name": "Avalanche LFJ (Trader Joe) 复投策略",
+          "url": "https://rdzhangfang.com/products/beefy-compound/avax-traderjoe/"
+        },
+        {
+          "slug": "mantle-merchant",
+          "name": "Mantle Merchant Moe 自动复投策略",
+          "url": "https://rdzhangfang.com/products/beefy-compound/mantle-merchant/"
+        },
+        {
+          "slug": "anubis-lp-compound",
+          "name": "Anubis 6714 原生 gasDAI 低费高频复投模型",
+          "url": "https://rdzhangfang.com/products/beefy-compound/anubis-lp-compound/"
+        }
+      ]
     },
     {
       "id": 10,
       "slug": "revert-lp-audit",
-      "name": "集中流动性 LP 回本周期分析与单币共赢专车对比账本",
-      "benchmark": "Revert Finance (revert.finance)",
+      "name": "集中流动性 LP 回本审计与专车对比",
+      "benchmark": "Revert Finance",
       "url": "https://rdzhangfang.com/products/revert-lp-audit/",
       "cta": "https://ailgns.dev/?from=rdzhangfang#/lp2",
-      "summary": "精确求解 Uniswap V3 资金效率倍数、区间活跃有效年化、出界停息状态与净手续费回本天数，并与 V2 全区间及单币共赢专车同屏对照。"
+      "entity_count": 10,
+      "entities": [
+        {
+          "slug": "narrow-2pct",
+          "name": "极窄区间策略 (±2% · 狙击高倍效率)",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/narrow-2pct/"
+        },
+        {
+          "slug": "balanced-10pct",
+          "name": "均衡波段区间 (±10% · 主流实战档)",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/balanced-10pct/"
+        },
+        {
+          "slug": "wide-25pct",
+          "name": "宽幅省心区间 (±25% · 中线躺赢档)",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/wide-25pct/"
+        },
+        {
+          "slug": "full-range",
+          "name": "全区间策略 (0 – ∞ · 永不出界 V2 等价)",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/full-range/"
+        },
+        {
+          "slug": "stable-01pct",
+          "name": "稳定币极窄锚定区间 (±0.1% – ±0.5%)",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/stable-01pct/"
+        },
+        {
+          "slug": "volatile-50pct",
+          "name": "高波动币大宽幅区间 (±50% · 山寨/生态币专用)",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/volatile-50pct/"
+        },
+        {
+          "slug": "single-sided-entry",
+          "name": "单边区间做市（用 V3 做「收手续费的限价单」）",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/single-sided-entry/"
+        },
+        {
+          "slug": "hedged-perp-lp",
+          "name": "永续空单对冲 LP（Delta 中性收租模型）",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/hedged-perp-lp/"
+        },
+        {
+          "slug": "auto-rebalance",
+          "name": "自动调仓金库策略 (Arrakis / Gamma / Revert Auto)",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/auto-rebalance/"
+        },
+        {
+          "slug": "single-token-carpool",
+          "name": "单币共赢专车 vs 传统 V3 集中流动性深度对照",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/single-token-carpool/"
+        }
+      ]
     }
   ],
   "guides": [

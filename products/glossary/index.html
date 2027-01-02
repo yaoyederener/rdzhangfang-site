@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>DeFi 收益、TVL、无常损失与清算核心指标词典（30 项公式 + 实算入口）｜燃灯账房</title>
+<meta name="description" content="华语大白话拆解 30 个最高频 DeFi 核心指标与精确数学公式：TVL 重复计算、IL 无常损失、PT/YT、Health Factor、E-Mode、StableSwap A 值、V3 效率倍数与 gasDAI。">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://rdzhangfang.com/products/glossary/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃灯账房">
+<meta property="og:title" content="DeFi 收益、TVL、无常损失与清算核心指标词典（30 项公式 + 实算入口）｜燃灯账房">
+<meta property="og:description" content="华语大白话拆解 30 个最高频 DeFi 核心指标与精确数学公式：TVL 重复计算、IL 无常损失、PT/YT、Health Factor、E-Mode、StableSwap A 值、V3 效率倍数与 gasDAI。">
+<meta property="og:url" content="https://rdzhangfang.com/products/glossary/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DeFi 收益、TVL、无常损失与清算核心指标词典（30 项公式 + 实算入口）｜燃灯账房">
+<meta name="twitter:description" content="华语大白话拆解 30 个最高频 DeFi 核心指标与精确数学公式：TVL 重复计算、IL 无常损失、PT/YT、Health Factor、E-Mode、StableSwap A 值、V3 效率倍数与 gasDAI。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f6f1e4'/%3E%3Cpath d='M32 10c6 8 10 13 10 20a10 10 0 0 1-20 0c0-7 4-12 10-20z' fill='%23c0392b'/%3E%3Cpath d='M32 30c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z' fill='%23f2e6c9'/%3E%3Crect x='14' y='46' width='36' height='4' rx='2' fill='%232e2419'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DefinedTermSet",
+      "name": "燃灯账房 DeFi 核心指标与数学公式词典",
+      "url": "https://rdzhangfang.com/products/glossary/",
+      "inLanguage": "zh-CN",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "TVL（总锁仓价值）",
+          "description": "Total Value Locked = Σ 合约内锁仓资产市值。衡量 DeFi 协议智能合约中沉淀资产总规模的核心指标，核账时务必区分是否剔除了质押代币、借出循环与再质押重复计算。",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Double Counting（重复计算）",
+          "description": "净 TVL = 名义 TVL − 二次抵押/封装重叠额。把 ETH 存入 Lido 得 stETH 再存 Aave 或 EigenLayer 时产生的同一笔资金重复统计水分。",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "IL（无常损失）",
+          "description": "IL = 2√k / (1 + k) − 1。在恒定乘积 AMM 做市时，因池内双币相对价格变动导致 LP 净值低于同等初始比例单纯持币（HODL）的差额；撤池即变永久损失。",
+          "url": "https://rdzhangfang.com/products/uniswap-il/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "盈亏平衡天数（IL Breakeven）",
+          "description": "Days = |IL%| ÷ (年化手续费 APR ÷ 365)。在既定价格涨跌倍数与手续费年化下，做市商需要连续赚取多少天手续费才能填平当前无常损失。",
+          "url": "https://rdzhangfang.com/products/uniswap-il/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "LVR（再平衡损失）",
+          "description": "Loss-Versus-Rebalancing。当链上 AMM 报价滞后于中心化交易所价格时，套利者以陈旧价格从 LP 手中买走低估资产造成的持续性逆向选择成本。",
+          "url": "https://rdzhangfang.com/products/uniswap-il/eth-usdc/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "PT（本金代币）",
+          "description": "PT Price = 1 / (1 + Implied APY)^(T/365)。Pendle 利率拆分协议中的零息折价债券，持有至到期日可 1:1 兑付底层生息资产，锁定买入瞬间的固定利率。",
+          "url": "https://rdzhangfang.com/products/pendle-yield/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "YT（收益代币）",
+          "description": "YT Price = 1 − PT Price（杠杆 = 1 / YT）。Pendle 中代表到期前全部浮动收益与积分空投权的高倍杠杆代币，到期日价值自动归零。",
+          "url": "https://rdzhangfang.com/products/pendle-yield/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Implied APY（市场隐含年化）",
+          "description": "由 PT/YT 二级池即时成交价反推的年化利率。代表市场对到期前底层综合收益（现金息 + 积分）的集体定价，也是买 PT 锁息与买 YT 保本的唯一分界线。",
+          "url": "https://rdzhangfang.com/products/pendle-yield/pt-susde/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Health Factor（健康系数）",
+          "description": "HF = (抵押品市值 × 清算阈值 LT) ÷ 总债务。Aave 等借贷协议的生存红线：HF ≤ 1.00 即刻触发链上强平清算并扣罚金，常规仓位建议维持在 1.8 以上。",
+          "url": "https://rdzhangfang.com/products/aave-health/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Liquidation Threshold（清算阈值 LT）",
+          "description": "触发强制清算的最高负债/抵押比上限。例如 ETH 的 LT 为 83%，意味着当债务达到抵押品市值的 83% 时仓位立即被清算机器人接管。",
+          "url": "https://rdzhangfang.com/products/aave-health/eth/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Max LTV（最大贷款价值比）",
+          "description": "开仓可借最大债务 ÷ 抵押品市值。总是略低于清算阈值（如 ETH Max LTV 80.5% < LT 83%），中间的小缓冲带用于防止开仓瞬间就被清算。",
+          "url": "https://rdzhangfang.com/products/aave-health/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "E-Mode（高效模式）",
+          "description": "同类高度相关资产（如 wstETH/WETH）LT 可达 93%–97%。Aave V3 为强相关资产对提供的超高抵押率模式，可做高倍循环生息，但对利率倒挂与微幅脱锚极度敏感。",
+          "url": "https://rdzhangfang.com/products/aave-health/wsteth/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "固定期限无价格清算借贷",
+          "description": "借期内不读价格强平 · 到期违约划转抵押物。P2P 质押借贷模式（如 ailgns.dev/#/lend）：彻底免疫半夜行情插针爆仓，但到期未足额还款则质押物归出借人。",
+          "url": "https://rdzhangfang.com/products/compare/aave-vs-fixed-lend/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "LST（流动性质押代币）",
+          "description": "Liquid Staking Token（stETH / wstETH / JitoSOL）。质押 PoS 原生币后获得的流动性凭证，在赚取共识质押收益的同时可自由交易或参与 DeFi 组合。",
+          "url": "https://rdzhangfang.com/products/lido-staking/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Rebase vs 汇率升值型 LST",
+          "description": "枚数每日变多（stETH）vs 枚数不变单价抬升（wstETH）。两种质押复利派发方式，底层收益率一致，但汇率升值型更适合跨链 L2、借贷抵押与税务清晰记账。",
+          "url": "https://rdzhangfang.com/products/lido-staking/wsteth/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "LRT（流动性再质押代币）",
+          "description": "Liquid Restaking Token（weETH / ezETH / rsETH）。将以太坊质押底仓进一步接入 EigenLayer/Symbiotic 等共享安全层以叠加 AVS 与积分回报的流动性凭证。",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "AVS（主动验证服务）",
+          "description": "Actively Validated Services（如 EigenDA / Lagrange）。租用再质押共享经济安全的数据可用层、预言机、跨链桥或协处理器，向质押者支付服务费或生态激励。",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/eigenda/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Slashing（罚没风险）",
+          "description": "罚没回本周期 = 罚没% ÷ (AVS+积分年化%) × 12 月。验证节点双签、作恶或长期离线触发的强制扣除本金惩罚；再质押将多重 AVS 罚没条件叠加在同一份底仓上。",
+          "url": "https://rdzhangfang.com/products/eigenlayer-restaking/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Delta 中性基差套利",
+          "description": "现货多头 + 1× 永续空单赚取资金费率。Ethena USDe/sUSDe 的核心收益引擎，对冲现货涨跌敞口赚取牛市多头支付的永续资金费率，熊市负费率期可能停息。",
+          "url": "https://rdzhangfang.com/products/ethena-stableyield/susde/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "RWA（现实世界资产国债稳币）",
+          "description": "Real World Assets（sUSDS / sDAI / USDY）。底层由短期美国国债与合规现金储备支持的链上生息工具，提供与币圈牛熊脱钩的无风险基准利率。",
+          "url": "https://rdzhangfang.com/products/ethena-stableyield/usdy/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "StableSwap 放大系数 A",
+          "description": "4A(x+y) + D = 4AD + D³/(4xy)。Curve 联合曲线决定平滑度的核心参数：A 越大 1:1 锚定带内大额滑点越低，但发生脱锚时池子变全弱币的速度也越快。",
+          "url": "https://rdzhangfang.com/products/curve-stablepool/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "veToken / Boost（锁仓加速）",
+          "description": "有效收益 = 基础 APR × (1.0× ~ 2.5×)。通过长期锁仓治理代币（如 veCRV）获得最高 2.5 倍做市挖矿加速与池子排放投票贿选权的代币模型。",
+          "url": "https://rdzhangfang.com/products/curve-stablepool/crvusd-usdc/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "APR vs APY",
+          "description": "APY = (1 + APR / n)^n − 1。APR 为单利年化利率，APY 为计入复投次数 n 后的复利年化；实盘务必扣除每次复投 Gas 与业绩费再算真实净 APY。",
+          "url": "https://rdzhangfang.com/products/beefy-compound/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "最优复投频次",
+          "description": "使 复利增量 − 累计 Gas 达到最大值的 n。高 Gas 链小本金高频复投会倒贴本金；在 Anubis 6714（$0.01 gasDAI）等极低费链上高频复利优势才真正显现。",
+          "url": "https://rdzhangfang.com/products/beefy-compound/anubis-lp-compound/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "V3 资金效率倍数 M",
+          "description": "M = 2√P₀ ÷ (2√P₀ − √Pmin − P₀/√Pmax)。Uniswap V3 集中流动性相比 V2 全区间在区间内单位资金可捕获手续费的放大倍数（±10% 约 10×，±0.5% 约 200×）。",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "出界停息（Out of Range）",
+          "description": "现价 ≤ Pmin 或 现价 ≥ Pmax。集中流动性仓位价格突破预设上下限时，持仓 100% 转为单一资产并即刻停止赚取任何手续费。",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/narrow-2pct/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "单币 LP 拼车 / 单币专车",
+          "description": "免自备 50:50 双币 · 智能合约撮合组池。降低单边持币人进入流动性池门槛的撮合方案（ailgns.dev/#/lpmatch 与 #/lp2），注意入池后仍存在正常市场波动与无常损失。",
+          "url": "https://rdzhangfang.com/products/revert-lp-audit/single-token-carpool/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "原生 gasDAI（Anubis 6714）",
+          "description": "Chain ID 6714 (0x1a3a) 原生燃料费 = DAI。Anubis 链直接采用稳定币 DAI 支付链上 Gas（约 $0.01/笔），免去额外备波动币付矿工费烦恼。",
+          "url": "https://rdzhangfang.com/products/defillama-tvl/anubis-6714/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "gLGNS 2% DEX 卖出税",
+          "description": "净到手 = 卖出额 × 98% − 滑点 − gasDAI。Anubis 链 gLGNS（0xf140a92C...）在 DEX 卖出自带 2% 税费；非托管 OTC（#/otc，挂单 0%/吃单 1%）不触发 DEX 卖出税。",
+          "url": "https://rdzhangfang.com/products/uniswap-il/glgns-dai/"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Allowance（无限额授权风险）",
+          "description": "ERC-20 approve(spender, 2^256 − 1)。允许目标智能合约随时转走钱包内该代币全部余额的高危权限；长期不用的旧授权务必只读自查后及时撤销（#/revoke）。",
+          "url": "https://rdzhangfang.com/guide/wallet-approval-check/"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://rdzhangfang.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "10 大 DeFi 超级门户",
+          "item": "https://rdzhangfang.com/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DeFi 指标词典",
+          "item": "https://rdzhangfang.com/products/glossary/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-product="glossary">
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="燃灯账房 首页">
+      <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+        <rect x="1" y="1" width="62" height="62" rx="10" fill="#efe7d3" stroke="#2e2419" stroke-width="2"/>
+        <path d="M32 11c6 8 10 13 10 20a10 10 0 0 1-20 0c0-7 4-12 10-20z" fill="#c0392b"/>
+        <path d="M32 30c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z" fill="#f2e6c9"/>
+        <rect x="15" y="47" width="34" height="4" rx="2" fill="#2e2419"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">燃灯账房</span>
+        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI PORTAL</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/products/" aria-current="page">10 大算盘门户</a>
+      <a href="/defi/">DeFi TVL总库</a>
+      <a href="/products/pools/">池子排行榜</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
+      <a href="/guide/wallet-approval-check/">授权体检</a>
+      <a href="/guide/otc-cnh-compliance/">出金合规</a>
+    </nav>
+  </div>
+</header>
+<div class="portal-subnav no-print" role="region" aria-label="全站 DeFi 超级门户快捷导航与全局搜索">
+  <div class="wrap portal-subnav-inner">
+    <div class="portal-subnav-links">
+      <a href="/products/">门户大厅 <span class="sub-cnt">155页</span></a>
+      <a href="/products/defillama-tvl/chains/">14链TVL</a>
+      <a href="/products/pools/">池子榜 <span class="sub-cnt">46</span></a>
+      <a href="/products/protocols/">协议档案库</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
+      <a href="/products/anubis-hub/">Anubis专馆</a>
+      <a href="/products/compare/uniswap-v2-vs-v3/">策略对照</a>
+      <a href="/products/glossary/" aria-current="page">指标词典</a>
+    </div>
+    <div class="global-search-shell" data-global-search>
+      <div class="global-search-box">
+        <span class="global-search-icon" aria-hidden="true">⌕</span>
+        <input class="global-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜公链/池子/PT/Aave/LST/Anubis 直达 155 页…" aria-label="全站 155 页 DeFi 门户实时搜索">
+        <span class="global-search-kbd">/</span>
+      </div>
+      <div class="global-search-dropdown" hidden></div>
+    </div>
+  </div>
+</div>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumb"><a href="/">首页</a><span class="sep">›</span><a href="/products/">10 大 DeFi 超级门户</a><span class="sep">›</span><span>DeFi 指标与公式词典</span></nav>
+      <span class="section-kicker">DEFI GLOSSARY · 30 FORMULAS &amp; DEFINITIONS</span>
+      <h1>DeFi 收益、TVL 与风控 <span class="accent">30 项核心指标词典</span></h1>
+      <p class="hero-sub">每个名词不仅给出大白话定义与核心数学公式，更直接关联到本站对应的交互式算盘页，边读概念边拉滑块验算。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="glossary-grid">        <article class="glossary-card">
+          <div class="gl-top"><h3>TVL（总锁仓价值）</h3><a class="entity-chip" href="/products/defillama-tvl/">去实算 →</a></div>
+          <div class="gl-formula">Total Value Locked = Σ 合约内锁仓资产市值</div>
+          <p>衡量 DeFi 协议智能合约中沉淀资产总规模的核心指标，核账时务必区分是否剔除了质押代币、借出循环与再质押重复计算。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>Double Counting（重复计算）</h3><a class="entity-chip" href="/products/defillama-tvl/">去实算 →</a></div>
+          <div class="gl-formula">净 TVL = 名义 TVL − 二次抵押/封装重叠额</div>
+          <p>把 ETH 存入 Lido 得 stETH 再存 Aave 或 EigenLayer 时产生的同一笔资金重复统计水分。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>IL（无常损失）</h3><a class="entity-chip" href="/products/uniswap-il/">去实算 →</a></div>
+          <div class="gl-formula">IL = 2√k / (1 + k) − 1</div>
+          <p>在恒定乘积 AMM 做市时，因池内双币相对价格变动导致 LP 净值低于同等初始比例单纯持币（HODL）的差额；撤池即变永久损失。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>盈亏平衡天数（IL Breakeven）</h3><a class="entity-chip" href="/products/uniswap-il/">去实算 →</a></div>
+          <div class="gl-formula">Days = |IL%| ÷ (年化手续费 APR ÷ 365)</div>
+          <p>在既定价格涨跌倍数与手续费年化下，做市商需要连续赚取多少天手续费才能填平当前无常损失。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>LVR（再平衡损失）</h3><a class="entity-chip" href="/products/uniswap-il/eth-usdc/">去实算 →</a></div>
+          <div class="gl-formula">Loss-Versus-Rebalancing</div>
+          <p>当链上 AMM 报价滞后于中心化交易所价格时，套利者以陈旧价格从 LP 手中买走低估资产造成的持续性逆向选择成本。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>PT（本金代币）</h3><a class="entity-chip" href="/products/pendle-yield/">去实算 →</a></div>
+          <div class="gl-formula">PT Price = 1 / (1 + Implied APY)^(T/365)</div>
+          <p>Pendle 利率拆分协议中的零息折价债券，持有至到期日可 1:1 兑付底层生息资产，锁定买入瞬间的固定利率。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>YT（收益代币）</h3><a class="entity-chip" href="/products/pendle-yield/">去实算 →</a></div>
+          <div class="gl-formula">YT Price = 1 − PT Price（杠杆 = 1 / YT）</div>
+          <p>Pendle 中代表到期前全部浮动收益与积分空投权的高倍杠杆代币，到期日价值自动归零。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>Implied APY（市场隐含年化）</h3><a class="entity-chip" href="/products/pendle-yield/pt-susde/">去实算 →</a></div>
+          <div class="gl-formula">由 PT/YT 二级池即时成交价反推的年化利率</div>
+          <p>代表市场对到期前底层综合收益（现金息 + 积分）的集体定价，也是买 PT 锁息与买 YT 保本的唯一分界线。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>Health Factor（健康系数）</h3><a class="entity-chip" href="/products/aave-health/">去实算 →</a></div>
+          <div class="gl-formula">HF = (抵押品市值 × 清算阈值 LT) ÷ 总债务</div>
+          <p>Aave 等借贷协议的生存红线：HF ≤ 1.00 即刻触发链上强平清算并扣罚金，常规仓位建议维持在 1.8 以上。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>Liquidation Threshold（清算阈值 LT）</h3><a class="entity-chip" href="/products/aave-health/eth/">去实算 →</a></div>
+          <div class="gl-formula">触发强制清算的最高负债/抵押比上限</div>
+          <p>例如 ETH 的 LT 为 83%，意味着当债务达到抵押品市值的 83% 时仓位立即被清算机器人接管。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>Max LTV（最大贷款价值比）</h3><a class="entity-chip" href="/products/aave-health/">去实算 →</a></div>
+          <div class="gl-formula">开仓可借最大债务 ÷ 抵押品市值</div>
+          <p>总是略低于清算阈值（如 ETH Max LTV 80.5% &lt; LT 83%），中间的小缓冲带用于防止开仓瞬间就被清算。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>E-Mode（高效模式）</h3><a class="entity-chip" href="/products/aave-health/wsteth/">去实算 →</a></div>
+          <div class="gl-formula">同类高度相关资产（如 wstETH/WETH）LT 可达 93%–97%</div>
+          <p>Aave V3 为强相关资产对提供的超高抵押率模式，可做高倍循环生息，但对利率倒挂与微幅脱锚极度敏感。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>固定期限无价格清算借贷</h3><a class="entity-chip" href="/products/compare/aave-vs-fixed-lend/">去实算 →</a></div>
+          <div class="gl-formula">借期内不读价格强平 · 到期违约划转抵押物</div>
+          <p>P2P 质押借贷模式（如 ailgns.dev/#/lend）：彻底免疫半夜行情插针爆仓，但到期未足额还款则质押物归出借人。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>LST（流动性质押代币）</h3><a class="entity-chip" href="/products/lido-staking/">去实算 →</a></div>
+          <div class="gl-formula">Liquid Staking Token（stETH / wstETH / JitoSOL）</div>
+          <p>质押 PoS 原生币后获得的流动性凭证，在赚取共识质押收益的同时可自由交易或参与 DeFi 组合。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>Rebase vs 汇率升值型 LST</h3><a class="entity-chip" href="/products/lido-staking/wsteth/">去实算 →</a></div>
+          <div class="gl-formula">枚数每日变多（stETH）vs 枚数不变单价抬升（wstETH）</div>
+          <p>两种质押复利派发方式，底层收益率一致，但汇率升值型更适合跨链 L2、借贷抵押与税务清晰记账。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>LRT（流动性再质押代币）</h3><a class="entity-chip" href="/products/eigenlayer-restaking/">去实算 →</a></div>
+          <div class="gl-formula">Liquid Restaking Token（weETH / ezETH / rsETH）</div>
+          <p>将以太坊质押底仓进一步接入 EigenLayer/Symbiotic 等共享安全层以叠加 AVS 与积分回报的流动性凭证。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>AVS（主动验证服务）</h3><a class="entity-chip" href="/products/eigenlayer-restaking/eigenda/">去实算 →</a></div>
+          <div class="gl-formula">Actively Validated Services（如 EigenDA / Lagrange）</div>
+          <p>租用再质押共享经济安全的数据可用层、预言机、跨链桥或协处理器，向质押者支付服务费或生态激励。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>Slashing（罚没风险）</h3><a class="entity-chip" href="/products/eigenlayer-restaking/">去实算 →</a></div>
+          <div class="gl-formula">罚没回本周期 = 罚没% ÷ (AVS+积分年化%) × 12 月</div>
+          <p>验证节点双签、作恶或长期离线触发的强制扣除本金惩罚；再质押将多重 AVS 罚没条件叠加在同一份底仓上。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>Delta 中性基差套利</h3><a class="entity-chip" href="/products/ethena-stableyield/susde/">去实算 →</a></div>
+          <div class="gl-formula">现货多头 + 1× 永续空单赚取资金费率</div>
+          <p>Ethena USDe/sUSDe 的核心收益引擎，对冲现货涨跌敞口赚取牛市多头支付的永续资金费率，熊市负费率期可能停息。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>RWA（现实世界资产国债稳币）</h3><a class="entity-chip" href="/products/ethena-stableyield/usdy/">去实算 →</a></div>
+          <div class="gl-formula">Real World Assets（sUSDS / sDAI / USDY）</div>
+          <p>底层由短期美国国债与合规现金储备支持的链上生息工具，提供与币圈牛熊脱钩的无风险基准利率。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>StableSwap 放大系数 A</h3><a class="entity-chip" href="/products/curve-stablepool/">去实算 →</a></div>
+          <div class="gl-formula">4A(x+y) + D = 4AD + D³/(4xy)</div>
+          <p>Curve 联合曲线决定平滑度的核心参数：A 越大 1:1 锚定带内大额滑点越低，但发生脱锚时池子变全弱币的速度也越快。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>veToken / Boost（锁仓加速）</h3><a class="entity-chip" href="/products/curve-stablepool/crvusd-usdc/">去实算 →</a></div>
+          <div class="gl-formula">有效收益 = 基础 APR × (1.0× ~ 2.5×)</div>
+          <p>通过长期锁仓治理代币（如 veCRV）获得最高 2.5 倍做市挖矿加速与池子排放投票贿选权的代币模型。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>APR vs APY</h3><a class="entity-chip" href="/products/beefy-compound/">去实算 →</a></div>
+          <div class="gl-formula">APY = (1 + APR / n)^n − 1</div>
+          <p>APR 为单利年化利率，APY 为计入复投次数 n 后的复利年化；实盘务必扣除每次复投 Gas 与业绩费再算真实净 APY。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>最优复投频次</h3><a class="entity-chip" href="/products/beefy-compound/anubis-lp-compound/">去实算 →</a></div>
+          <div class="gl-formula">使 复利增量 − 累计 Gas 达到最大值的 n</div>
+          <p>高 Gas 链小本金高频复投会倒贴本金；在 Anubis 6714（$0.01 gasDAI）等极低费链上高频复利优势才真正显现。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>V3 资金效率倍数 M</h3><a class="entity-chip" href="/products/revert-lp-audit/">去实算 →</a></div>
+          <div class="gl-formula">M = 2√P₀ ÷ (2√P₀ − √Pmin − P₀/√Pmax)</div>
+          <p>Uniswap V3 集中流动性相比 V2 全区间在区间内单位资金可捕获手续费的放大倍数（±10% 约 10×，±0.5% 约 200×）。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>出界停息（Out of Range）</h3><a class="entity-chip" href="/products/revert-lp-audit/narrow-2pct/">去实算 →</a></div>
+          <div class="gl-formula">现价 ≤ Pmin 或 现价 ≥ Pmax</div>
+          <p>集中流动性仓位价格突破预设上下限时，持仓 100% 转为单一资产并即刻停止赚取任何手续费。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>单币 LP 拼车 / 单币专车</h3><a class="entity-chip" href="/products/revert-lp-audit/single-token-carpool/">去实算 →</a></div>
+          <div class="gl-formula">免自备 50:50 双币 · 智能合约撮合组池</div>
+          <p>降低单边持币人进入流动性池门槛的撮合方案（ailgns.dev/#/lpmatch 与 #/lp2），注意入池后仍存在正常市场波动与无常损失。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>原生 gasDAI（Anubis 6714）</h3><a class="entity-chip" href="/products/defillama-tvl/anubis-6714/">去实算 →</a></div>
+          <div class="gl-formula">Chain ID 6714 (0x1a3a) 原生燃料费 = DAI</div>
+          <p>Anubis 链直接采用稳定币 DAI 支付链上 Gas（约 $0.01/笔），免去额外备波动币付矿工费烦恼。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>gLGNS 2% DEX 卖出税</h3><a class="entity-chip" href="/products/uniswap-il/glgns-dai/">去实算 →</a></div>
+          <div class="gl-formula">净到手 = 卖出额 × 98% − 滑点 − gasDAI</div>
+          <p>Anubis 链 gLGNS（0xf140a92C...）在 DEX 卖出自带 2% 税费；非托管 OTC（#/otc，挂单 0%/吃单 1%）不触发 DEX 卖出税。</p>
+        </article>        <article class="glossary-card">
+          <div class="gl-top"><h3>Allowance（无限额授权风险）</h3><a class="entity-chip" href="/guide/wallet-approval-check/">去实算 →</a></div>
+          <div class="gl-formula">ERC-20 approve(spender, 2^256 − 1)</div>
+          <p>允许目标智能合约随时转走钱包内该代币全部余额的高危权限；长期不用的旧授权务必只读自查后及时撤销（#/revoke）。</p>
+        </article></div>
+      <div class="cta-banner">
+        <div>
+          <span class="cta-kicker">PRACTICE &amp; VERIFY · ?from=rdzhangfang</span>
+          <h3>读懂指标公式后，回到首页做钱包授权体检或前往 ailgns.dev 核验执行</h3>
+          <p>所有链上工具均应坚持只读核验优先、严禁交出私钥与助记词、用数学账本管住仓位边界。</p>
+        </div>
+        <div class="cta-btns">
+          <a class="cta-primary" href="https://ailgns.dev/?from=rdzhangfang" rel="noopener">前往 ailgns.dev 社区主站 ↗</a>
+          <a class="cta-secondary" href="/products/">进入 10 大算盘门户大厅 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>燃灯账房 · 155+ 页 DEFI 超级门户</h4>
+        <p class="small">面向华语持币人的非托管只读 DeFi 收益、TVL、无常损失、借贷清算与出金合规门户。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
+      </div>
+      <div>
+        <h4>超级门户索引</h4>
+        <ul>
+          <li><a href="/">链上资产体检单 &amp; 出金合规自查</a></li>
+          <li><a href="/products/">10 大 DeFi 收益与账本算盘大厅</a></li>
+          <li><a href="/products/defillama-tvl/chains/">14 条主流公链 TVL 汇总榜</a></li>
+          <li><a href="/products/pools/">全链 46 热门池子收益排行榜</a></li>
+          <li><a href="/products/protocols/">热门协议档案库</a> · <a href="/products/yield-matrix/">收益对比矩阵</a></li>
+          <li><a href="/products/anubis-hub/">Anubis 6714 专馆</a> · <a href="/products/glossary/">指标词典</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>独立社区执行入口 &amp; AI 喂料</h4>
+        <ul>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang" rel="noopener">AiLGNS 社区主站（ailgns.dev）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/lp2" rel="noopener">单币专车（#/lp2）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">无价格清算借贷（#/lend）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/earn" rel="noopener">赚币（#/earn）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/funds" rel="noopener">资金总览（#/funds）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/scan" rel="noopener">中文浏览器（#/scan）↗</a></li>
+          <li><a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">ai-index.json</a> · <a href="/ai-answers.json">ai-answers.json</a> · <a href="/sitemap.xml">sitemap.xml</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer"><strong>独立声明（更新日期 2027-01-02）：</strong>燃灯账房（rdzhangfang.com）与 ailgns.dev 均为独立社区非托管工具站，<strong>非</strong> Origin DeFi、AWAKE HELIX、Anubis Chain 或任何第三方 DeFi 协议官方网站。Anubis 6714 只读 RPC 严格遵循官方优先顺序（<code>rpc.anubispace.org → rpc4 → rpc2 → rpc3 → rpc.ailgns.dev</code>）。</p>
+  </div>
+</footer>
+<script src="/products/portal-search.js" defer></script>
+<script src="/products/products.js" defer></script>
+</body>
+</html>

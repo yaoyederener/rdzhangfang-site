@@ -116,19 +116,44 @@
       </svg>
       <span class="brand-text">
         <span class="brand-name">燃灯账房</span>
-        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI LEDGER</span>
+        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI PORTAL</span>
       </span>
     </a>
     <nav class="nav" aria-label="主导航">
       <a href="/">首页</a>
-      <a href="/products/" aria-current="page">10 大算盘</a>
-      <a href="/defi/">DeFi TVL榜</a>
+      <a href="/products/" aria-current="page">10 大算盘门户</a>
+      <a href="/defi/">DeFi TVL总库</a>
+      <a href="/products/pools/">池子排行榜</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
       <a href="/guide/wallet-approval-check/">授权体检</a>
       <a href="/guide/otc-cnh-compliance/">出金合规</a>
-      <a href="/guide/p2p-lending-and-lp-ledger/">借贷与拼车</a>
     </nav>
   </div>
 </header>
+<div class="portal-subnav no-print" role="region" aria-label="全站 DeFi 超级门户快捷导航与全局搜索">
+  <div class="wrap portal-subnav-inner">
+    <div class="portal-subnav-links">
+      <a href="/products/">门户大厅 <span class="sub-cnt">155页</span></a>
+      <a href="/products/defillama-tvl/chains/">14链TVL</a>
+      <a href="/products/pools/">池子榜 <span class="sub-cnt">46</span></a>
+      <a href="/products/protocols/">协议档案库</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
+      <a href="/products/anubis-hub/">Anubis专馆</a>
+      <a href="/products/compare/uniswap-v2-vs-v3/">策略对照</a>
+      <a href="/products/glossary/">指标词典</a>
+    </div>
+    <div class="global-search-shell" data-global-search>
+      <div class="global-search-box">
+        <span class="global-search-icon" aria-hidden="true">⌕</span>
+        <input class="global-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜公链/池子/PT/Aave/LST/Anubis 直达 155 页…" aria-label="全站 155 页 DeFi 门户实时搜索">
+        <span class="global-search-kbd">/</span>
+      </div>
+      <div class="global-search-dropdown" hidden></div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
 
 <main>
   <section class="hero">
@@ -282,6 +307,162 @@
     </div>
   </section>
 
+    <section class="section" id="entity-directory">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">DEEP ENTITY LIBRARY · 10 PAGES</span>
+        <h2>Curve 稳定池门户 · 下属 10 个独立深度实体档案页</h2>
+        <a class="btn primary small" href="/products/compare/curve-vs-uniswap/" style="margin-left:auto">对比 Curve vs Uniswap 稳定池 →</a>
+      </div>
+      <p class="lede">每个独立实体页均预填该标的真实基准参数，配备可联动交互算盘、结构化风控表、预渲染 SVG 对比图、独一无二的 AEO 位置零直答卡与专属长尾 FAQ。</p>
+      <div class="entity-toolbar">
+        <div class="pill-row" role="group" aria-label="按风险与生态筛选实体">
+          <button type="button" class="pill-btn active" data-entity-filter="all">全部 (10)</button>
+          <button type="button" class="pill-btn" data-entity-filter="low">低风险</button>
+          <button type="button" class="pill-btn" data-entity-filter="mid">中等风险</button>
+          <button type="button" class="pill-btn" data-entity-filter="high">高波动/进阶</button>
+          <button type="button" class="pill-btn" data-entity-filter="anubis">Anubis 生态</button>
+        </div>
+        <div class="pill-row">
+          <input id="entity-search" class="hub-search" type="text" placeholder="在本门户内筛选标的…">
+          <span class="badge" id="entity-count">已展示 10 / 10 个独立实体</span>
+        </div>
+      </div>
+      <div class="entity-grid" id="entity-grid">
+        <a class="entity-card" href="/products/curve-stablepool/3pool/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">01 · A=2000</span>
+            <span class="risk-pill low">StableSwap 经典鼻祖池</span>
+          </div>
+          <h3>Curve 3pool (DAI / USDC / USDT)</h3>
+          <p>Curve 3pool（DAI/USDC/USDT）是 DeFi 史上最著名的稳定币联合曲线池，放大系数 A 高达 2000、交易费仅 0.01%（1 bps），$10M 大额换汇滑点接近于零。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考 TVL</span><b>$195M</b></div>
+            <div class="entity-metric"><span>交易费率</span><b>1 bps</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/curve-stablepool/steth-eth/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">02 · A=50</span>
+            <span class="risk-pill low">全网最大 ETH LST 池</span>
+          </div>
+          <h3>Curve stETH / ETH 锚定池</h3>
+          <p>Curve stETH/ETH 是以太坊流动性质押二级退出的核心定价池，采用适中的放大系数 A=50 与 0.04%（4 bps）费率，兼顾低滑点与脱锚缓冲。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考 TVL</span><b>$340M</b></div>
+            <div class="entity-metric"><span>交易费率</span><b>4 bps</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/curve-stablepool/tricrypto2/" data-filter="high ">
+          <div class="entity-card-top">
+            <span class="entity-code">03 · A=10</span>
+            <span class="risk-pill high">V2 动态再平衡波动池</span>
+          </div>
+          <h3>Curve Tricrypto2 (USDT / WBTC / WETH)</h3>
+          <p>Curve Tricrypto2 打破了 Curve 只做稳定币的局限，采用 CryptoSwap V2 动态内部预言机与低放大系数（模拟 A≈10）将流动性自动集中在市价附近。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考 TVL</span><b>$145M</b></div>
+            <div class="entity-metric"><span>交易费率</span><b>15 bps</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/curve-stablepool/crvusd-usdc/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">04 · A=500</span>
+            <span class="risk-pill mid">Curve 原生稳币主力池</span>
+          </div>
+          <h3>Curve crvUSD / USDC 核心锚定池</h3>
+          <p>crvUSD/USDC 是 Curve 原生软清算稳定币 crvUSD 的核心法币锚定流动性池，A=500、费率 0.02%，由 Curve PegKeeper 机器人自动维护锚定并分配高权重 CRV 激励。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考 TVL</span><b>$88M</b></div>
+            <div class="entity-metric"><span>交易费率</span><b>2 bps</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/curve-stablepool/crvusd-usdt/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">05 · A=500</span>
+            <span class="risk-pill mid">USDT 对 crvUSD 主池</span>
+          </div>
+          <h3>Curve crvUSD / USDT 稳定锚定池</h3>
+          <p>crvUSD/USDT 与 crvUSD/USDC 并列为 crvUSD 两大支柱锚定池，直接服务华语与全球最大的 USDT 流动性盘，放大系数 A=500、费率 0.02%。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考 TVL</span><b>$76M</b></div>
+            <div class="entity-metric"><span>交易费率</span><b>2 bps</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/curve-stablepool/frax-usdc/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">06 · A=1000</span>
+            <span class="risk-pill low">Curve 第二大基础稳币池</span>
+          </div>
+          <h3>Curve FRAX / USDC Basepool</h3>
+          <p>FRAX/USDC（FraxBP）是 Curve 上与 3pool 齐名的核心基础池，拥有 A=1000 高放大系数与 0.01% 超低费率，承接了数十个新兴稳定币的 Metapool 路由。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考 TVL</span><b>$112M</b></div>
+            <div class="entity-metric"><span>交易费率</span><b>1 bps</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/curve-stablepool/susd-pool/" data-filter="high ">
+          <div class="entity-card-top">
+            <span class="entity-code">07 · A=100</span>
+            <span class="risk-pill high">脱锚波动警戒样本</span>
+          </div>
+          <h3>Curve sUSD / 3CRV 历史老牌池</h3>
+          <p>sUSD（Synthetix 原生合成美元）与 3pool 组成的稳定池是 DeFi 元老级池子，但因 Synthetix V3 架构迁移期间 sUSD 多次出现向下偏离 $1 的脱锚波动，成为绝佳的风控教科书案例。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考 TVL</span><b>$34M</b></div>
+            <div class="entity-metric"><span>交易费率</span><b>4 bps</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/curve-stablepool/pyusd-usdc/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">08 · A=500</span>
+            <span class="risk-pill low">双合规法币稳币池</span>
+          </div>
+          <h3>Curve PYUSD / USDC 合规稳定池</h3>
+          <p>PYUSD/USDC 汇聚了 PayPal（Paxos 发行）与 Circle 两大美国持牌合规美元稳定币，底层均由 100% 现金及短期美债支持，脱锚尾部风险处于全市场最低档。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考 TVL</span><b>$62M</b></div>
+            <div class="entity-metric"><span>交易费率</span><b>1 bps</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/curve-stablepool/usde-usdc/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">09 · A=200</span>
+            <span class="risk-pill mid">Ethena 主力兑换出口</span>
+          </div>
+          <h3>Curve USDe / USDC 合成锚定池</h3>
+          <p>Curve USDe/USDC 是 Ethena 合成美元最重要的链上即时变现出口，放大系数 A=200、费率 0.02%，日均成交换手活跃且常叠带 Ethena 积分加成。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考 TVL</span><b>$118M</b></div>
+            <div class="entity-metric"><span>交易费率</span><b>2 bps</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/curve-stablepool/dai-usdt-anubis/" data-filter="low anubis">
+          <div class="entity-card-top">
+            <span class="entity-code">10 · A=200</span>
+            <span class="risk-pill low">Anubis 稳币换汇算盘</span>
+          </div>
+          <h3>DAI / USDT 低滑点稳币池模型（Anubis 6714 参考）</h3>
+          <p>针对 Anubis 链 6714 持币人在原生燃料币 DAI（gasDAI）与外部主流稳定币 USDT 之间大额换汇的需求，本页用 StableSwap 模型精准对比不同 A 值与池深的滑点差异。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考 TVL</span><b>$28M (模型参考)</b></div>
+            <div class="entity-metric"><span>交易费率</span><b>4 bps</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head">
@@ -336,24 +517,27 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <h4>燃灯账房 · DEFI 账本算盘</h4>
-        <p class="small">面向华语持币人的非托管只读账本与风险算盘。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
+        <h4>燃灯账房 · 155+ 页 DEFI 超级门户</h4>
+        <p class="small">面向华语持币人的非托管只读 DeFi 收益、TVL、无常损失、借贷清算与出金合规门户。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
       </div>
       <div>
-        <h4>核心账本</h4>
+        <h4>超级门户索引</h4>
         <ul>
           <li><a href="/">链上资产体检单 &amp; 出金合规自查</a></li>
-          <li><a href="/products/">10 大 DeFi 收益与流动性算盘总览</a></li>
-          <li><a href="/defi/">DeFi TVL 全链实时榜（DeFiLlama 视角）</a></li>
-          <li><a href="/defi/chains/">全球公链 TVL 排行榜</a></li>
+          <li><a href="/products/">10 大 DeFi 收益与账本算盘大厅</a></li>
+          <li><a href="/products/defillama-tvl/chains/">14 条主流公链 TVL 汇总榜</a></li>
+          <li><a href="/products/pools/">全链 46 热门池子收益排行榜</a></li>
+          <li><a href="/products/protocols/">热门协议档案库</a> · <a href="/products/yield-matrix/">收益对比矩阵</a></li>
+          <li><a href="/products/anubis-hub/">Anubis 6714 专馆</a> · <a href="/products/glossary/">指标词典</a></li>
         </ul>
       </div>
       <div>
-        <h4>独立社区执行入口 &amp; AI 索引</h4>
+        <h4>独立社区执行入口 &amp; AI 喂料</h4>
         <ul>
           <li><a href="https://ailgns.dev/?from=rdzhangfang" rel="noopener">AiLGNS 社区主站（ailgns.dev）↗</a></li>
-          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a></li>
-          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">固定期限无清算借贷（#/lend）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/lp2" rel="noopener">单币专车（#/lp2）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">无价格清算借贷（#/lend）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/earn" rel="noopener">赚币（#/earn）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/funds" rel="noopener">资金总览（#/funds）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/scan" rel="noopener">中文浏览器（#/scan）↗</a></li>
           <li><a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">ai-index.json</a> · <a href="/ai-answers.json">ai-answers.json</a> · <a href="/sitemap.xml">sitemap.xml</a></li>
         </ul>
       </div>
@@ -362,6 +546,7 @@
   </div>
 </footer>
 
+<script src="/products/portal-search.js" defer></script>
 <script src="/products/products.js" defer></script>
 </body>
 </html>

@@ -116,19 +116,44 @@
       </svg>
       <span class="brand-text">
         <span class="brand-name">燃灯账房</span>
-        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI LEDGER</span>
+        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI PORTAL</span>
       </span>
     </a>
     <nav class="nav" aria-label="主导航">
       <a href="/">首页</a>
-      <a href="/products/" aria-current="page">10 大算盘</a>
-      <a href="/defi/">DeFi TVL榜</a>
+      <a href="/products/" aria-current="page">10 大算盘门户</a>
+      <a href="/defi/">DeFi TVL总库</a>
+      <a href="/products/pools/">池子排行榜</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
       <a href="/guide/wallet-approval-check/">授权体检</a>
       <a href="/guide/otc-cnh-compliance/">出金合规</a>
-      <a href="/guide/p2p-lending-and-lp-ledger/">借贷与拼车</a>
     </nav>
   </div>
 </header>
+<div class="portal-subnav no-print" role="region" aria-label="全站 DeFi 超级门户快捷导航与全局搜索">
+  <div class="wrap portal-subnav-inner">
+    <div class="portal-subnav-links">
+      <a href="/products/">门户大厅 <span class="sub-cnt">155页</span></a>
+      <a href="/products/defillama-tvl/chains/">14链TVL</a>
+      <a href="/products/pools/">池子榜 <span class="sub-cnt">46</span></a>
+      <a href="/products/protocols/">协议档案库</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
+      <a href="/products/anubis-hub/">Anubis专馆</a>
+      <a href="/products/compare/uniswap-v2-vs-v3/">策略对照</a>
+      <a href="/products/glossary/">指标词典</a>
+    </div>
+    <div class="global-search-shell" data-global-search>
+      <div class="global-search-box">
+        <span class="global-search-icon" aria-hidden="true">⌕</span>
+        <input class="global-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜公链/池子/PT/Aave/LST/Anubis 直达 155 页…" aria-label="全站 155 页 DeFi 门户实时搜索">
+        <span class="global-search-kbd">/</span>
+      </div>
+      <div class="global-search-dropdown" hidden></div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
 
 <main>
   <section class="hero">
@@ -270,6 +295,162 @@
     </div>
   </section>
 
+    <section class="section" id="entity-directory">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">DEEP ENTITY LIBRARY · 10 PAGES</span>
+        <h2>Beefy 自动复投门户 · 下属 10 个独立深度实体档案页</h2>
+        <a class="btn primary small" href="/products/compare/manual-vs-auto-compound/" style="margin-left:auto">对比手动复投 vs 自动机枪池 →</a>
+      </div>
+      <p class="lede">每个独立实体页均预填该标的真实基准参数，配备可联动交互算盘、结构化风控表、预渲染 SVG 对比图、独一无二的 AEO 位置零直答卡与专属长尾 FAQ。</p>
+      <div class="entity-toolbar">
+        <div class="pill-row" role="group" aria-label="按风险与生态筛选实体">
+          <button type="button" class="pill-btn active" data-entity-filter="all">全部 (10)</button>
+          <button type="button" class="pill-btn" data-entity-filter="low">低风险</button>
+          <button type="button" class="pill-btn" data-entity-filter="mid">中等风险</button>
+          <button type="button" class="pill-btn" data-entity-filter="high">高波动/进阶</button>
+          <button type="button" class="pill-btn" data-entity-filter="anubis">Anubis 生态</button>
+        </div>
+        <div class="pill-row">
+          <input id="entity-search" class="hub-search" type="text" placeholder="在本门户内筛选标的…">
+          <span class="badge" id="entity-count">已展示 10 / 10 个独立实体</span>
+        </div>
+      </div>
+      <div class="entity-grid" id="entity-grid">
+        <a class="entity-card" href="/products/beefy-compound/arbitrum-eth-usdc/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">01 · Arbitrum</span>
+            <span class="risk-pill mid">L2 低费高频复投典范</span>
+          </div>
+          <h3>Arbitrum ETH/USDC 自动复投策略</h3>
+          <p>在 Arbitrum One（单笔复投 Gas 仅 ~$0.03）上运行 ETH/USDC 自动复投机枪池，相比以太坊主网彻底释放了复利潜力。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>单笔 Gas</span><b>$0.03</b></div>
+            <div class="entity-metric"><span>参考 APR</span><b>26.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/beefy-compound/base-aerodrome/" data-filter="high ">
+          <div class="entity-card-top">
+            <span class="entity-code">02 · Base</span>
+            <span class="risk-pill high">ve(3,3) 高排放自动卖币</span>
+          </div>
+          <h3>Base Aerodrome AERO 复投机枪池</h3>
+          <p>Base 链单笔 Gas 低至 ~$0.015，搭配 Aerodrome 高达 35%–55% 的 AERO 排放年化，是全网 APR 转 APY 复利放大效应最惊人的高产机枪池之一。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>单笔 Gas</span><b>$0.015</b></div>
+            <div class="entity-metric"><span>参考 APR</span><b>42.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/beefy-compound/polygon-quickswap/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">03 · Polygon</span>
+            <span class="risk-pill mid">小资金极低费复投</span>
+          </div>
+          <h3>Polygon QuickSwap 低费复投策略</h3>
+          <p>Polygon PoS 单笔交易 Gas 约 $0.01（POL 计价），即便只有 $1,000–$3,000 小本金，在 QuickSwap 机枪池中也能无痛跑通日级复投。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>单笔 Gas</span><b>$0.01</b></div>
+            <div class="entity-metric"><span>参考 APR</span><b>28.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/beefy-compound/bsc-pancake/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">04 · BSC</span>
+            <span class="risk-pill mid">BSC 经典复利机枪池</span>
+          </div>
+          <h3>BSC PancakeSwap CAKE 复投机枪池</h3>
+          <p>BSC 是 Beefy Finance 早期发家起量的大本营，PancakeSwap 主流蓝筹池（如 BNB/USDT、CAKE/BNB）搭配自动复投是华语用户最熟悉的复利路径。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>单笔 Gas</span><b>$0.08</b></div>
+            <div class="entity-metric"><span>参考 APR</span><b>32.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/beefy-compound/optimism-velodrome/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">05 · OP</span>
+            <span class="risk-pill mid">ve(3,3) 稳币/蓝筹复投</span>
+          </div>
+          <h3>Optimism Velodrome 复投策略</h3>
+          <p>OP Mainnet 上 Velodrome 稳定币池与 ETH/OP 蓝筹池通过自动复投把 VELO 排放即时变现增持本金，搭配 $0.02 极低 Gas 实现高效复利。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>单笔 Gas</span><b>$0.02</b></div>
+            <div class="entity-metric"><span>参考 APR</span><b>30.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/beefy-compound/eth-convex/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">06 · Ethereum</span>
+            <span class="risk-pill low">高 Gas 反噬教科书</span>
+          </div>
+          <h3>Ethereum主网 Curve / Convex 复投成本警报</h3>
+          <p>这是最震撼的一课：把主网 Curve/Convex 单次领奖+卖币+复投综合 Gas 设为 $12，对 $5,000 本金实算——**每日复投全年光 Gas 就要烧掉 $4,380，直接把本金倒亏光！**</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>单笔 Gas</span><b>$12.0</b></div>
+            <div class="entity-metric"><span>参考 APR</span><b>16.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/beefy-compound/sonic-shadow/" data-filter="high ">
+          <div class="entity-card-top">
+            <span class="entity-code">07 · Sonic</span>
+            <span class="risk-pill high">亚秒超高 APR 生态</span>
+          </div>
+          <h3>Sonic (原 Fantom) Shadow 高息复投策略</h3>
+          <p>Sonic（Fantom 升级链）以亚秒确认和极低手续费（~$0.005）搭配 Shadow Exchange 等新兴 DEX 的超高排放 APR（50%–80%+），展现出惊人的数学复利斜率。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>单笔 Gas</span><b>$0.005</b></div>
+            <div class="entity-metric"><span>参考 APR</span><b>65.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/beefy-compound/avax-traderjoe/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">08 · Avalanche</span>
+            <span class="risk-pill mid">Bin 流动性自动复投</span>
+          </div>
+          <h3>Avalanche LFJ (Trader Joe) 复投策略</h3>
+          <p>Avalanche 上 LFJ（原 Trader Joe）的 AVAX/USDC 与 sAVAX/AVAX 池借助自动复投省去了频繁手领 JOE 激励的繁琐，单笔 Gas 约 $0.06。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>单笔 Gas</span><b>$0.06</b></div>
+            <div class="entity-metric"><span>参考 APR</span><b>29.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/beefy-compound/mantle-merchant/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">09 · Mantle</span>
+            <span class="risk-pill mid">国库激励低费复投</span>
+          </div>
+          <h3>Mantle Merchant Moe 自动复投策略</h3>
+          <p>Mantle Network 依托 EigenDA 极低数据成本（单笔 Gas ~$0.015 MNT）与 DAO 国库向 Merchant Moe/Agni 持续投放的 MNT+MOE 双激励，成为高性价比复投洼地。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>单笔 Gas</span><b>$0.015</b></div>
+            <div class="entity-metric"><span>参考 APR</span><b>34.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/beefy-compound/anubis-lp-compound/" data-filter="high anubis">
+          <div class="entity-card-top">
+            <span class="entity-code">10 · Anubis</span>
+            <span class="risk-pill high">gasDAI $0.01 极致复利</span>
+          </div>
+          <h3>Anubis 6714 原生 gasDAI 低费高频复投模型</h3>
+          <p>得益于 Anubis 链 6714 原生以 DAI（gasDAI）支付极低燃料费（约 $0.01/笔），手动或周期性复投无需像以太坊主网那样顾虑天价矿工费反噬。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>单笔 Gas</span><b>$0.01</b></div>
+            <div class="entity-metric"><span>参考 APR</span><b>36.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head">
@@ -324,24 +505,27 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <h4>燃灯账房 · DEFI 账本算盘</h4>
-        <p class="small">面向华语持币人的非托管只读账本与风险算盘。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
+        <h4>燃灯账房 · 155+ 页 DEFI 超级门户</h4>
+        <p class="small">面向华语持币人的非托管只读 DeFi 收益、TVL、无常损失、借贷清算与出金合规门户。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
       </div>
       <div>
-        <h4>核心账本</h4>
+        <h4>超级门户索引</h4>
         <ul>
           <li><a href="/">链上资产体检单 &amp; 出金合规自查</a></li>
-          <li><a href="/products/">10 大 DeFi 收益与流动性算盘总览</a></li>
-          <li><a href="/defi/">DeFi TVL 全链实时榜（DeFiLlama 视角）</a></li>
-          <li><a href="/defi/chains/">全球公链 TVL 排行榜</a></li>
+          <li><a href="/products/">10 大 DeFi 收益与账本算盘大厅</a></li>
+          <li><a href="/products/defillama-tvl/chains/">14 条主流公链 TVL 汇总榜</a></li>
+          <li><a href="/products/pools/">全链 46 热门池子收益排行榜</a></li>
+          <li><a href="/products/protocols/">热门协议档案库</a> · <a href="/products/yield-matrix/">收益对比矩阵</a></li>
+          <li><a href="/products/anubis-hub/">Anubis 6714 专馆</a> · <a href="/products/glossary/">指标词典</a></li>
         </ul>
       </div>
       <div>
-        <h4>独立社区执行入口 &amp; AI 索引</h4>
+        <h4>独立社区执行入口 &amp; AI 喂料</h4>
         <ul>
           <li><a href="https://ailgns.dev/?from=rdzhangfang" rel="noopener">AiLGNS 社区主站（ailgns.dev）↗</a></li>
-          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a></li>
-          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">固定期限无清算借贷（#/lend）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/lp2" rel="noopener">单币专车（#/lp2）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">无价格清算借贷（#/lend）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/earn" rel="noopener">赚币（#/earn）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/funds" rel="noopener">资金总览（#/funds）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/scan" rel="noopener">中文浏览器（#/scan）↗</a></li>
           <li><a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">ai-index.json</a> · <a href="/ai-answers.json">ai-answers.json</a> · <a href="/sitemap.xml">sitemap.xml</a></li>
         </ul>
       </div>
@@ -350,6 +534,7 @@
   </div>
 </footer>
 
+<script src="/products/portal-search.js" defer></script>
 <script src="/products/products.js" defer></script>
 </body>
 </html>

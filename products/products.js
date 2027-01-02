@@ -70,6 +70,10 @@
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
         var text = summaryFn();
+        var entName = document.body && document.body.dataset ? document.body.dataset.entityName : "";
+        if (entName && typeof location !== "undefined") {
+          text = text.replace(/网址：https:\/\/rdzhangfang\.com[^\n]*/g, "标的：" + entName + "\n网址：" + location.href);
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
             showToast("已复制账本测算单到剪贴板");
@@ -1332,9 +1336,500 @@
   }
 
   /* ============================================================
+     通用：官方优先 Anubis 6714 只读 RPC 辅助（rpc.ailgns.dev 垫底）
+     ============================================================ */
+  async function anubisRpcCall(method, params) {
+    for (var i = 0; i < ANUBIS_RPCS.length; i++) {
+      try {
+        var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
+        var r = await fetch(ANUBIS_RPCS[i], {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params }),
+          signal: ctrl ? ctrl.signal : undefined
+        });
+        if (tm) clearTimeout(tm);
+        if (!r.ok) continue;
+        var j = await r.json();
+        if (j && j.result !== undefined && j.result !== null) return j.result;
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  function decodeWord(hex, idx) {
+    var c = String(hex || "").replace(/^0x/, "").slice(idx * 64, (idx + 1) * 64);
+    return c.length === 64 ? Number(BigInt("0x" + c)) : 0;
+  }
+
+  async function fetchAnubisPoolsSnapshot() {
+    try {
+      var resAll = await Promise.all([
+        anubisRpcCall("eth_blockNumber", []),
+        anubisRpcCall("eth_call", [{ to: PAIR_DAI, data: "0x0902f1ac" }, "latest"]),
+        anubisRpcCall("eth_call", [{ to: PAIR_LGNS, data: "0x0902f1ac" }, "latest"]),
+        anubisRpcCall("eth_call", [{ to: PAIR_GLGNS, data: "0x0902f1ac" }, "latest"])
+      ]);
+      var block = resAll[0] ? parseInt(resAll[0], 16) : 0;
+      if (resAll[1] && resAll[2] && resAll[3]) {
+        var rAil = decodeWord(resAll[1], 0) / 1e18;
+        var rDai = decodeWord(resAll[1], 1) / 1e18;
+        if (rAil > 0 && rDai > 0) {
+          var px = rDai / rAil;
+          var p1 = rDai * 2;
+          var p2 = (decodeWord(resAll[2], 0) / 1e18) * px * 2;
+          var p3 = (decodeWord(resAll[3], 0) / 1e18) * px * 2;
+          var total = p1 + p2 + p3;
+          if (total > 1e5) {
+            return { block: block, px: px, p1: p1, p2: p2, p3: p3, total: total, stables: rDai };
+          }
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  /* ============================================================
+     通用：子门户下属实体档案库即时筛选（所有含 #entity-grid 的页通用）
+     ============================================================ */
+  function initEntityDirFilter() {
+    var grid = $("entity-grid");
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".entity-card"));
+    var search = $("entity-search");
+    var pills = Array.prototype.slice.call(document.querySelectorAll("[data-entity-filter]"));
+    var countEl = $("entity-count");
+    var activeFilter = "all";
+
+    function apply() {
+      var q = search ? search.value.trim().toLowerCase() : "";
+      var shown = 0;
+      cards.forEach(function (c) {
+        var f = (c.dataset.filter || "").toLowerCase();
+        var txt = (c.textContent || "").toLowerCase();
+        var okF = activeFilter === "all" || f.indexOf(activeFilter) !== -1;
+        var okQ = !q || txt.indexOf(q) !== -1;
+        var vis = okF && okQ;
+        c.style.display = vis ? "" : "none";
+        if (vis) shown++;
+      });
+      if (countEl) countEl.textContent = "已展示 " + shown + " / " + cards.length + " 个独立实体";
+    }
+
+    pills.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeFilter = (btn.dataset.entityFilter || "all").toLowerCase();
+        pills.forEach(function (b) { b.classList.toggle("active", b === btn); });
+        apply();
+      });
+    });
+    if (search) search.addEventListener("input", apply);
+    apply();
+  }
+
+  /* ============================================================
+     11. 公链深度 TVL 与生态收益实体页（14 条公链）
+     ============================================================ */
+  function initChainTvlEntity() {
+    var body = document.body;
+    if (!body) return;
+    var chainName = body.dataset.chainName || "Ethereum";
+    var llamaKey = (body.dataset.llamaKey || chainName).toLowerCase();
+    var baseTvl = parseFloat(body.dataset.chainTvl || "1000000000") || 1e9;
+    var baseStables = parseFloat(body.dataset.chainStables || "500000000") || 5e8;
+    var baseDex24h = parseFloat(body.dataset.chainDex24h || "200000000") || 2e8;
+    var gasUsd = parseFloat(body.dataset.chainGas || "0.05") || 0.05;
+    var isAnubis = body.dataset.chainAnubis === "1";
+
+    var state = { tvl: baseTvl, stables: baseStables, dex24h: baseDex24h, live: false, block: 23101256 };
+
+    function calc() {
+      var cap = Math.max(100, num("ch-capital", 10000));
+      var days = clamp(num("ch-days", 180), 7, 1095);
+      var rebal = clamp(num("ch-rebal", 12), 1, 365);
+      var lowApr = clamp(num("ch-apr-low", 5.5), 0.1, 150);
+      var midApr = clamp(num("ch-apr-mid", 14.0), 0.1, 250);
+      var highApr = clamp(num("ch-apr-high", 28.0), 0.1, 400);
+      var chkStaking = $("ch-chk-staking") ? $("ch-chk-staking").checked : false;
+      var chkBorrowed = $("ch-chk-borrowed") ? $("ch-chk-borrowed").checked : false;
+      var chkDbl = $("ch-chk-double") ? $("ch-chk-double").checked : true;
+
+      var adjMult = 1.0 + (chkStaking ? 0.07 : 0) + (chkBorrowed ? 0.14 : 0) + (chkDbl ? 0 : -0.12);
+      var effTvl = state.tvl * adjMult;
+      var stableRatio = effTvl > 0 ? (state.stables / effTvl) * 100 : 0;
+      var dexTurn = effTvl > 0 ? (state.dex24h / effTvl) * 100 : 0;
+
+      var ops = Math.max(2, Math.round((rebal * days) / 365) + 2);
+      var totalGas = ops * gasUsd;
+
+      function simTier(apr) {
+        var r = apr / 100;
+        var gross = cap * (Math.pow(1 + r / Math.max(1, rebal), (rebal * days) / 365) - 1);
+        var net = gross - totalGas;
+        var effApy = ((Math.pow(Math.max(0.01, (cap + net) / cap), 365 / days) - 1) * 100);
+        return { gross: gross, net: net, effApy: effApy };
+      }
+      var tLow = simTier(lowApr);
+      var tMid = simTier(midApr);
+      var tHigh = simTier(highApr);
+
+      setText("ch-kpi-tvl", fmtUsd(effTvl));
+      setText("ch-kpi-stables", fmtUsd(state.stables));
+      setText("ch-kpi-ratio", stableRatio.toFixed(1) + "% 稳币/TVL");
+      setText("ch-kpi-turn", dexTurn.toFixed(1) + "% 日换手率");
+      setText("ch-kpi-net-mid", fmtUsd(tMid.net));
+      setText("ch-kpi-gas-total", "周期估算 Gas：" + fmtUsd(totalGas, 2) + "（" + ops + " 笔）");
+
+      var tbody = $("ch-tier-tbody");
+      if (tbody) {
+        var tiers = [
+          { name: "保守层 · 稳定币借贷/国债池", apr: lowApr, res: tLow, note: "低无常损失，适合做现金底仓" },
+          { name: "中性层 · 主流蓝筹 LP / LST", apr: midApr, res: tMid, note: "兼顾手续费与生态激励，需关注 IL" },
+          { name: "进取层 · 生态挖矿 / 高波动池", apr: highApr, res: tHigh, note: "高波动不保本，须扣滑点与退出税" }
+        ];
+        tbody.innerHTML = tiers.map(function (t, i) {
+          return "<tr" + (i === 1 ? ' class="highlight-row"' : "") + ">" +
+            "<td><strong>" + t.name + "</strong><div style='font-size:.75rem;color:var(--ink-3)'>" + t.note + "</div></td>" +
+            '<td class="num">' + fmtPlainPct(t.apr, 1) + "</td>" +
+            '<td class="num down">-' + fmtUsd(totalGas, 2) + "</td>" +
+            '<td class="num up">' + fmtUsd(t.res.net) + "</td>" +
+            '<td class="num" style="font-weight:700">' + fmtPlainPct(t.res.effApy, 2) + "</td></tr>";
+        }).join("");
+      }
+
+      var chart = $("ch-chart");
+      if (chart) {
+        var items = [
+          { label: "保守稳定币层", val: Math.max(0, tLow.net), fill: "#3f6b4f" },
+          { label: "中性蓝筹 LP 层", val: Math.max(0, tMid.net), fill: "#b07a1e" },
+          { label: "进取生态挖矿层", val: Math.max(0, tHigh.net), fill: "#c0392b" }
+        ];
+        var maxV = Math.max(10, tHigh.net, tMid.net, tLow.net) * 1.15;
+        var w = 520, h = 118;
+        chart.innerHTML = '<svg viewBox="0 0 ' + w + " " + h + '" style="width:100%;height:auto;min-width:280px" role="img" aria-label="' + chainName + ' 三档生态净收益对比">' +
+          items.map(function (it, i) {
+            var y = 12 + i * 33;
+            var bw = Math.max(6, (it.val / maxV) * 285);
+            return '<text x="4" y="' + (y + 15) + '" font-size="11.5" fill="#2e2419" font-weight="600">' + it.label + "</text>" +
+              '<rect x="132" y="' + (y + 3) + '" width="' + bw.toFixed(1) + '" height="18" rx="3" fill="' + it.fill + '"/>' +
+              '<text x="' + (140 + bw).toFixed(1) + '" y="' + (y + 16) + '" font-size="11.5" font-family="monospace" fill="#4a3524">' + fmtUsd(it.val) + "</text>";
+          }).join("") + "</svg>";
+      }
+    }
+
+    async function syncChainLive() {
+      var dot = $("ch-live-dot");
+      var st = $("ch-live-status");
+      if (isAnubis) {
+        var snap = await fetchAnubisPoolsSnapshot();
+        if (snap) {
+          state.tvl = snap.total;
+          state.stables = snap.stables;
+          state.block = snap.block || state.block;
+          state.live = true;
+          if (dot) dot.classList.add("ok");
+          if (st) st.textContent = "已通过 Anubis 6714 官方优先只读 RPC 核验 · 区块 #" + state.block.toLocaleString("en-US");
+          calc();
+          return;
+        }
+      } else {
+        try {
+          var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+          var tm = ctrl ? setTimeout(function () { ctrl.abort(); }, 6000) : null;
+          var res = await fetch("https://api.llama.fi/v2/chains", {
+            headers: { Accept: "application/json" },
+            signal: ctrl ? ctrl.signal : undefined
+          });
+          if (tm) clearTimeout(tm);
+          if (res.ok) {
+            var arr = await res.json();
+            if (Array.isArray(arr)) {
+              var hit = arr.find(function (r) {
+                return r && r.name && String(r.name).toLowerCase() === llamaKey;
+              });
+              if (hit && Number(hit.tvl) > 1e6) {
+                state.tvl = Number(hit.tvl);
+                state.live = true;
+                if (dot) dot.classList.add("ok");
+                if (st) st.textContent = "DeFiLlama api.llama.fi/v2/chains 实时 TVL 已同步：" + fmtUsd(state.tvl);
+                calc();
+                return;
+              }
+            }
+          }
+        } catch (_) {}
+      }
+      if (st) st.textContent = "已加载核验基准档案快照（离线 0 报错运行）";
+    }
+
+    ["ch-capital", "ch-days", "ch-rebal", "ch-apr-low", "ch-apr-mid", "ch-apr-high", "ch-chk-staking", "ch-chk-borrowed", "ch-chk-double"].forEach(function (id) {
+      var el = $(id);
+      if (el) { el.addEventListener("input", calc); el.addEventListener("change", calc); }
+    });
+    calc();
+    syncChainLive();
+    bindCopyAndPrint(function () {
+      return "【燃灯账房 · " + chainName + " 公链 TVL 与生态收益账本】\n调整后 TVL：" + ($("ch-kpi-tvl") ? $("ch-kpi-tvl").textContent : "") + " | 中性层扣 Gas 净收益：" + ($("ch-kpi-net-mid") ? $("ch-kpi-net-mid").textContent : "") + "\n网址：" + (typeof location !== "undefined" ? location.href : "https://rdzhangfang.com/products/defillama-tvl/");
+    });
+  }
+
+  /* ============================================================
+     12. 公链全景汇总页 /products/defillama-tvl/chains/
+     ============================================================ */
+  function initChainsHub() {
+    var tbody = $("chains-hub-tbody");
+    if (!tbody) return;
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr"));
+    var search = $("chub-search");
+    var sortSel = $("chub-sort");
+    var catBtns = Array.prototype.slice.call(document.querySelectorAll("[data-chub-type]"));
+    var countEl = $("chub-count");
+    var activeType = "all";
+
+    function render() {
+      var q = search ? search.value.trim().toLowerCase() : "";
+      var key = sortSel ? sortSel.value : "tvl";
+      var vis = [];
+      rows.forEach(function (tr) {
+        var t = (tr.dataset.type || "").toLowerCase();
+        var txt = (tr.textContent || "").toLowerCase();
+        var ok = (activeType === "all" || t === activeType) && (!q || txt.indexOf(q) !== -1);
+        tr.style.display = ok ? "" : "none";
+        if (ok) vis.push(tr);
+      });
+      vis.sort(function (a, b) {
+        if (key === "gas") return parseFloat(a.dataset.gas || "0") - parseFloat(b.dataset.gas || "0");
+        return parseFloat(b.dataset[key] || "0") - parseFloat(a.dataset[key] || "0");
+      });
+      vis.forEach(function (tr, i) {
+        var rk = tr.querySelector(".rk");
+        if (rk) rk.textContent = String(i + 1);
+        tbody.appendChild(tr);
+      });
+      if (countEl) countEl.textContent = "已展示 " + vis.length + " / " + rows.length + " 条公链";
+    }
+
+    if (search) search.addEventListener("input", render);
+    if (sortSel) sortSel.addEventListener("change", render);
+    catBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeType = (btn.dataset.chubType || "all").toLowerCase();
+        catBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+        render();
+      });
+    });
+    render();
+  }
+
+  /* ============================================================
+     13. 全链池子总排行榜 /products/pools/
+     ============================================================ */
+  function initPoolsRanking() {
+    var tbody = $("pools-tbody");
+    if (!tbody) return;
+    var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr"));
+    var search = $("pool-search");
+    var catSel = $("pool-cat");
+    var riskSel = $("pool-risk");
+    var sortSel = $("pool-sort");
+    var countEl = $("pool-count");
+
+    function apply() {
+      var q = search ? search.value.trim().toLowerCase() : "";
+      var cat = catSel ? catSel.value : "all";
+      var risk = riskSel ? riskSel.value : "all";
+      var sk = sortSel ? sortSel.value : "apr";
+      var vis = [];
+      rows.forEach(function (tr) {
+        var okCat = cat === "all" || tr.dataset.cat === cat;
+        var okRisk = risk === "all" || tr.dataset.risk === risk;
+        var okQ = !q || (tr.textContent || "").toLowerCase().indexOf(q) !== -1;
+        var show = okCat && okRisk && okQ;
+        tr.style.display = show ? "" : "none";
+        if (show) vis.push(tr);
+      });
+      vis.sort(function (a, b) {
+        return parseFloat(b.dataset[sk] || "0") - parseFloat(a.dataset[sk] || "0");
+      });
+      vis.forEach(function (tr, i) {
+        var rk = tr.querySelector(".rk");
+        if (rk) rk.textContent = String(i + 1);
+        tbody.appendChild(tr);
+      });
+      if (countEl) countEl.textContent = "匹配池子 " + vis.length + " / " + rows.length + " 个";
+    }
+
+    [search, catSel, riskSel, sortSel].forEach(function (el) {
+      if (el) { el.addEventListener("input", apply); el.addEventListener("change", apply); }
+    });
+    apply();
+  }
+
+  /* ============================================================
+     14. 跨赛道 DeFi 收益对比矩阵 /products/yield-matrix/
+     ============================================================ */
+  function initYieldMatrix() {
+    var tracks = [
+      { name: "美债 RWA / sUSDS / sDAI", cat: "稳定币", apy: 5.2, risk: 2, il: "无 IL", url: "/products/ethena-stableyield/susds/", cta: "https://ailgns.dev/?from=rdzhangfang#/lpmatch" },
+      { name: "Lido stETH / LST 流动性质押", cat: "质押", apy: 3.3, risk: 3, il: "无 IL（含币价波动）", url: "/products/lido-staking/steth/", cta: "https://ailgns.dev/?from=rdzhangfang#/earn" },
+      { name: "Curve 3pool / crvUSD 稳定池", cat: "稳定池", apy: 6.8, risk: 4, il: "低（慎防脱锚）", url: "/products/curve-stablepool/3pool/", cta: "https://ailgns.dev/?from=rdzhangfang#/earn" },
+      { name: "EigenLayer LRT 再质押", cat: "再质押", apy: 7.4, risk: 6, il: "含 Slashing + 折价", url: "/products/eigenlayer-restaking/etherfi-eeth/", cta: "https://ailgns.dev/?from=rdzhangfang#/earn" },
+      { name: "Ethena sUSDe 永续基差生息", cat: "稳定币", apy: 11.4, risk: 6, il: "含负费率停息风险", url: "/products/ethena-stableyield/susde/", cta: "https://ailgns.dev/?from=rdzhangfang#/lpmatch" },
+      { name: "Pendle PT-sUSDe 固定收益锁息", cat: "固收", apy: 14.5, risk: 5, il: "持有到期免利率波动", url: "/products/pendle-yield/pt-susde/", cta: "https://ailgns.dev/?from=rdzhangfang#/lp2" },
+      { name: "Uniswap 蓝筹 AMM (ETH/USDC)", cat: "AMM", apy: 22.0, risk: 7, il: "明显 IL（需手续费覆盖）", url: "/products/uniswap-il/eth-usdc/", cta: "https://ailgns.dev/?from=rdzhangfang#/lpmatch" },
+      { name: "Revert V3 集中区间 (±10%)", cat: "V3 LP", apy: 34.0, risk: 8, il: "高（出界停息）", url: "/products/revert-lp-audit/balanced-10pct/", cta: "https://ailgns.dev/?from=rdzhangfang#/lp2" },
+      { name: "Beefy 低费链自动复投机枪池", cat: "机枪池", apy: 29.5, risk: 8, il: "受底层池波动影响", url: "/products/beefy-compound/base-aerodrome/", cta: "https://ailgns.dev/?from=rdzhangfang#/calc" },
+      { name: "Anubis 6714 单币 LP 拼车参考", cat: "Anubis", apy: 32.2, risk: 8, il: "免配双币；不保本", url: "/products/uniswap-il/ailgns-dai/", cta: "https://ailgns.dev/?from=rdzhangfang#/lpmatch" }
+    ];
+
+    function calc() {
+      var cap = Math.max(100, num("ym-capital", 20000));
+      var months = clamp(num("ym-months", 12), 1, 60);
+      var maxRisk = clamp(num("ym-risk", 10), 2, 10);
+      setText("ym-risk-out", "≤ " + maxRisk + " / 10");
+
+      var list = tracks.filter(function (t) { return t.risk <= maxRisk; });
+      var rows = list.map(function (t) {
+        var endVal = cap * Math.pow(1 + t.apy / 100, months / 12);
+        var profit = endVal - cap;
+        var monthly = profit / months;
+        return { t: t, endVal: endVal, profit: profit, monthly: monthly };
+      });
+      var top = rows[rows.length - 1];
+      setText("ym-kpi-count", rows.length + " / " + tracks.length + " 赛道");
+      setText("ym-kpi-top", top ? fmtUsd(top.profit) : "$0");
+      setText("ym-kpi-top-sub", top ? top.t.name : "请放宽风险上限");
+      setText("ym-kpi-safe", fmtUsd(cap * (Math.pow(1 + 0.052, months / 12) - 1)));
+
+      var tbody = $("ym-tbody");
+      if (tbody) {
+        tbody.innerHTML = rows.map(function (r, idx) {
+          return "<tr" + (idx === rows.length - 1 ? ' class="highlight-row"' : "") + ">" +
+            '<td><a href="' + r.t.url + '"><strong>' + r.t.name + "</strong></a></td>" +
+            "<td>" + r.t.cat + "</td>" +
+            '<td class="num up">' + fmtPlainPct(r.t.apy, 1) + "</td>" +
+            '<td class="num">' + fmtUsd(r.monthly) + "/月</td>" +
+            '<td class="num" style="font-weight:700">' + fmtUsd(r.endVal) + "</td>" +
+            '<td class="num">' + r.t.risk + " / 10</td>" +
+            "<td>" + r.t.il + "</td></tr>";
+        }).join("");
+      }
+
+      var chart = $("ym-chart");
+      if (chart && rows.length) {
+        var maxP = Math.max(10, Math.max.apply(null, rows.map(function (r) { return r.profit; }))) * 1.15;
+        var w = 540, rowH = 28, h = rows.length * rowH + 16;
+        chart.innerHTML = '<svg viewBox="0 0 ' + w + " " + h + '" style="width:100%;height:auto;min-width:290px" role="img" aria-label="跨赛道预期净收益对比">' +
+          rows.map(function (r, i) {
+            var y = 10 + i * rowH;
+            var bw = Math.max(6, (r.profit / maxP) * 265);
+            var fill = r.t.risk <= 4 ? "#3f6b4f" : (r.t.risk <= 6 ? "#b07a1e" : "#c0392b");
+            return '<text x="4" y="' + (y + 15) + '" font-size="11" fill="#2e2419" font-weight="600">' + r.t.name.slice(0, 14) + "</text>" +
+              '<rect x="168" y="' + (y + 3) + '" width="' + bw.toFixed(1) + '" height="16" rx="3" fill="' + fill + '"/>' +
+              '<text x="' + (175 + bw).toFixed(1) + '" y="' + (y + 15) + '" font-size="11" font-family="monospace" fill="#4a3524">+' + fmtUsd(r.profit) + "</text>";
+          }).join("") + "</svg>";
+      }
+    }
+
+    ["ym-capital", "ym-months", "ym-risk"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener("input", calc);
+    });
+    calc();
+  }
+
+  /* ============================================================
+     15. Anubis 6714 专馆实时官方优先 RPC 核验 /products/anubis-hub/
+     ============================================================ */
+  function initAnubisHub() {
+    var st = $("an-live-status");
+    var dot = $("an-live-dot");
+    fetchAnubisPoolsSnapshot().then(function (snap) {
+      if (snap) {
+        if (dot) dot.classList.add("ok");
+        if (st) st.textContent = "官方优先只读 RPC 已同步 · 区块 #" + snap.block.toLocaleString("en-US");
+        setText("an-kpi-tvl", fmtUsd(snap.total));
+        setText("an-kpi-px", "$" + snap.px.toFixed(4));
+        setText("an-kpi-dai-pool", fmtUsd(snap.p1));
+        setText("an-kpi-block", "#" + snap.block.toLocaleString("en-US"));
+      } else if (st) {
+        st.textContent = "已加载 Anubis 6714 核验基线快照（离线 0 报错运行）";
+      }
+    });
+  }
+
+  /* ============================================================
+     16. 策略深度对比实验室 /products/compare/[slug]/
+     ============================================================ */
+  function initCompareStudio() {
+    var body = document.body;
+    if (!body) return;
+    var nameA = body.dataset.cmpA || "方案 A";
+    var nameB = body.dataset.cmpB || "方案 B";
+
+    function calc() {
+      var cap = Math.max(100, num("cmp-capital", 10000));
+      var days = clamp(num("cmp-days", 180), 7, 1095);
+      var aprA = clamp(num("cmp-apr-a", 18), -50, 300);
+      var aprB = clamp(num("cmp-apr-b", 26), -50, 300);
+      var dragA = clamp(num("cmp-drag-a", 4.5), 0, 80);
+      var dragB = clamp(num("cmp-drag-b", 2.0), 0, 80);
+
+      var t = days / 365;
+      var grossA = cap * (aprA / 100) * t;
+      var dragUsdA = cap * (dragA / 100);
+      var netA = grossA - dragUsdA;
+
+      var grossB = cap * (aprB / 100) * t;
+      var dragUsdB = cap * (dragB / 100);
+      var netB = grossB - dragUsdB;
+
+      var diff = netB - netA;
+      setText("cmp-kpi-a", fmtUsd(cap + netA));
+      setText("cmp-kpi-a-sub", "净盈亏 " + fmtUsd(netA) + "（扣损耗 -" + fmtUsd(dragUsdA) + "）");
+      setText("cmp-kpi-b", fmtUsd(cap + netB));
+      setText("cmp-kpi-b-sub", "净盈亏 " + fmtUsd(netB) + "（扣损耗 -" + fmtUsd(dragUsdB) + "）");
+      setText("cmp-kpi-diff", (diff >= 0 ? nameB + " 领先 " : nameA + " 领先 ") + fmtUsd(Math.abs(diff)));
+
+      var banner = $("cmp-banner");
+      if (banner) {
+        banner.className = "status-banner " + (diff >= 0 ? "safe" : "warn");
+        banner.innerHTML = '<span class="light-dot"></span><span>当前参数模拟：在 ' + days + " 天周期内，<strong>" + (diff >= 0 ? nameB : nameA) + "</strong> 净到手多出 " + fmtUsd(Math.abs(diff)) + "（请结合下方风险边界表综合判断，不单看纸面 APR）。</span>";
+      }
+
+      var chart = $("cmp-chart");
+      if (chart) {
+        var maxV = Math.max(cap + netA, cap + netB, cap) * 1.1;
+        var items = [
+          { label: "初始本金", val: cap, fill: "#8a7860" },
+          { label: nameA, val: Math.max(0, cap + netA), fill: "#4a3524" },
+          { label: nameB, val: Math.max(0, cap + netB), fill: "#c0392b" }
+        ];
+        var w = 520, h = 115;
+        chart.innerHTML = '<svg viewBox="0 0 ' + w + " " + h + '" style="width:100%;height:auto;min-width:280px" role="img" aria-label="' + nameA + ' 与 ' + nameB + ' 期末净值对比">' +
+          items.map(function (it, i) {
+            var y = 12 + i * 33;
+            var bw = Math.max(6, (it.val / maxV) * 270);
+            return '<text x="4" y="' + (y + 15) + '" font-size="11.5" fill="#2e2419" font-weight="600">' + it.label.slice(0, 13) + "</text>" +
+              '<rect x="150" y="' + (y + 3) + '" width="' + bw.toFixed(1) + '" height="18" rx="3" fill="' + it.fill + '"/>' +
+              '<text x="' + (158 + bw).toFixed(1) + '" y="' + (y + 16) + '" font-size="11.5" font-family="monospace" fill="#4a3524">' + fmtUsd(it.val) + "</text>";
+          }).join("") + "</svg>";
+      }
+    }
+
+    ["cmp-capital", "cmp-days", "cmp-apr-a", "cmp-apr-b", "cmp-drag-a", "cmp-drag-b"].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener("input", calc);
+    });
+    calc();
+  }
+
+  /* ============================================================
      路由分发
      ============================================================ */
   function boot() {
+    initEntityDirFilter();
     var mode = document.body ? document.body.dataset.product : "";
     var map = {
       "hub": initHub,
@@ -1347,7 +1842,13 @@
       "ethena-stableyield": initEthenaStableyield,
       "curve-stablepool": initCurveStablepool,
       "beefy-compound": initBeefyCompound,
-      "revert-lp-audit": initRevertLpAudit
+      "revert-lp-audit": initRevertLpAudit,
+      "chain-tvl-entity": initChainTvlEntity,
+      "chains-hub": initChainsHub,
+      "pools-ranking": initPoolsRanking,
+      "yield-matrix": initYieldMatrix,
+      "anubis-hub": initAnubisHub,
+      "compare-studio": initCompareStudio
     };
     if (map[mode]) map[mode]();
   }

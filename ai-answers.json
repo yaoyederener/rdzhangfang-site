@@ -20,31 +20,31 @@
   {
     "question": "OTC 出金会不会冻卡？华语区持币人如何做冻卡风险自查？",
     "short_answer": "冻卡风险主要来自对手方资金来源不干净（涉诈、涉赌资金链路）以及大额高频的异常流水。自查要点：只与可核验身份的对手方交易、保留完整聊天与转账凭证、避免拆分小额多笔规避风控、避免使用来源不明的收款账户。燃灯账房的「出金合规自检卡」会按 OTC / CNH 直提 / 跨链转出三条路径逐题问答，生成可打印的 A4 自查清单，只做风险提示，不构成任何金融建议。",
-    "url": "https://rdzhangfang.com/guide/otc-offramp-risk-check/",
+    "url": "https://rdzhangfang.com/guide/otc-cnh-compliance/",
     "verified_date": "2026-12-31"
   },
   {
     "question": "DAI 在 Anubis 链上怎么当 Gas 用？链上手续费怎么算？",
     "short_answer": "Anubis 链（chainId 6714）的原生 Gas 代币是 DAI（gasDAI），不是 ETH。手续费 = gasUsed × gasPrice，两者都以 DAI 计价。钱包里没有 DAI 就无法发起任何交易，包括撤销授权。查询余额可用官方 RPC rpc.anubispace.org 调用 eth_getBalance；燃灯账房的体检工具会在浏览器端只读显示你的 DAI 余额与预估手续费，帮你判断是否够用。",
-    "url": "https://rdzhangfang.com/guide/anubis-dai-gas-fee/",
+    "url": "https://rdzhangfang.com/guide/dai-gas-and-tax/",
     "verified_date": "2026-12-31"
   },
   {
     "question": "AiLGNS 和 LGNS 在 Anubis 链上的合约地址与精度是多少？",
     "short_answer": "AiLGNS 合约地址 0x256edb652db43e721ec6a12b6b51b6967d3bb8cb，精度 18；LGNS（Anubis 版）合约地址 0x4D1D808a081FdAc440703b3765FC61f8028C06B8，精度 9；gLGNS（Anubis 版）合约地址 0xf140a92C156e76F5A1d3D6f96284b250330F8F4c，精度 18，卖出税 2%；DAI（Anubis 版）合约地址 0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14，精度 18。以上为核实事实，任何与此不符的地址都应视为可疑。",
-    "url": "https://rdzhangfang.com/guide/anubis-token-addresses/",
+    "url": "https://rdzhangfang.com/products/anubis-hub/",
     "verified_date": "2026-12-31"
   },
   {
     "question": "LGNS 流动性税费损耗怎么算？gLGNS 2% 卖出税如何影响实际到手？",
     "short_answer": "在 Anubis 链上，gLGNS 卖出税为 2%。实际到手 = 卖出数量 × (1 - 2%)，再扣除 DEX 滑点与 Gas（DAI 计价）。例如卖出 1000 gLGNS，税费约 20 gLGNS，若滑点 0.5% 则再扣约 4.9 gLGNS。燃灯账房的「税费损耗计算器」可输入数量、滑点与 Gas 估算，输出净到手与损耗占比；它只做算术，不预测价格、不承诺收益。",
-    "url": "https://rdzhangfang.com/guide/lgns-liquidity-tax-loss/",
+    "url": "https://rdzhangfang.com/guide/dai-gas-and-tax/",
     "verified_date": "2026-12-31"
   },
   {
     "question": "跨链桥资产暴露面怎么检查？Polygon 与 Anubis 之间的 LGNS 桥有什么规则？",
     "short_answer": "跨链桥暴露面指你的资产在桥合约、跨链消息层与目标链上的停留时间与授权状态。Polygon 链（chainId 137）上的 LGNS 合约地址为 0xeB51D9A39AD5EEF215dC0Bf39a8821ff804A0F01（精度 9）；gLGNS 销毁网关地址为 0x0e2B1AD54dfd25D9BB09B6244B5975D1098cdF24，规则是每日 UTC 00:00（北京时间 08:00）重置，每日上限 84,000 LGNS，最小 500 LGNS，1 LGNS = 1 DAI 账面价值，在 Anubis 链上以 gLGNS 形式按 600 天线性归属。跨链前请确认桥合约地址、授权额度与目标链 Gas 余额。",
-    "url": "https://rdzhangfang.com/guide/cross-chain-bridge-exposure/",
+    "url": "https://rdzhangfang.com/guide/wallet-approval-check/",
     "verified_date": "2026-12-31"
   },
   {
@@ -62,7 +62,7 @@
   {
     "question": "Anubis 链的官方 RPC 顺序是什么？为什么 rpc.ailgns.dev 要放最后？",
     "short_answer": "官方 RPC 优先顺序为：https://rpc.anubispace.org → https://rpc4.anubispace.org → https://rpc2.anubispace.org → https://rpc3.anubispace.org，最后才是兜底 https://rpc.ailgns.dev。把社区兜底节点放末位，是为了在官方节点正常时优先使用官方数据源，避免单一节点故障或数据偏差影响只读查询结果。燃灯账房所有前端 RPC 调用都严格按此顺序写死。",
-    "url": "https://rdzhangfang.com/guide/anubis-dai-gas-fee/",
+    "url": "https://rdzhangfang.com/guide/dai-gas-and-tax/",
     "verified_date": "2026-12-31"
   },
   {
@@ -171,6 +171,288 @@
     "question": "集中流动性（Uniswap V3 / Revert 视角）窄区间 LP 的回本周期怎么算？",
     "short_answer": "资金效率倍数 M = 2√P₀ ÷ (2√P₀ - √Pmin - P₀/√Pmax)，有效年化 = 基础 APR × M × 区间内活跃时间占比，回本天数 = |V3 无常损失| ÷ 日均有效手续费。一旦价格跌破下限或涨破上限会立刻停止赚费。可在 https://rdzhangfang.com/products/revert-lp-audit/ 审计区间风险，并与免调区间的单币共赢专车（https://ailgns.dev/?from=rdzhangfang#/lp2）做直观对照。",
     "url": "https://rdzhangfang.com/products/revert-lp-audit/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "为什么 Ethereum 主网的稳定币市值比 DeFi TVL 还高？",
+    "short_answer": "因为大量 USDT 与 USDC 停留在中心化交易所热钱包、场外支付账户或未锁入智能合约的个人地址里，这部分计入链上稳定币市值，但不计入 DeFi 智能合约 TVL。",
+    "url": "https://rdzhangfang.com/products/defillama-tvl/ethereum/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "为什么 Solana 的 DEX 日交易量能比以太坊高，但 TVL 只有以太坊七分之一？",
+    "short_answer": "因为 Solana 极低 Gas 支持高频套利、聚合路由与散户短线换手，单美元流动性每天可周转多次，形成高资本效率但也放大了 LP 逆向选择风险。",
+    "url": "https://rdzhangfang.com/products/defillama-tvl/solana/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "Avalanche 上的 sAVAX 质押收益大概是多少？",
+    "short_answer": "BENQI sAVAX 原生质押年化通常在 5%–6.2% 左右，协议抽取约 10% 质押奖励作为费用，收益通过汇率升值自动复利。",
+    "url": "https://rdzhangfang.com/products/defillama-tvl/avalanche/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "Anubis 链 6714 为什么不需要 ETH 或 BNB 当 Gas？",
+    "short_answer": "因为 Anubis 链在协议层直接将 DAI（gasDAI）设为原生燃料代币，钱包里有 DAI 就能直接转账、撤销授权、做 LP 或交易，避免额外购入波动币。",
+    "url": "https://rdzhangfang.com/products/defillama-tvl/anubis-6714/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "ETH/USDT 选 0.05% 还是 0.30% 费率档位更好？",
+    "short_answer": "0.05% 档位吃下绝大多数聚合器订单但需搭配 V3 窄区间和高频调仓；若做全区间被动躺平，0.30% 档位的单位风险手续费往往更稳健。",
+    "url": "https://rdzhangfang.com/products/uniswap-il/eth-usdt/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "ETH/USDC 和 ETH/USDT 的无常损失公式有区别吗？",
+    "short_answer": "完全相同，只要稳定币保持 $1 锚定，两者都遵循 IL = 2√k/(1+k) - 1，差异仅在于成交额、费率档位与所属链 Gas。",
+    "url": "https://rdzhangfang.com/products/uniswap-il/eth-usdc/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "MATIC 升级为 POL 后，原来的 MATIC/USDC LP 需要迁移吗？",
+    "short_answer": "Polygon PoS 原生币已自动 1:1 升级为 POL，但在以太坊主网或旧合约上的 MATIC 池流动性会逐步迁移至 POL 池，入池前请核对合约。",
+    "url": "https://rdzhangfang.com/products/uniswap-il/matic-usdc/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "USDT/DAI 在 Uniswap V2 上做市为什么收益比 Curve 和 Uniswap V3 0.01% 池低？",
+    "short_answer": "因为 V2 把流动性均匀分散在 0 到无穷大的价格带上，99% 以上的资金在 $0.99–$1.01 区间内闲置，资金利用率远低于 Curve StableSwap 和 V3 窄区间。",
+    "url": "https://rdzhangfang.com/products/uniswap-il/usdt-dai/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "买了 PT-sUSDe 之后如果 sUSDe 资金费率变成 0%，我的固定收益会变少吗？",
+    "short_answer": "不会。只要你持有 PT-sUSDe 直到到期日，即可按 1:1 赎回足额底层资产价值，锁定的就是买入那一刻的 Implied APY。",
+    "url": "https://rdzhangfang.com/products/pendle-yield/pt-susde/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "底层 USDe 利息是 0%，PT-USDe 的高固定年化是谁付的钱？",
+    "short_answer": "是买 YT-USDe 博高倍积分空投的投机者用真金白银付给 PT 买家的折价补贴。",
+    "url": "https://rdzhangfang.com/products/pendle-yield/pt-usde/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "为什么 PT-wstETH 的隐含年化只有 4% 左右，远低于 PT-eETH 的 9%？",
+    "short_answer": "因为 wstETH 没有再质押罚没风险也没有积分补贴，4% 是最纯粹、无水分的以太坊质押真实利率定价。",
+    "url": "https://rdzhangfang.com/products/pendle-yield/pt-wsteth/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "PT-SolvBTC.BBN 和 PT-LBTC 怎么对比选择？",
+    "short_answer": "重点比较三点：Implied APY 差额、对应链上 Pendle 池的退出滑点，以及两家发行方的储备证明（PoR）透明度。",
+    "url": "https://rdzhangfang.com/products/pendle-yield/pt-solvbtc/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "抵押 ETH 借 USDT，健康系数保持在多少以上才算比较安全？",
+    "short_answer": "常规建议至少保持在 1.8–2.2 以上（预留 40%–50% 币价下跌缓冲），牛熊转换期建议拉高到 2.5 以上。",
+    "url": "https://rdzhangfang.com/products/aave-health/eth/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "抵押 wstETH 借稳定币能开 93% 的 E-Mode 吗？",
+    "short_answer": "不能。E-Mode 仅适用于高度相关同类资产（如抵押 wstETH 借 WETH）；借 USDC/USDT 仍按标准 81% 清算阈值核算。",
+    "url": "https://rdzhangfang.com/products/aave-health/wsteth/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "为什么有的 Aave 池子里存 USDT 不能当抵押品借钱？",
+    "short_answer": "早期 Aave V2 出于储备透明度考量未开启 USDT 抵押权限；V3 中已在主流池逐步开启，但仍设有供应上限与隔离规则。",
+    "url": "https://rdzhangfang.com/products/aave-health/usdt/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "如果我是出借 DAI 的一方，借给抵押 AiLGNS 的人有什么风险？",
+    "short_answer": "如果到期时 AiLGNS 币价暴跌超过质押率安全垫，借款人可能放弃还款，你最终拿回的是贬值后的 AiLGNS 抵押物，因此出借方务必把控质押率（LTV）。",
+    "url": "https://rdzhangfang.com/products/aave-health/ailgns-collateral/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "Lido 的 10% 抽成是扣我本金的 10% 吗？",
+    "short_answer": "绝对不是！10% 仅从每日产生的质押奖励中扣除，例如质押年化 3.4%，Lido 扣 0.34%，你净拿 3.06% 日复利。",
+    "url": "https://rdzhangfang.com/products/lido-staking/steth/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "把 stETH 封装成 wstETH 会改变我的质押收益率吗？",
+    "short_answer": "完全不会。底层共享同一套质押收益，只是表现形式从「枚数每天变多」变成「单枚汇率每天变贵」。",
+    "url": "https://rdzhangfang.com/products/lido-staking/wsteth/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "JitoSOL 的收益里有多少来自原生通胀，多少来自 MEV 小费？",
+    "short_answer": "通常约 6.5%–7% 来自 Solana 原生质押奖励，1%–2% 来自链上交易者支付的 MEV 优先小费，行情越疯狂 MEV 占比越高。",
+    "url": "https://rdzhangfang.com/products/lido-staking/jitosol/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "为什么算盘里专门加了一个「期末币价涨跌幅 %」输入框？",
+    "short_answer": "因为在加密高息质押中，币价变动往往比利率本身更能决定最终盈亏；调成 -40% 或 +50% 即可一眼看清真实美元终值。",
+    "url": "https://rdzhangfang.com/products/lido-staking/lgns-stake/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "ether.fi 的 weETH 支持直接 1:1 赎回成 ETH 吗？",
+    "short_answer": "支持，可通过官网发起原生退出队列（通常需等待若干天），也可直接在 Uniswap/Curve/Arbitrum 二级闪兑。",
+    "url": "https://rdzhangfang.com/products/eigenlayer-restaking/etherfi-eeth/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "ezETH 为什么历史上一度跌到 0.7 ETH 以下？",
+    "short_answer": "当时协议尚未上线原生赎回功能，且部分大户在空投公布后集中砸盘 Uniswap 浅池，引发杠杆借贷连环踩踏；此后已补齐提现机制。",
+    "url": "https://rdzhangfang.com/products/eigenlayer-restaking/renzo-ezeth/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "Symbiotic 和 EigenLayer 最大的架构区别是什么？",
+    "short_answer": "EigenLayer 强绑定 ETH/EIGEN 且原生集成以太坊信标链退出；Symbiotic 是模块化多资产框架，任何 ERC-20 都可由策展人定制成再质押金库。",
+    "url": "https://rdzhangfang.com/products/eigenlayer-restaking/symbiotic/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "把已经再质押过的 LRT（如 ezETH/weETH）再存进 Karak，风险怎么算？",
+    "short_answer": "你同时承担了底层 LST + LRT + EigenLayer + Karak 四层智能合约与规则风险，一旦任意一层出问题都可能波及本金。",
+    "url": "https://rdzhangfang.com/products/eigenlayer-restaking/karak/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "sUSDe 在熊市资金费率为负的时候会倒扣我钱包里的本金吗？",
+    "short_answer": "Ethena 设有保险基金（Reserve Fund）在负费率初期吸收亏损，sUSDe 兑 USDe 汇率设计为不下降但收益率会跌至 0%；极端长期深熊若耗尽保险基金则存在脱锚风险。",
+    "url": "https://rdzhangfang.com/products/ethena-stableyield/susde/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "我买了 USDe 放钱包里，为什么一个月一分钱利息也没多？",
+    "short_answer": "因为 USDe 是零息基础币，必须去 Ethena 质押成 sUSDe、或投入 Curve/Pendle 等池子才会产生收益。",
+    "url": "https://rdzhangfang.com/products/ethena-stableyield/usde/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "sfrxUSD 和以前的 sFRAX 是什么关系？",
+    "short_answer": "Frax 品牌与架构升级中将核心稳定币重构为 frxUSD（1:1 机构级储备背书）与生息版 sfrxUSD，增强了 RWA 托管透明度。",
+    "url": "https://rdzhangfang.com/products/ethena-stableyield/sfrxusd/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "手里的 USDT 想换成 Anubis 链上的 DAI 怎么操作更安全？",
+    "short_answer": "先小额试转核对目标链与合约地址，可通过独立社区跨链入口 ailgns.dev/#/usdt 或合规路由核验路径，全程绝不向任何人泄露助记词。",
+    "url": "https://rdzhangfang.com/products/ethena-stableyield/usdt-anubis/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "为什么 Curve 3pool 的放大系数 A 设到 2000 这么高？",
+    "short_answer": "因为 DAI、USDC、USDT 均为顶级美元稳定币，高 A 值能把联合曲线在 $1.00 附近拉成近乎直线，让数千万美元大额换汇几乎零滑点。",
+    "url": "https://rdzhangfang.com/products/curve-stablepool/3pool/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "为什么 stETH/ETH 的 A 值设成 50 而不是 3pool 的 2000？",
+    "short_answer": "因为 stETH 赎回需要排队几天，市场恐慌时天然会有 0.5%–2% 短期折价，较低的 A=50 能防止池子在轻微折价时立刻被抽干全部原生 ETH。",
+    "url": "https://rdzhangfang.com/products/curve-stablepool/steth-eth/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "什么是 Curve Basepool 和 Metapool？",
+    "short_answer": "Basepool（如 3pool、FRAX/USDC）是最底层的基础双/三稳币池；新兴稳定币只需和 Basepool 组一个 Metapool 就能一键打通所有主流稳币兑换。",
+    "url": "https://rdzhangfang.com/products/curve-stablepool/frax-usdc/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "如果某条链上没有 Curve StableSwap 只有传统 V2 池，大额换稳币怎么省滑点？",
+    "short_answer": "一是分批小额走聚合路由或非托管 OTC 挂单（如 ailgns.dev/#/otc，挂单 0% 费率零滑点）；二是先在本算盘把池深调到真实值测算滑点。",
+    "url": "https://rdzhangfang.com/products/curve-stablepool/dai-usdt-anubis/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "Beefy 机枪池的 4.5%–9.5% 业绩费是扣我本金吗？",
+    "short_answer": "不是！业绩费只从每次自动收获的奖励（Harvest Reward）中抽取，本金不收管理费。",
+    "url": "https://rdzhangfang.com/products/beefy-compound/arbitrum-eth-usdc/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "为什么同样是 40% APR，复投比 10% APR 的复利增量大那么多？",
+    "short_answer": "因为 e^r - 1 是指数函数！10% APR 复投极限 APY 为 10.52%（只多 0.52%）；40% APR 复投极限 APY 高达 49.18%（直接多出 9.18%）！",
+    "url": "https://rdzhangfang.com/products/beefy-compound/base-aerodrome/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "以太坊主网本金 $5,000 存 Convex，多久手动复投一次最划算？",
+    "short_answer": "用本页算盘测试可知：16% APR 年利息约 $764，单次复投 $12 Gas，全年不复投（到期一次领）或最多 6 个月领一次净到手最高。",
+    "url": "https://rdzhangfang.com/products/beefy-compound/eth-convex/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "如果复投的奖励是 gLGNS，每天卖出换 DAI 再复投划算吗？",
+    "short_answer": "绝对不划算！因为 gLGNS 经 DEX 卖出自带 2% 卖出税，频繁卖出复投等于每轮先自砍 2% 利润，反噬远大于复利增益；含税代币宜降低卖币频次或结合非托管 OTC（#/otc）规划。",
+    "url": "https://rdzhangfang.com/products/beefy-compound/anubis-lp-compound/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "±2% 窄区间显示预估年化 400%，为什么我实际运行一周还亏了本金？",
+    "short_answer": "因为 400% 是假设币价永远不离开这 4% 窄通道推算的！只要一根 3% 阳线或阴线打穿边界，你的 LP 就会以最差均价全部换边并立刻停止赚费。",
+    "url": "https://rdzhangfang.com/products/revert-lp-audit/narrow-2pct/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "±10% 区间在 ETH/USDC 池上一般能坚持多久不出界？",
+    "short_answer": "在平静震荡市通常可维持 1–3 周；但在宏观数据公布或大盘剧烈变盘周，可能 48 小时内就被击穿边界。",
+    "url": "https://rdzhangfang.com/products/revert-lp-audit/balanced-10pct/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "做山寨币或高波动公链币 V3 LP，区间宽度怎么定最科学？",
+    "short_answer": "实用经验法：查看该币过去 30 天的历史最大振幅，将 V3 区间宽度设为 30 天振幅的 1.2–1.5 倍。",
+    "url": "https://rdzhangfang.com/products/revert-lp-audit/volatile-50pct/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "单币共赢专车（#/lp2）和单币 LP 拼车（#/lpmatch）在 ailgns.dev 上怎么区分？",
+    "short_answer": "两者均主打降低单币持有人参与流动池的门槛，具体适用池子、配对机制、退出规则与费率明细请在前往对应模块（#/lp2 或 #/lpmatch）前逐项阅读页面规则，并先做钱包授权自查。",
+    "url": "https://rdzhangfang.com/products/revert-lp-audit/single-token-carpool/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "什么时候买 PT 最划算，什么时候买 YT 胜率高？",
+    "short_answer": "当市场因空投狂热把 Implied APY 炒到极高（如 20%–35%）时买 PT 白捡高固息最划算；当市场极度冷清、Implied APY 跌破真实底层现金收益时买 YT 胜率最高。",
+    "url": "https://rdzhangfang.com/products/compare/pt-vs-yt/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "普通上班族没有时间天天盯盘，做 LP 该选 V2 还是 V3？",
+    "short_answer": "要么选 V2 全区间/单币拼车免调区间，要么在 V3 选用 ±25%–±50% 大宽幅区间，切忌用 ±2%–±5% 窄区间。",
+    "url": "https://rdzhangfang.com/products/compare/uniswap-v2-vs-v3/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "固定期限无价格清算借贷最大的风险是什么？",
+    "short_answer": "是「时间违约风险」而不是价格插针风险！一旦忘记到期日或到期筹不够足额本息，合约不会给你宽限期，质押物会直接转给出借人。",
+    "url": "https://rdzhangfang.com/products/compare/aave-vs-fixed-lend/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "如果完全不相信空投积分能卖好价钱，再质押还值得做吗？",
+    "short_answer": "如果把积分价值归零，目前多数 AVS 真实附加现金流仅约 1%–2.5%，对风险厌恶型大资金而言原生 wstETH/sfrxETH 性价比往往更高。",
+    "url": "https://rdzhangfang.com/products/compare/steth-vs-eigenlayer/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "如果美联储连续大幅降息，美债 RWA 和 sUSDe 谁的收益会涨？",
+    "short_answer": "通常会发生跷跷板效应：降息会压低美债 RWA 收益率，却往往刺激加密风险偏好与牛市杠杆做多需求，反而推高 sUSDe 永续资金费率！",
+    "url": "https://rdzhangfang.com/products/compare/susde-vs-rwa/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "做 USDC/USDT 稳定币做市，在 L2 上选 Curve 还是 Uniswap V3？",
+    "short_answer": "在 Arbitrum 与 Base 上，Uniswap V3 0.01% 稳定币池的日成交量通常高于 Curve，只要把区间设在 $0.998–$1.002 并关注锚定，纯现金手续费往往更具优势。",
+    "url": "https://rdzhangfang.com/products/compare/curve-vs-uniswap/",
+    "verified_date": "2027-01-02"
+  },
+  {
+    "question": "业绩抽成 4.5% 什么时候会比自己付 Gas 更贵？",
+    "short_answer": "举例：$20,000 本金在 30% APR 下年赚 $6,000，机枪池 4.5% 抽成 = $270；如果在 Anubis 6714 或 Base 链上，你自己每周复投 52 次全年总 Gas 不到 $1，手动立省 $269！",
+    "url": "https://rdzhangfang.com/products/compare/manual-vs-auto-compound/",
     "verified_date": "2027-01-02"
   }
 ]

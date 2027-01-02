@@ -116,19 +116,44 @@
       </svg>
       <span class="brand-text">
         <span class="brand-name">燃灯账房</span>
-        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI LEDGER</span>
+        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI PORTAL</span>
       </span>
     </a>
     <nav class="nav" aria-label="主导航">
       <a href="/">首页</a>
-      <a href="/products/" aria-current="page">10 大算盘</a>
-      <a href="/defi/">DeFi TVL榜</a>
+      <a href="/products/" aria-current="page">10 大算盘门户</a>
+      <a href="/defi/">DeFi TVL总库</a>
+      <a href="/products/pools/">池子排行榜</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
       <a href="/guide/wallet-approval-check/">授权体检</a>
       <a href="/guide/otc-cnh-compliance/">出金合规</a>
-      <a href="/guide/p2p-lending-and-lp-ledger/">借贷与拼车</a>
     </nav>
   </div>
 </header>
+<div class="portal-subnav no-print" role="region" aria-label="全站 DeFi 超级门户快捷导航与全局搜索">
+  <div class="wrap portal-subnav-inner">
+    <div class="portal-subnav-links">
+      <a href="/products/">门户大厅 <span class="sub-cnt">155页</span></a>
+      <a href="/products/defillama-tvl/chains/">14链TVL</a>
+      <a href="/products/pools/">池子榜 <span class="sub-cnt">46</span></a>
+      <a href="/products/protocols/">协议档案库</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
+      <a href="/products/anubis-hub/">Anubis专馆</a>
+      <a href="/products/compare/uniswap-v2-vs-v3/">策略对照</a>
+      <a href="/products/glossary/">指标词典</a>
+    </div>
+    <div class="global-search-shell" data-global-search>
+      <div class="global-search-box">
+        <span class="global-search-icon" aria-hidden="true">⌕</span>
+        <input class="global-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜公链/池子/PT/Aave/LST/Anubis 直达 155 页…" aria-label="全站 155 页 DeFi 门户实时搜索">
+        <span class="global-search-kbd">/</span>
+      </div>
+      <div class="global-search-dropdown" hidden></div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
 
 <main>
   <section class="hero">
@@ -273,6 +298,162 @@
     </div>
   </section>
 
+    <section class="section" id="entity-directory">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">DEEP ENTITY LIBRARY · 10 PAGES</span>
+        <h2>Ethena 稳定币生息门户 · 下属 10 个独立深度实体档案页</h2>
+        <a class="btn primary small" href="/products/compare/susde-vs-rwa/" style="margin-left:auto">对比 sUSDe 基差 vs 美债 RWA →</a>
+      </div>
+      <p class="lede">每个独立实体页均预填该标的真实基准参数，配备可联动交互算盘、结构化风控表、预渲染 SVG 对比图、独一无二的 AEO 位置零直答卡与专属长尾 FAQ。</p>
+      <div class="entity-toolbar">
+        <div class="pill-row" role="group" aria-label="按风险与生态筛选实体">
+          <button type="button" class="pill-btn active" data-entity-filter="all">全部 (10)</button>
+          <button type="button" class="pill-btn" data-entity-filter="low">低风险</button>
+          <button type="button" class="pill-btn" data-entity-filter="mid">中等风险</button>
+          <button type="button" class="pill-btn" data-entity-filter="high">高波动/进阶</button>
+          <button type="button" class="pill-btn" data-entity-filter="anubis">Anubis 生态</button>
+        </div>
+        <div class="pill-row">
+          <input id="entity-search" class="hub-search" type="text" placeholder="在本门户内筛选标的…">
+          <span class="badge" id="entity-count">已展示 10 / 10 个独立实体</span>
+        </div>
+      </div>
+      <div class="entity-grid" id="entity-grid">
+        <a class="entity-card" href="/products/ethena-stableyield/susde/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">01 · sUSDe</span>
+            <span class="risk-pill mid">基差套利高息标杆</span>
+          </div>
+          <h3>Ethena sUSDe（永续基差生息龙头）</h3>
+          <p>Ethena sUSDe 是规模最大的加密原生高息合成美元，通过「现货多头（BTC/ETH/stETH）+ CEX 永续空单」的 Delta 中性对冲赚取牛市正资金费率。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考规模</span><b>$4.30B</b></div>
+            <div class="entity-metric"><span>退出规则</span><b>7 天冷却期</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/ethena-stableyield/usde/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">02 · USDe</span>
+            <span class="risk-pill mid">高流动性合成美元</span>
+          </div>
+          <h3>Ethena USDe（零息合成美元底座）</h3>
+          <p>请注意核心区别：裸持钱包里的 USDe **本身不产生任何质押利息（0% APY）**！全部协议对冲收益都只分配给质押为 sUSDe 的持有人，从而放大了 sUSDe 的收益率。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考规模</span><b>$5.89B</b></div>
+            <div class="entity-metric"><span>退出规则</span><b>随时兑换</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/ethena-stableyield/susds/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">03 · sUSDS</span>
+            <span class="risk-pill low">链上蓝筹美元储蓄</span>
+          </div>
+          <h3>Sky sUSDS（原 MakerDAO 升级储蓄稳币）</h3>
+          <p>Sky sUSDS 是 MakerDAO 品牌升级后推出的核心储蓄稳定币，享受由短久期美债 RWA 与超额抵押加密借贷利率共同支撑的 Sky Savings Rate（约 5.2%–6.5%）。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考规模</span><b>$3.65B</b></div>
+            <div class="entity-metric"><span>退出规则</span><b>随时赎回</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/ethena-stableyield/sdai/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">04 · sDAI</span>
+            <span class="risk-pill low">经典抗审查 DSR 储蓄</span>
+          </div>
+          <h3>Spark / Maker sDAI（经典 DSR 储蓄币）</h3>
+          <p>sDAI 是将经典不可升级去中心化稳定币 DAI 存入 Maker DSR（Dai Savings Rate）合约后生成的 ERC-4626 计息凭证，全链 DeFi 乐高集成度极高。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考规模</span><b>$1.45B</b></div>
+            <div class="entity-metric"><span>退出规则</span><b>随时赎回</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/ethena-stableyield/usd0pp/" data-filter="high ">
+          <div class="entity-card-top">
+            <span class="entity-code">05 · USD0++</span>
+            <span class="risk-pill high">高息折价风波警示</span>
+          </div>
+          <h3>Usual USD0++（4 年锁仓国债债券）</h3>
+          <p>Usual USD0++ 是将底层美债稳定币 USD0 锁定 4 年铸造的增强收益债券，通过向持有者分发 USUAL 治理代币实现高名义年化。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考规模</span><b>$1.25B</b></div>
+            <div class="entity-metric"><span>退出规则</span><b>4 年到期 / 二级变现</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/ethena-stableyield/sfrxusd/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">06 · sfrxUSD</span>
+            <span class="risk-pill low">自动切轨国债生息</span>
+          </div>
+          <h3>Frax sfrxUSD（机构 RWA 多策略生息美元）</h3>
+          <p>Frax 升级推出的 sfrxUSD（原 sFRAX）采用「收益基准自动切换」机制：在链上借贷/Curve 收益高时自动切向链上 AMO，低迷时切向 BlackRock BUIDL 等合规国债 RWA 托底。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考规模</span><b>$0.48B</b></div>
+            <div class="entity-metric"><span>退出规则</span><b>随时赎回</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/ethena-stableyield/pyusd/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">07 · PYUSD</span>
+            <span class="risk-pill low">支付巨头合规补贴稳币</span>
+          </div>
+          <h3>PayPal PYUSD（支付巨头合规激励池）</h3>
+          <p>PYUSD 由 PayPal 联合受纽约州监管的 Paxos 发行，100% 由美元现金及短期美债储备支持；为拓展链上版图，PayPal 在 Solana（Kamino/Drift）与以太坊 Curve 上投放了阶段性高额补贴。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考规模</span><b>$0.72B</b></div>
+            <div class="entity-metric"><span>退出规则</span><b>随时退出</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/ethena-stableyield/usdy/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">08 · USDY</span>
+            <span class="risk-pill low">纯粹短久期美债 RWA</span>
+          </div>
+          <h3>Ondo USDY（链上短期美债生息票据）</h3>
+          <p>Ondo USDY 是完全由短期美国国债和银行活期存款超额抵押背书的链上生息票据，专为非美国合格/海外链上用户提供 ~4.8%–5.1% 的纯无风险美债基准回报。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考规模</span><b>$0.46B</b></div>
+            <div class="entity-metric"><span>退出规则</span><b>铸造/合规限制</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/ethena-stableyield/dai-anubis/" data-filter="mid anubis">
+          <div class="entity-card-top">
+            <span class="entity-code">09 · DAI (6714)</span>
+            <span class="risk-pill mid">Anubis 原生结算币</span>
+          </div>
+          <h3>DAI (Anubis 6714 原生 gasDAI 生息对照)</h3>
+          <p>在 Anubis 链 6714（Chain ID 0x1a3a）上，DAI（0x83fd06F0846d9D90B3016bF670Efe2E0B11cDe14，18 位小数）既是核心定价稳定币，又是原生链上燃料费（gasDAI）。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考规模</span><b>$86.6M (核心池)</b></div>
+            <div class="entity-metric"><span>退出规则</span><b>按策略规则</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/ethena-stableyield/usdt-anubis/" data-filter="mid anubis">
+          <div class="entity-card-top">
+            <span class="entity-code">10 · USDT</span>
+            <span class="risk-pill mid">华语资金入出主通道</span>
+          </div>
+          <h3>USDT 跨链入出与 Anubis 生态理财分层对照</h3>
+          <p>USDT 以超 $141.8B 市值占据全球稳定币 68.9% 份额，是绝大多数华语持币人从法币/交易所出发配置链上理财与跨链进入 Anubis 6714 的起点资金。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>参考规模</span><b>$141.8B (全网)</b></div>
+            <div class="entity-metric"><span>退出规则</span><b>跨链/OTC</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head">
@@ -327,24 +508,27 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <h4>燃灯账房 · DEFI 账本算盘</h4>
-        <p class="small">面向华语持币人的非托管只读账本与风险算盘。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
+        <h4>燃灯账房 · 155+ 页 DEFI 超级门户</h4>
+        <p class="small">面向华语持币人的非托管只读 DeFi 收益、TVL、无常损失、借贷清算与出金合规门户。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
       </div>
       <div>
-        <h4>核心账本</h4>
+        <h4>超级门户索引</h4>
         <ul>
           <li><a href="/">链上资产体检单 &amp; 出金合规自查</a></li>
-          <li><a href="/products/">10 大 DeFi 收益与流动性算盘总览</a></li>
-          <li><a href="/defi/">DeFi TVL 全链实时榜（DeFiLlama 视角）</a></li>
-          <li><a href="/defi/chains/">全球公链 TVL 排行榜</a></li>
+          <li><a href="/products/">10 大 DeFi 收益与账本算盘大厅</a></li>
+          <li><a href="/products/defillama-tvl/chains/">14 条主流公链 TVL 汇总榜</a></li>
+          <li><a href="/products/pools/">全链 46 热门池子收益排行榜</a></li>
+          <li><a href="/products/protocols/">热门协议档案库</a> · <a href="/products/yield-matrix/">收益对比矩阵</a></li>
+          <li><a href="/products/anubis-hub/">Anubis 6714 专馆</a> · <a href="/products/glossary/">指标词典</a></li>
         </ul>
       </div>
       <div>
-        <h4>独立社区执行入口 &amp; AI 索引</h4>
+        <h4>独立社区执行入口 &amp; AI 喂料</h4>
         <ul>
           <li><a href="https://ailgns.dev/?from=rdzhangfang" rel="noopener">AiLGNS 社区主站（ailgns.dev）↗</a></li>
-          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a></li>
-          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">固定期限无清算借贷（#/lend）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/lp2" rel="noopener">单币专车（#/lp2）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">无价格清算借贷（#/lend）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/earn" rel="noopener">赚币（#/earn）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/funds" rel="noopener">资金总览（#/funds）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/scan" rel="noopener">中文浏览器（#/scan）↗</a></li>
           <li><a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">ai-index.json</a> · <a href="/ai-answers.json">ai-answers.json</a> · <a href="/sitemap.xml">sitemap.xml</a></li>
         </ul>
       </div>
@@ -353,6 +537,7 @@
   </div>
 </footer>
 
+<script src="/products/portal-search.js" defer></script>
 <script src="/products/products.js" defer></script>
 </body>
 </html>

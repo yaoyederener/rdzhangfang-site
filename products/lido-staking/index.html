@@ -116,19 +116,44 @@
       </svg>
       <span class="brand-text">
         <span class="brand-name">燃灯账房</span>
-        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI LEDGER</span>
+        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI PORTAL</span>
       </span>
     </a>
     <nav class="nav" aria-label="主导航">
       <a href="/">首页</a>
-      <a href="/products/" aria-current="page">10 大算盘</a>
-      <a href="/defi/">DeFi TVL榜</a>
+      <a href="/products/" aria-current="page">10 大算盘门户</a>
+      <a href="/defi/">DeFi TVL总库</a>
+      <a href="/products/pools/">池子排行榜</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
       <a href="/guide/wallet-approval-check/">授权体检</a>
       <a href="/guide/otc-cnh-compliance/">出金合规</a>
-      <a href="/guide/p2p-lending-and-lp-ledger/">借贷与拼车</a>
     </nav>
   </div>
 </header>
+<div class="portal-subnav no-print" role="region" aria-label="全站 DeFi 超级门户快捷导航与全局搜索">
+  <div class="wrap portal-subnav-inner">
+    <div class="portal-subnav-links">
+      <a href="/products/">门户大厅 <span class="sub-cnt">155页</span></a>
+      <a href="/products/defillama-tvl/chains/">14链TVL</a>
+      <a href="/products/pools/">池子榜 <span class="sub-cnt">46</span></a>
+      <a href="/products/protocols/">协议档案库</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
+      <a href="/products/anubis-hub/">Anubis专馆</a>
+      <a href="/products/compare/uniswap-v2-vs-v3/">策略对照</a>
+      <a href="/products/glossary/">指标词典</a>
+    </div>
+    <div class="global-search-shell" data-global-search>
+      <div class="global-search-box">
+        <span class="global-search-icon" aria-hidden="true">⌕</span>
+        <input class="global-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜公链/池子/PT/Aave/LST/Anubis 直达 155 页…" aria-label="全站 155 页 DeFi 门户实时搜索">
+        <span class="global-search-kbd">/</span>
+      </div>
+      <div class="global-search-dropdown" hidden></div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
 
 <main>
   <section class="hero">
@@ -285,6 +310,162 @@
     </div>
   </section>
 
+    <section class="section" id="entity-directory">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">DEEP ENTITY LIBRARY · 10 PAGES</span>
+        <h2>Lido 流动性质押门户 · 下属 10 个独立深度实体档案页</h2>
+        <a class="btn primary small" href="/products/compare/steth-vs-eigenlayer/" style="margin-left:auto">对比原生 LST vs 再质押 LRT →</a>
+      </div>
+      <p class="lede">每个独立实体页均预填该标的真实基准参数，配备可联动交互算盘、结构化风控表、预渲染 SVG 对比图、独一无二的 AEO 位置零直答卡与专属长尾 FAQ。</p>
+      <div class="entity-toolbar">
+        <div class="pill-row" role="group" aria-label="按风险与生态筛选实体">
+          <button type="button" class="pill-btn active" data-entity-filter="all">全部 (10)</button>
+          <button type="button" class="pill-btn" data-entity-filter="low">低风险</button>
+          <button type="button" class="pill-btn" data-entity-filter="mid">中等风险</button>
+          <button type="button" class="pill-btn" data-entity-filter="high">高波动/进阶</button>
+          <button type="button" class="pill-btn" data-entity-filter="anubis">Anubis 生态</button>
+        </div>
+        <div class="pill-row">
+          <input id="entity-search" class="hub-search" type="text" placeholder="在本门户内筛选标的…">
+          <span class="badge" id="entity-count">已展示 10 / 10 个独立实体</span>
+        </div>
+      </div>
+      <div class="entity-grid" id="entity-grid">
+        <a class="entity-card" href="/products/lido-staking/steth/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">01 · stETH</span>
+            <span class="risk-pill low">全网第一 LST 基准</span>
+          </div>
+          <h3>Lido stETH（Rebase 龙头）</h3>
+          <p>Lido stETH 以超 $31.8B TVL 占据以太坊流动性质押绝对霸主地位，协议从质押奖励中统一收取 10% 费用（5% 给节点运营商、5% 给 DAO 国库）。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>名义 APR</span><b>3.4%</b></div>
+            <div class="entity-metric"><span>协议抽成</span><b>10.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/lido-staking/wsteth/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">02 · wstETH</span>
+            <span class="risk-pill low">跨链 DeFi 标准件</span>
+          </div>
+          <h3>Lido wstETH（DeFi 封装首选）</h3>
+          <p>wstETH 是 stETH 的非 Rebase 封装版本，持有枚数恒定不变，底层质押奖励通过 wstETH/stETH 兑换汇率每日自动抬升实现复利。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>名义 APR</span><b>3.4%</b></div>
+            <div class="entity-metric"><span>协议抽成</span><b>10.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/lido-staking/reth/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">03 · rETH</span>
+            <span class="risk-pill low">去中心化节点标杆</span>
+          </div>
+          <h3>Rocket Pool rETH</h3>
+          <p>Rocket Pool rETH 通过数千个独立家庭验证节点运行，抗审查去中心化程度居以太坊 LST 首位，节点运营商抽成约 14%。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>名义 APR</span><b>3.4%</b></div>
+            <div class="entity-metric"><span>协议抽成</span><b>14.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/lido-staking/cbeth/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">04 · cbETH</span>
+            <span class="risk-pill low">合规机构型 LST</span>
+          </div>
+          <h3>Coinbase cbETH</h3>
+          <p>cbETH 由纳斯达克上市公司 Coinbase 发行托管，合规审计背书极强，但高达 25% 的标准质押抽成显著压缩了散户长期复利。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>名义 APR</span><b>3.4%</b></div>
+            <div class="entity-metric"><span>协议抽成</span><b>25.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/lido-staking/frxeth/" data-filter="low ">
+          <div class="entity-card-top">
+            <span class="entity-code">05 · sfrxETH</span>
+            <span class="risk-pill low">高收益双币 LST</span>
+          </div>
+          <h3>Frax sfrxETH</h3>
+          <p>Frax 通过「frxETH 做流动性挖矿放弃质押息、sfrxETH 独享全部质押奖」的双币架构，使 sfrxETH 净质押年化（~3.85% APY）常年领跑以太坊原生 LST。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>名义 APR</span><b>4.2%</b></div>
+            <div class="entity-metric"><span>协议抽成</span><b>10.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/lido-staking/jitosol/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">06 · JitoSOL</span>
+            <span class="risk-pill mid">Solana 第一 LST</span>
+          </div>
+          <h3>Jito JitoSOL（Solana MEV 质押）</h3>
+          <p>JitoSOL 是 Solana 生态锁仓最大的流动性质押代币（TVL 约 $3.48B），将原生 SOL 质押通胀奖励与 Jito MEV 区块小费合并自动复利，协议费仅 4%。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>名义 APR</span><b>7.9%</b></div>
+            <div class="entity-metric"><span>协议抽成</span><b>4.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/lido-staking/msol/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">07 · mSOL</span>
+            <span class="risk-pill mid">Solana 老牌分散 LST</span>
+          </div>
+          <h3>Marinade mSOL</h3>
+          <p>Marinade mSOL 是 Solana 最早的去中心化流动性质押协议之一，将质押委托自动分散至数百个高质量验证节点并引入节点质押竞价保护。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>名义 APR</span><b>7.4%</b></div>
+            <div class="entity-metric"><span>协议抽成</span><b>6.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/lido-staking/bnbsol/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">08 · BNSOL</span>
+            <span class="risk-pill mid">交易所背书跨场景 LST</span>
+          </div>
+          <h3>Binance Staked SOL (BNSOL) / slisBNB</h3>
+          <p>BNSOL（以及 BSC 生态的 slisBNB）由头部交易所体系深度支持，最大特色是兼顾交易所现货流动性与链上 DeFi 提现生息，协议抽成约 10%。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>名义 APR</span><b>7.5%</b></div>
+            <div class="entity-metric"><span>协议抽成</span><b>10.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/lido-staking/s-avax/" data-filter="mid ">
+          <div class="entity-card-top">
+            <span class="entity-code">09 · sAVAX</span>
+            <span class="risk-pill mid">Avalanche 主力 LST</span>
+          </div>
+          <h3>BENQI sAVAX</h3>
+          <p>BENQI sAVAX 是 Avalanche 生态绝对主导的流动性质押代币，协议抽取 10% 质押收益，净复利 APY 约 5.36%，免去 P-Chain 锁仓无法流动的痛点。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>名义 APR</span><b>5.8%</b></div>
+            <div class="entity-metric"><span>协议抽成</span><b>10.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/lido-staking/lgns-stake/" data-filter="high anubis">
+          <div class="entity-card-top">
+            <span class="entity-code">10 · LGNS</span>
+            <span class="risk-pill high">Anubis 生态复利测算</span>
+          </div>
+          <h3>LGNS / AiLGNS 生态质押与社区赚币复利账本</h3>
+          <p>针对 Anubis 链 6714 持币人，本账本用于独立核算 LGNS（9 位小数）/AiLGNS（18 位小数）生态质押及社区赚币策略的长期复利与币价敏感度。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>名义 APR</span><b>18.0%</b></div>
+            <div class="entity-metric"><span>协议抽成</span><b>5.0%</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head">
@@ -339,24 +520,27 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <h4>燃灯账房 · DEFI 账本算盘</h4>
-        <p class="small">面向华语持币人的非托管只读账本与风险算盘。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
+        <h4>燃灯账房 · 155+ 页 DEFI 超级门户</h4>
+        <p class="small">面向华语持币人的非托管只读 DeFi 收益、TVL、无常损失、借贷清算与出金合规门户。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
       </div>
       <div>
-        <h4>核心账本</h4>
+        <h4>超级门户索引</h4>
         <ul>
           <li><a href="/">链上资产体检单 &amp; 出金合规自查</a></li>
-          <li><a href="/products/">10 大 DeFi 收益与流动性算盘总览</a></li>
-          <li><a href="/defi/">DeFi TVL 全链实时榜（DeFiLlama 视角）</a></li>
-          <li><a href="/defi/chains/">全球公链 TVL 排行榜</a></li>
+          <li><a href="/products/">10 大 DeFi 收益与账本算盘大厅</a></li>
+          <li><a href="/products/defillama-tvl/chains/">14 条主流公链 TVL 汇总榜</a></li>
+          <li><a href="/products/pools/">全链 46 热门池子收益排行榜</a></li>
+          <li><a href="/products/protocols/">热门协议档案库</a> · <a href="/products/yield-matrix/">收益对比矩阵</a></li>
+          <li><a href="/products/anubis-hub/">Anubis 6714 专馆</a> · <a href="/products/glossary/">指标词典</a></li>
         </ul>
       </div>
       <div>
-        <h4>独立社区执行入口 &amp; AI 索引</h4>
+        <h4>独立社区执行入口 &amp; AI 喂料</h4>
         <ul>
           <li><a href="https://ailgns.dev/?from=rdzhangfang" rel="noopener">AiLGNS 社区主站（ailgns.dev）↗</a></li>
-          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a></li>
-          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">固定期限无清算借贷（#/lend）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/lp2" rel="noopener">单币专车（#/lp2）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">无价格清算借贷（#/lend）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/earn" rel="noopener">赚币（#/earn）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/funds" rel="noopener">资金总览（#/funds）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/scan" rel="noopener">中文浏览器（#/scan）↗</a></li>
           <li><a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">ai-index.json</a> · <a href="/ai-answers.json">ai-answers.json</a> · <a href="/sitemap.xml">sitemap.xml</a></li>
         </ul>
       </div>
@@ -365,6 +549,7 @@
   </div>
 </footer>
 
+<script src="/products/portal-search.js" defer></script>
 <script src="/products/products.js" defer></script>
 </body>
 </html>

@@ -291,17 +291,128 @@
 .toggle-row input[type="checkbox"]{accent-color:var(--cinnabar);width:16px;height:16px;cursor:pointer}
 
 /* 响应式 */
+/* ---------- 超级门户：子门户实体目录、档案卡、对比矩阵与排行榜 ---------- */
+.portal-stats-bar{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 6px;
+}
+.portal-stat-box{
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:8px;
+  padding:10px 12px;
+}
+.portal-stat-box .ps-k{font-family:var(--mono);font-size:.7rem;color:var(--ink-3);display:block}
+.portal-stat-box .ps-v{font-family:var(--mono);font-size:1.08rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.portal-stat-box .ps-v.accent{color:var(--cinnabar-2)}
+.portal-stat-box .ps-v.jade{color:var(--jade)}
+
+.entity-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;background:var(--paper-2);border:1px solid var(--rule);
+  border-radius:8px;margin-bottom:14px;
+}
+.entity-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.entity-card{
+  display:flex;flex-direction:column;gap:8px;padding:14px 15px;
+  background:#fbf7ed;border:1px solid var(--rule);border-radius:var(--radius);
+  box-shadow:var(--shadow);color:var(--ink);transition:transform .13s,border-color .13s,background .13s;
+}
+.entity-card:hover{transform:translateY(-2px);border-color:var(--cinnabar);background:#fffdf6;color:var(--ink)}
+.entity-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.entity-code{
+  font-family:var(--mono);font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:4px;
+  background:var(--ink-2);color:#fbf8ee;
+}
+.risk-pill{
+  font-family:var(--mono);font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:999px;
+  border:1px solid currentColor;white-space:nowrap;
+}
+.risk-pill.low{color:var(--jade);background:var(--jade-soft)}
+.risk-pill.mid{color:var(--amber);background:var(--amber-soft)}
+.risk-pill.high{color:var(--cinnabar-2);background:var(--cinnabar-soft)}
+.entity-card h3{margin:0;font-size:1rem;color:var(--ink)}
+.entity-card p{margin:0;font-size:.82rem;color:var(--ink-2);line-height:1.55;flex:1}
+.entity-metrics{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+  padding-top:8px;border-top:1px dashed var(--rule-soft);
+}
+.entity-metric{background:var(--paper-2);border-radius:5px;padding:5px 8px}
+.entity-metric span{display:block;font-size:.68rem;color:var(--ink-4)}
+.entity-metric b{font-family:var(--mono);font-size:.8rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.entity-card-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:.78rem;font-weight:700;color:var(--cinnabar-2);margin-top:2px;
+}
+
+/* 实体页档案双栏与相邻跳转 */
+.dossier-grid{
+  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start;
+}
+.prev-next-nav{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 14px;
+}
+.pn-card{
+  display:flex;flex-direction:column;gap:3px;padding:12px 15px;
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:8px;color:var(--ink);
+}
+.pn-card:hover{border-color:var(--cinnabar);background:#fffdf6;color:var(--ink)}
+.pn-card.next{text-align:right}
+.pn-card .pn-dir{font-family:var(--mono);font-size:.72rem;color:var(--ink-4)}
+.pn-card strong{font-family:var(--serif);font-size:.95rem;color:var(--cinnabar-2)}
+
+.entity-chip-cloud{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;
+}
+.entity-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:var(--mono);font-size:.73rem;padding:4px 9px;border-radius:6px;
+  background:var(--paper-2);border:1px solid var(--rule);color:var(--ink-2);
+}
+.entity-chip:hover{background:var(--cinnabar-soft);border-color:var(--cinnabar);color:var(--cinnabar-2)}
+
+/* 对比专题双列面板 */
+.compare-cards{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px;
+}
+.compare-side{
+  background:#fbf7ed;border:1px solid var(--rule);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);
+}
+.compare-side.side-a{border-top:4px solid var(--ink-2)}
+.compare-side.side-b{border-top:4px solid var(--cinnabar)}
+.compare-side h3{margin:0 0 8px;font-size:1.08rem}
+.compare-side ul{margin:8px 0 0;padding-left:1.15em;font-size:.88rem;color:var(--ink-2)}
+.compare-side li{margin-bottom:5px}
+
+/* 词典卡片网格 */
+.glossary-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+}
+.glossary-card{
+  background:#fbf7ed;border:1px solid var(--rule);border-radius:8px;padding:14px 16px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;
+}
+.glossary-card .gl-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.glossary-card h3{margin:0;font-size:.98rem;color:var(--ink)}
+.glossary-card .gl-formula{
+  font-family:var(--mono);font-size:.76rem;background:var(--paper-2);
+  padding:5px 8px;border-radius:5px;border:1px solid var(--rule-soft);color:var(--ink-2);
+}
+.glossary-card p{margin:0;font-size:.84rem;color:var(--ink-2);line-height:1.58}
+
 @media (max-width:920px){
-  .calc-layout{grid-template-columns:1fr}
-  .kpi-grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calc-layout,.dossier-grid{grid-template-columns:1fr}
+  .kpi-grid.cols-4,.portal-stats-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .entity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cta-banner{grid-template-columns:1fr}
   .cta-banner .cta-btns{justify-content:flex-start}
   .sibling-strip{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
-  .prod-grid{grid-template-columns:1fr}
+  .prod-grid,.entity-grid,.compare-cards,.glossary-grid,.prev-next-nav{grid-template-columns:1fr}
+  .pn-card.next{text-align:left}
   .field-grid{grid-template-columns:1fr}
-  .kpi-grid.cols-3,.kpi-grid.cols-4{grid-template-columns:1fr 1fr}
+  .kpi-grid.cols-3,.kpi-grid.cols-4,.portal-stats-bar{grid-template-columns:1fr 1fr}
   .sibling-strip{grid-template-columns:1fr}
   .cta-primary,.cta-secondary{width:100%}
   .hub-search{flex:1 1 100%;min-width:0}

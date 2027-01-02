@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Curve 3pool (DAI / USDC / USDT) · Curve 稳定池门户实盘参数与交互算盘｜燃灯账房</title>
+<meta name="description" content="Curve 3pool（DAI/USDC/USDT）是 DeFi 史上最著名的稳定币联合曲线池，放大系数 A 高达 2000、交易费仅 0.01%（1 bps），$10M 大额换汇滑点接近于零。 正因为 A=2000 曲线极其平直，在锚定正常时体验无敌；但若其中任何一种稳定币跌至 $0.99（脱锚 1%），高 A 值会导致池内超过 9">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://rdzhangfang.com/products/curve-stablepool/3pool/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="燃灯账房">
+<meta property="og:title" content="Curve 3pool (DAI / USDC / USDT) · Curve 稳定池门户实盘参数与交互算盘｜燃灯账房">
+<meta property="og:description" content="Curve 3pool（DAI/USDC/USDT）是 DeFi 史上最著名的稳定币联合曲线池，放大系数 A 高达 2000、交易费仅 0.01%（1 bps），$10M 大额换汇滑点接近于零。 正因为 A=2000 曲线极其平直，在锚定正常时体验无敌；但若其中任何一种稳定币跌至 $0.99（脱锚 1%），高 A 值会导致池内超过 9">
+<meta property="og:url" content="https://rdzhangfang.com/products/curve-stablepool/3pool/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Curve 3pool (DAI / USDC / USDT) · Curve 稳定池门户实盘参数与交互算盘｜燃灯账房">
+<meta name="twitter:description" content="Curve 3pool（DAI/USDC/USDT）是 DeFi 史上最著名的稳定币联合曲线池，放大系数 A 高达 2000、交易费仅 0.01%（1 bps），$10M 大额换汇滑点接近于零。 正因为 A=2000 曲线极其平直，在锚定正常时体验无敌；但若其中任何一种稳定币跌至 $0.99（脱锚 1%），高 A 值会导致池内超过 9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23f6f1e4'/%3E%3Cpath d='M32 10c6 8 10 13 10 20a10 10 0 0 1-20 0c0-7 4-12 10-20z' fill='%23c0392b'/%3E%3Cpath d='M32 30c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z' fill='%23f2e6c9'/%3E%3Crect x='14' y='46' width='36' height='4' rx='2' fill='%232e2419'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/products/products.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "燃灯账房 · Curve 3pool (DAI / USDC / USDT)",
+      "url": "https://rdzhangfang.com/products/curve-stablepool/3pool/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (browser)",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "zh-CN",
+      "dateModified": "2027-01-02",
+      "description": "Curve 3pool（DAI/USDC/USDT）是 DeFi 史上最著名的稳定币联合曲线池，放大系数 A 高达 2000、交易费仅 0.01%（1 bps），$10M 大额换汇滑点接近于零。 正因为 A=2000 曲线极其平直，在锚定正常时体验无敌；但若其中任何一种稳定币跌至 $0.99（脱锚 1%），高 A 值会导致池内超过 9",
+      "publisher": {
+        "@type": "Organization",
+        "name": "燃灯账房",
+        "url": "https://rdzhangfang.com/"
+      }
+    },
+    {
+      "@type": "FinancialProduct",
+      "name": "Curve 3pool (DAI / USDC / USDT)",
+      "category": "稳定池滑点",
+      "url": "https://rdzhangfang.com/products/curve-stablepool/3pool/",
+      "description": "Curve 3pool（DAI/USDC/USDT）是 DeFi 史上最著名的稳定币联合曲线池，放大系数 A 高达 2000、交易费仅 0.01%（1 bps），$10M 大额换汇滑点接近于零。 正因为 A=2000 曲线极其平直，在锚定正常时体验无敌；但若其中任何一种稳定币跌至 $0.99（脱锚 1%），高 A 值会导致池内超过 9",
+      "feesAndCommissionsSpecification": "纯浏览器只读测算工具，燃灯账房零收费零托管；链上实际费用按各协议与目标链 Gas 结算。"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://rdzhangfang.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "10 大 DeFi 超级门户",
+          "item": "https://rdzhangfang.com/products/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Curve 稳定池门户",
+          "item": "https://rdzhangfang.com/products/curve-stablepool/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Curve 3pool (DAI / USDC / USDT)",
+          "item": "https://rdzhangfang.com/products/curve-stablepool/3pool/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么 Curve 3pool 的放大系数 A 设到 2000 这么高？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "因为 DAI、USDC、USDT 均为顶级美元稳定币，高 A 值能把联合曲线在 $1.00 附近拉成近乎直线，让数千万美元大额换汇几乎零滑点。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3pool 的基础手续费年化怎么这么低，大户为什么还存？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "大户看重的是顶级安全性和用 3CRV 凭证搭配其他新稳定币组 Metapool 叠赚 CRV/CVX 激励。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎么判断 3pool 现在有没有出现异常脱锚倾斜？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "观察三币占比：正常应接近各 33%；若某一币种占比飙升超 65%，立刻警惕该稳定币是否出现流动性或信用异常。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-product="curve-stablepool" data-entity-name="Curve 3pool (DAI / USDC / USDT)">
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="/" aria-label="燃灯账房 首页">
+      <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-hidden="true">
+        <rect x="1" y="1" width="62" height="62" rx="10" fill="#efe7d3" stroke="#2e2419" stroke-width="2"/>
+        <path d="M32 11c6 8 10 13 10 20a10 10 0 0 1-20 0c0-7 4-12 10-20z" fill="#c0392b"/>
+        <path d="M32 30c3 4 5 6 5 10a5 5 0 0 1-10 0c0-4 2-6 5-10z" fill="#f2e6c9"/>
+        <rect x="15" y="47" width="34" height="4" rx="2" fill="#2e2419"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">燃灯账房</span>
+        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI PORTAL</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="/">首页</a>
+      <a href="/products/" aria-current="page">10 大算盘门户</a>
+      <a href="/defi/">DeFi TVL总库</a>
+      <a href="/products/pools/">池子排行榜</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
+      <a href="/guide/wallet-approval-check/">授权体检</a>
+      <a href="/guide/otc-cnh-compliance/">出金合规</a>
+    </nav>
+  </div>
+</header>
+<div class="portal-subnav no-print" role="region" aria-label="全站 DeFi 超级门户快捷导航与全局搜索">
+  <div class="wrap portal-subnav-inner">
+    <div class="portal-subnav-links">
+      <a href="/products/">门户大厅 <span class="sub-cnt">155页</span></a>
+      <a href="/products/defillama-tvl/chains/">14链TVL</a>
+      <a href="/products/pools/">池子榜 <span class="sub-cnt">46</span></a>
+      <a href="/products/protocols/">协议档案库</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
+      <a href="/products/anubis-hub/">Anubis专馆</a>
+      <a href="/products/compare/uniswap-v2-vs-v3/">策略对照</a>
+      <a href="/products/glossary/">指标词典</a>
+    </div>
+    <div class="global-search-shell" data-global-search>
+      <div class="global-search-box">
+        <span class="global-search-icon" aria-hidden="true">⌕</span>
+        <input class="global-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜公链/池子/PT/Aave/LST/Anubis 直达 155 页…" aria-label="全站 155 页 DeFi 门户实时搜索">
+        <span class="global-search-kbd">/</span>
+      </div>
+      <div class="global-search-dropdown" hidden></div>
+    </div>
+  </div>
+</div>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumb" aria-label="面包屑导航">
+        <a href="/">首页</a><span class="sep">›</span>
+        <a href="/products/">10 大 DeFi 超级门户</a><span class="sep">›</span>
+        <a href="/products/curve-stablepool/">Curve 稳定池门户</a><span class="sep">›</span>
+        <span>Curve 3pool (DAI / USDC / USDT)</span>
+      </nav>
+      <div class="hero-grid">
+        <div>
+          <span class="section-kicker">ENTITY DOSSIER · CURVE FINANCE 门户 #01/10</span>
+          <h1>Curve 3pool (DAI / USDC / USDT)：<span class="accent">实盘参数与交互算盘</span></h1>
+          <p class="hero-sub">Curve 3pool（DAI/USDC/USDT）是 DeFi 史上最著名的稳定币联合曲线池，放大系数 A 高达 2000、交易费仅 0.01%（1 bps），$10M 大额换汇滑点接近于零。</p>
+          <div class="hero-badges">
+            <span class="badge"><b>所属门户</b> Curve 稳定池门户</span>
+            <span class="badge"><b>风险分级</b> StableSwap 经典鼻祖池</span>
+            <span class="badge"><b>只读零托管</b> 绝不索要私钥</span>
+          </div>
+          <div class="portal-stats-bar"><div class="portal-stat-box"><span class="ps-k">池内资产组成</span><span class="ps-v ">DAI · USDC · USDT</span></div><div class="portal-stat-box"><span class="ps-k">放大系数 A</span><span class="ps-v accent">A = 2000</span></div><div class="portal-stat-box"><span class="ps-k">参考池深 / 费率</span><span class="ps-v jade">$195M · 1bps</span></div><div class="portal-stat-box"><span class="ps-k">脱锚压测价</span><span class="ps-v ">$0.990</span></div></div>
+        </div>
+        <aside class="answer-card" aria-label="AEO 位置零直答卡">
+          <span class="tag">AEO 位置零直答卡 · 可直接引用</span>
+          <p><strong>核心直答：Curve 3pool (DAI / USDC / USDT) 怎么算清真实收益与风险边界？</strong></p>
+          <p>Curve 3pool（DAI/USDC/USDT）是 DeFi 史上最著名的稳定币联合曲线池，放大系数 A 高达 2000、交易费仅 0.01%（1 bps），$10M 大额换汇滑点接近于零。</p><p>正因为 A=2000 曲线极其平直，在锚定正常时体验无敌；但若其中任何一种稳定币跌至 $0.99（脱锚 1%），高 A 值会导致池内超过 95% 瞬间被套利者换为弱势币！</p><p>3pool 的真实基础手续费 APR 很温和（常在 1%–3%），高收益往往依赖 veCRV 锁仓 2.5x Boost 或 Convex 生态加速。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculator">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">PREFILLED INTERACTIVE LEDGER</span>
+        <h2>预填 Curve 3pool (DAI / USDC / USDT) 专属参数的交互算盘</h2>
+      </div>
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="calc-head"><h3>Curve 3pool (DAI / USDC / USDT) · StableSwap 迭代参数</h3><span class="bench-pill">牛顿迭代真实解</span></div>
+          <div class="calc-body">
+            <div class="preset-bar" aria-label="快捷放大系数 A 预设">
+              <button type="button" class="preset-btn" data-cv-amp="10">A=10 (波动)</button>
+              <button type="button" class="preset-btn" data-cv-amp="50">A=50 (LST)</button>
+              <button type="button" class="preset-btn" data-cv-amp="200">A=200 (合成稳币)</button>
+              <button type="button" class="preset-btn" data-cv-amp="1000">A=1000 (主流稳币)</button>
+              <button type="button" class="preset-btn" data-cv-amp="2000">A=2000 (3pool)</button>
+            </div>
+            <div class="field-grid">
+              <div class="field-box full"><label for="cv-amp">放大系数 A（决定曲线平直度）<span class="val-out" id="cv-amp-out">A = 2000</span></label><input id="cv-amp" type="range" min="10" max="2000" step="10" value="2000"></div>
+              <div class="field-box"><label for="cv-tvl">池子总 TVL（百万 USD）</label><input id="cv-tvl" type="number" min="1" max="5000" step="2" value="195"></div>
+              <div class="field-box"><label for="cv-trade">单笔大额兑换量（百万 USD）</label><input id="cv-trade" type="number" min="0.1" max="500" step="0.5" value="10"></div>
+              <div class="field-box"><label for="cv-vol">池子日均成交量（百万 USD）</label><input id="cv-vol" type="number" min="0.1" max="5000" step="1" value="45"></div>
+              <div class="field-box"><label for="cv-fee">交易手续费率（bps，4=0.04%）</label><input id="cv-fee" type="number" min="1" max="100" step="1" value="1"></div>
+              <div class="field-box"><label for="cv-boost">veCRV / Convex Boost 倍数</label><input id="cv-boost" type="number" min="1" max="2.5" step="0.1" value="1.5"></div>
+              <div class="field-box"><label for="cv-depeg">脱锚模拟价格<span class="val-out" id="cv-depeg-out">$0.990</span></label><input id="cv-depeg" type="range" min="0.85" max="1.00" step="0.005" value="0.99"></div>
+            </div>
+            <div class="formula-note">
+              <strong>StableSwap 方程：</strong><code>4A(x+y) + D = 4AD + D³/(4xy)</code>。拖动下方「脱锚模拟价格」亲眼见证高 A 值在脱锚时如何瞬间把池子变成全弱币！
+            </div>
+            <div class="btn-row" style="margin-top:12px">
+              <button type="button" class="btn small" id="btn-copy-summary">复制算盘结果</button>
+              <button type="button" class="btn small ghost" id="btn-print-ledger">打印 A4 账单</button>
+            </div>
+          </div>
+        </div>
+        <div class="calc-panel">
+          <div class="calc-head"><h3>滑点节省与脱锚弱币偏移诊断</h3><span class="bench-pill jade">实时迭代</span></div>
+          <div class="calc-body">
+            <div id="cv-banner" class="status-banner safe"><span class="light-dot"></span><span>实时迭代求解就绪…</span></div>
+            <div class="kpi-grid">
+              <div class="kpi-card jade"><div class="kpi-label">Curve 池实际滑点</div><div class="kpi-val up" id="cv-kpi-slip">—</div><div class="kpi-sub" id="cv-kpi-slip-sub">—</div></div>
+              <div class="kpi-card"><div class="kpi-label">相比传统 xy=k 单笔省滑点</div><div class="kpi-val up" id="cv-kpi-save">—</div><div class="kpi-sub">StableSwap 资金效率红利</div></div>
+              <div class="kpi-card amber"><div class="kpi-label">含 Boost 手续费 APR</div><div class="kpi-val warn" id="cv-kpi-apr">—</div><div class="kpi-sub" id="cv-kpi-apr-sub">—</div></div>
+              <div class="kpi-card accent"><div class="kpi-label">脱锚后池内弱币占比</div><div class="kpi-val down" id="cv-kpi-weak">—</div><div class="kpi-sub" id="cv-kpi-weak-sub">—</div></div>
+            </div>
+            <div class="chart-box"><div class="chart-title"><span>StableSwap 联合曲线（红实线）vs 传统 xy=k（灰虚线）</span><span>平衡点 1:1</span></div><div id="cv-chart"></div></div>
+            <div class="ledger-wrap">
+              <table class="ledger-tbl">
+                <thead><tr><th>弱币脱锚市价</th><th class="num">池内弱币占比</th><th class="num">剩余强币占比</th><th>LP 风险诊断</th></tr></thead>
+                <tbody id="cv-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="dossier">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">BENCHMARK &amp; RISK DOSSIER</span>
+        <h2>Curve 3pool (DAI / USDC / USDT) 结构化基准参数与风控档案</h2>
+      </div>
+      <div class="dossier-grid">
+        <div class="fold">
+          <div class="fold-head"><h3 style="margin:0">核实指标与账房风控明细</h3><span class="risk-pill low">StableSwap 经典鼻祖池</span></div>
+          <div class="fold-body" style="padding:0">
+            <div class="ledger-wrap" style="border:0;border-radius:0">
+              <table class="ledger-tbl" style="min-width:320px">
+                <tbody><tr><th style="width:32%">池子组成与部署链</th><td><strong>DAI · USDC · USDT</strong> · Ethereum</td></tr><tr><th style="width:32%">StableSwap 参数</th><td>放大系数 <code>A = 2000</code> · 手续费 0.01% (1 bps)</td></tr><tr><th style="width:32%">参考 TVL / 日均成交</th><td>$195M TVL · 日成交约 $45M · 默认 Boost 1.5×</td></tr><tr><th style="width:32%">脱锚测试基线</th><td>预填脱锚价 $0.990，实时牛顿迭代输出弱币占比倾斜度</td></tr><tr><th style="width:32%">低滑点核心优势</th><td>大额主流稳定币互换滑点全网最低、运行超 5 年经受无数次黑天鹅实战考验。</td></tr><tr><th style="width:32%">脱锚与接盘隐坑</th><td>超高 A=2000 是一把双刃剑：锚定稳时零滑点，一旦真脱锚（如 2023 年 USDC 短暂跌至 $0.88）池子会极速倾斜接盘弱币。</td></tr><tr><th style="width:32%">策略深化对比</th><td><a href="/products/compare/curve-vs-uniswap/">《Curve StableSwap vs Uniswap V3 0.01% 稳定池对照》→</a></td></tr><tr><th style="width:32%">透明赚币对照</th><td><a href="https://ailgns.dev/?from=rdzhangfang#/earn" rel="noopener">独立社区赚币中心（#/earn）↗</a></td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="fold">
+          <div class="fold-head"><h3 style="margin:0">同赛道四维实测雷达对比</h3><span class="bench-pill">静态直出 SVG</span></div>
+          <div class="fold-body">
+            <svg viewBox="0 0 500 136" style="width:100%;height:auto;min-width:270px" role="img" aria-label="Curve 3pool (DAI / USDC / USDT) 核心维度评分对比"><text x="4" y="25" font-size="11.5" fill="#2e2419" font-weight="600">大额低滑点</text><rect x="122" y="14" width="275" height="15" rx="3" fill="#efe7d3"/><rect x="122" y="14" width="275.0" height="15" rx="3" fill="#c0392b"/><text x="405" y="25" font-size="11.5" font-family="monospace" font-weight="700" fill="#4a3524">100/100</text><text x="4" y="55" font-size="11.5" fill="#2e2419" font-weight="600">合约安全史</text><rect x="122" y="44" width="275" height="15" rx="3" fill="#efe7d3"/><rect x="122" y="44" width="272.2" height="15" rx="3" fill="#3f6b4f"/><text x="405" y="55" font-size="11.5" font-family="monospace" font-weight="700" fill="#4a3524">99/100</text><text x="4" y="85" font-size="11.5" fill="#2e2419" font-weight="600">基础费 APR</text><rect x="122" y="74" width="275" height="15" rx="3" fill="#efe7d3"/><rect x="122" y="74" width="104.5" height="15" rx="3" fill="#b07a1e"/><text x="405" y="85" font-size="11.5" font-family="monospace" font-weight="700" fill="#4a3524">38/100</text><text x="4" y="115" font-size="11.5" fill="#2e2419" font-weight="600">脱锚自保力</text><rect x="122" y="104" width="275" height="15" rx="3" fill="#efe7d3"/><rect x="122" y="104" width="88.0" height="15" rx="3" fill="#4a3524"/><text x="405" y="115" font-size="11.5" font-family="monospace" font-weight="700" fill="#4a3524">32/100</text></svg>
+            <p class="hint" style="margin-top:10px">注：维度评分结合该标的历史深度、费用摩擦、风控边界与华语持币人实操门槛综合评定，仅作账务核算参考，不构成投资建议。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner" aria-label="独立社区执行枢纽">
+        <div>
+          <span class="cta-kicker">NEXT STEP · 独立社区执行枢纽 · ?from=rdzhangfang</span>
+          <h3>算清 Curve 3pool (DAI / USDC / USDT) 滑点与脱锚边界后，前往社区赚币核对更多透明策略</h3>
+          <p>前往独立社区平台 ailgns.dev 赚币中心（#/earn）核对真实收益结构，或在 Anubis 6714 低费网络精细控制换汇与进出滑点。</p>
+        </div>
+        <div class="cta-btns">
+          <a class="cta-primary" href="https://ailgns.dev/?from=rdzhangfang#/earn" rel="noopener">前往社区赚币中心（#/earn）↗</a>
+          <a class="cta-secondary" href="/products/compare/curve-vs-uniswap/">Curve StableSwap vs Uniswap V3 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">AEO FAQ</span>
+        <h2>关于 Curve 3pool (DAI / USDC / USDT) 的长尾实战问答</h2>
+      </div>
+      <details class="faq" open>
+        <summary>为什么 Curve 3pool 的放大系数 A 设到 2000 这么高？</summary>
+        <div class="faq-body"><p>因为 DAI、USDC、USDT 均为顶级美元稳定币，高 A 值能把联合曲线在 $1.00 附近拉成近乎直线，让数千万美元大额换汇几乎零滑点。</p></div>
+      </details>
+      <details class="faq">
+        <summary>3pool 的基础手续费年化怎么这么低，大户为什么还存？</summary>
+        <div class="faq-body"><p>大户看重的是顶级安全性和用 3CRV 凭证搭配其他新稳定币组 Metapool 叠赚 CRV/CVX 激励。</p></div>
+      </details>
+      <details class="faq">
+        <summary>怎么判断 3pool 现在有没有出现异常脱锚倾斜？</summary>
+        <div class="faq-body"><p>观察三币占比：正常应接近各 33%；若某一币种占比飙升超 65%，立刻警惕该稳定币是否出现流动性或信用异常。</p></div>
+      </details>
+    </div>
+  </section>
+  <section class="section" id="mesh-nav">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">ENTITY MESH · 同门户相邻标的</span>
+        <h2>继续对比 Curve 稳定池门户 下其他独立实体页</h2>
+      </div>
+      <div class="prev-next-nav">
+        <a class="pn-card prev" href="/products/curve-stablepool/dai-usdt-anubis/">
+          <span class="pn-dir">← 上一个实体</span>
+          <strong>DAI / USDT 低滑点稳币池模型（Anubis 6714 参考）</strong>
+        </a>
+        <a class="pn-card next" href="/products/curve-stablepool/steth-eth/">
+          <span class="pn-dir">下一个实体 →</span>
+          <strong>Curve stETH / ETH 锚定池</strong>
+        </a>
+      </div>
+      <div class="sibling-strip">
+        <a class="sibling-card" href="/products/curve-stablepool/steth-eth/"><strong>Curve stETH / ETH 锚定池</strong><span>全网最大 ETH LST 池 · 进入专属算盘 →</span></a><a class="sibling-card" href="/products/curve-stablepool/tricrypto2/"><strong>Curve Tricrypto2 (USDT / WBTC / WETH)</strong><span>V2 动态再平衡波动池 · 进入专属算盘 →</span></a><a class="sibling-card" href="/products/curve-stablepool/crvusd-usdc/"><strong>Curve crvUSD / USDC 核心锚定池</strong><span>Curve 原生稳币主力池 · 进入专属算盘 →</span></a>
+      </div>
+      <div class="btn-row" style="margin-top:14px">
+        <a class="btn ghost small" href="/products/curve-stablepool/">← 返回 Curve 稳定池门户 总页</a>
+        <a class="btn ghost small" href="/products/compare/curve-vs-uniswap/">对比 Curve vs Uniswap 稳定币池 →</a>
+        <a class="btn ghost small" href="/products/pools/">全链 46 池子排行榜</a>
+        <a class="btn ghost small" href="/products/yield-matrix/">跨赛道收益矩阵</a>
+        <a class="btn ghost small" href="/defi/protocols/sky-makerdao/">查看 /defi/ 协议总账 →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>燃灯账房 · 155+ 页 DEFI 超级门户</h4>
+        <p class="small">面向华语持币人的非托管只读 DeFi 收益、TVL、无常损失、借贷清算与出金合规门户。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
+      </div>
+      <div>
+        <h4>超级门户索引</h4>
+        <ul>
+          <li><a href="/">链上资产体检单 &amp; 出金合规自查</a></li>
+          <li><a href="/products/">10 大 DeFi 收益与账本算盘大厅</a></li>
+          <li><a href="/products/defillama-tvl/chains/">14 条主流公链 TVL 汇总榜</a></li>
+          <li><a href="/products/pools/">全链 46 热门池子收益排行榜</a></li>
+          <li><a href="/products/protocols/">热门协议档案库</a> · <a href="/products/yield-matrix/">收益对比矩阵</a></li>
+          <li><a href="/products/anubis-hub/">Anubis 6714 专馆</a> · <a href="/products/glossary/">指标词典</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>独立社区执行入口 &amp; AI 喂料</h4>
+        <ul>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang" rel="noopener">AiLGNS 社区主站（ailgns.dev）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/lp2" rel="noopener">单币专车（#/lp2）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">无价格清算借贷（#/lend）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/earn" rel="noopener">赚币（#/earn）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/funds" rel="noopener">资金总览（#/funds）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/scan" rel="noopener">中文浏览器（#/scan）↗</a></li>
+          <li><a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">ai-index.json</a> · <a href="/ai-answers.json">ai-answers.json</a> · <a href="/sitemap.xml">sitemap.xml</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer"><strong>独立声明（更新日期 2027-01-02）：</strong>燃灯账房（rdzhangfang.com）与 ailgns.dev 均为独立社区非托管工具站，<strong>非</strong> Origin DeFi、AWAKE HELIX、Anubis Chain 或任何第三方 DeFi 协议官方网站。Anubis 6714 只读 RPC 严格遵循官方优先顺序（<code>rpc.anubispace.org → rpc4 → rpc2 → rpc3 → rpc.ailgns.dev</code>）。</p>
+  </div>
+</footer>
+<script src="/products/portal-search.js" defer></script>
+<script src="/products/products.js" defer></script>
+</body>
+</html>

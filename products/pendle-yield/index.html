@@ -116,19 +116,44 @@
       </svg>
       <span class="brand-text">
         <span class="brand-name">燃灯账房</span>
-        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI LEDGER</span>
+        <span class="brand-sub">RAN DENG ZHANG FANG · DEFI PORTAL</span>
       </span>
     </a>
     <nav class="nav" aria-label="主导航">
       <a href="/">首页</a>
-      <a href="/products/" aria-current="page">10 大算盘</a>
-      <a href="/defi/">DeFi TVL榜</a>
+      <a href="/products/" aria-current="page">10 大算盘门户</a>
+      <a href="/defi/">DeFi TVL总库</a>
+      <a href="/products/pools/">池子排行榜</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
       <a href="/guide/wallet-approval-check/">授权体检</a>
       <a href="/guide/otc-cnh-compliance/">出金合规</a>
-      <a href="/guide/p2p-lending-and-lp-ledger/">借贷与拼车</a>
     </nav>
   </div>
 </header>
+<div class="portal-subnav no-print" role="region" aria-label="全站 DeFi 超级门户快捷导航与全局搜索">
+  <div class="wrap portal-subnav-inner">
+    <div class="portal-subnav-links">
+      <a href="/products/">门户大厅 <span class="sub-cnt">155页</span></a>
+      <a href="/products/defillama-tvl/chains/">14链TVL</a>
+      <a href="/products/pools/">池子榜 <span class="sub-cnt">46</span></a>
+      <a href="/products/protocols/">协议档案库</a>
+      <a href="/products/yield-matrix/">收益矩阵</a>
+      <a href="/products/anubis-hub/">Anubis专馆</a>
+      <a href="/products/compare/uniswap-v2-vs-v3/">策略对照</a>
+      <a href="/products/glossary/">指标词典</a>
+    </div>
+    <div class="global-search-shell" data-global-search>
+      <div class="global-search-box">
+        <span class="global-search-icon" aria-hidden="true">⌕</span>
+        <input class="global-search-input" type="search" autocomplete="off" spellcheck="false" placeholder="搜公链/池子/PT/Aave/LST/Anubis 直达 155 页…" aria-label="全站 155 页 DeFi 门户实时搜索">
+        <span class="global-search-kbd">/</span>
+      </div>
+      <div class="global-search-dropdown" hidden></div>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
 
 <main>
   <section class="hero">
@@ -273,6 +298,188 @@
     </div>
   </section>
 
+    <section class="section" id="entity-directory">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-kicker">DEEP ENTITY LIBRARY · 12 PAGES</span>
+        <h2>Pendle 固定收益门户 · 下属 12 个独立深度实体档案页</h2>
+        <a class="btn primary small" href="/products/compare/pt-vs-yt/" style="margin-left:auto">对比 PT 固收 vs YT 杠杆 →</a>
+      </div>
+      <p class="lede">每个独立实体页均预填该标的真实基准参数，配备可联动交互算盘、结构化风控表、预渲染 SVG 对比图、独一无二的 AEO 位置零直答卡与专属长尾 FAQ。</p>
+      <div class="entity-toolbar">
+        <div class="pill-row" role="group" aria-label="按风险与生态筛选实体">
+          <button type="button" class="pill-btn active" data-entity-filter="all">全部 (12)</button>
+          <button type="button" class="pill-btn" data-entity-filter="low">低风险</button>
+          <button type="button" class="pill-btn" data-entity-filter="mid">中等风险</button>
+          <button type="button" class="pill-btn" data-entity-filter="high">高波动/进阶</button>
+          <button type="button" class="pill-btn" data-entity-filter="anubis">Anubis 生态</button>
+        </div>
+        <div class="pill-row">
+          <input id="entity-search" class="hub-search" type="text" placeholder="在本门户内筛选标的…">
+          <span class="badge" id="entity-count">已展示 12 / 12 个独立实体</span>
+        </div>
+      </div>
+      <div class="entity-grid" id="entity-grid">
+        <a class="entity-card" href="/products/pendle-yield/pt-susde/" data-filter="mid">
+          <div class="entity-card-top">
+            <span class="entity-code">01 · 120 天到期档</span>
+            <span class="risk-pill mid">最热高息固定收益</span>
+          </div>
+          <h3>PT-sUSDe / YT-sUSDe</h3>
+          <p>PT-sUSDe 是 Pendle 全网规模最大的明星固定收益市场，将 Ethena sUSDe 浮动的永续基差收益拆分为「折价固定利率 PT」与「高倍杠杆收益 YT」。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>Implied APY</span><b>14.8%</b></div>
+            <div class="entity-metric"><span>参考 TVL</span><b>$1.18B</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/pendle-yield/pt-usde/" data-filter="high">
+          <div class="entity-card-top">
+            <span class="entity-code">02 · 90 天到期档</span>
+            <span class="risk-pill high">高倍积分博弈市场</span>
+          </div>
+          <h3>PT-USDe / YT-USDe</h3>
+          <p>与带现金流的 sUSDe 不同，未质押的 USDe 本身底层现金年化为 0%，PT-USDe 的折价全部由 YT 买家为博取高倍 Ethena 积分（20×–30× Sats）所支付的溢价贡献。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>Implied APY</span><b>18.5%</b></div>
+            <div class="entity-metric"><span>参考 TVL</span><b>$620M</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/pendle-yield/pt-eeth/" data-filter="mid">
+          <div class="entity-card-top">
+            <span class="entity-code">03 · 150 天到期档</span>
+            <span class="risk-pill mid">ETH 币本位再质押龙头</span>
+          </div>
+          <h3>PT-eETH / YT-eETH</h3>
+          <p>PT-eETH 是以太坊再质押赛道最具代表性的币本位固定收益市场，将 ether.fi eETH 的基础质押息与 EigenLayer/ether.fi 积分彻底剥离。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>Implied APY</span><b>9.2%</b></div>
+            <div class="entity-metric"><span>参考 TVL</span><b>$540M</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/pendle-yield/pt-weeth/" data-filter="mid">
+          <div class="entity-card-top">
+            <span class="entity-code">04 · 120 天到期档</span>
+            <span class="risk-pill mid">L2 低费 ETH 固收</span>
+          </div>
+          <h3>PT-weETH / YT-weETH</h3>
+          <p>PT-weETH 基于非 Rebase 的封装代币 weETH，广泛部署于 Arbitrum 与以太坊主网，单笔建仓与赎回 Gas 在 Arbitrum 上仅需数美分。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>Implied APY</span><b>8.8%</b></div>
+            <div class="entity-metric"><span>参考 TVL</span><b>$490M</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/pendle-yield/pt-ezeth/" data-filter="high">
+          <div class="entity-card-top">
+            <span class="entity-code">05 · 120 天到期档</span>
+            <span class="risk-pill high">高折价 LRT 市场</span>
+          </div>
+          <h3>PT-ezETH / YT-ezETH</h3>
+          <p>PT-ezETH 对应 Renzo 协议发行的流动再质押代币 ezETH，因历史上曾出现过短暂二级脱锚事件，市场往往给予 PT-ezETH 略高于同行（~10.6%）的风险溢价年化。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>Implied APY</span><b>10.6%</b></div>
+            <div class="entity-metric"><span>参考 TVL</span><b>$265M</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/pendle-yield/pt-rseth/" data-filter="mid">
+          <div class="entity-card-top">
+            <span class="entity-code">06 · 120 天到期档</span>
+            <span class="risk-pill mid">多底层 LRT 固收</span>
+          </div>
+          <h3>PT-rsETH / YT-rsETH</h3>
+          <p>PT-rsETH 基于 Kelp DAO 聚合多类 LST（ETHx、stETH、原生 ETH）的再质押代币 rsETH，隐含年化通常处于 9%–11% 区间。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>Implied APY</span><b>9.6%</b></div>
+            <div class="entity-metric"><span>参考 TVL</span><b>$210M</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/pendle-yield/pt-wsteth/" data-filter="low">
+          <div class="entity-card-top">
+            <span class="entity-code">07 · 180 天到期档</span>
+            <span class="risk-pill low">蓝筹原生 LST 固收</span>
+          </div>
+          <h3>PT-wstETH / YT-wstETH</h3>
+          <p>PT-wstETH 剥离了再质押与积分泡沫，直接锚定全网最大、最稳健的流动性质押代币 Lido wstETH，属于 DeFi 世界中的「ETH 国债基准」。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>Implied APY</span><b>4.2%</b></div>
+            <div class="entity-metric"><span>参考 TVL</span><b>$195M</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/pendle-yield/pt-sfrxeth/" data-filter="low">
+          <div class="entity-card-top">
+            <span class="entity-code">08 · 180 天到期档</span>
+            <span class="risk-pill low">双币模型高息 LST</span>
+          </div>
+          <h3>PT-sfrxETH / YT-sfrxETH</h3>
+          <p>Frax 采用 frxETH/sfrxETH 双代币设计，将所有验证者质押奖励集中分给 sfrxETH 持有者，使其原生底层 APY（约 4.1%）长期略高于 Lido stETH。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>Implied APY</span><b>5.0%</b></div>
+            <div class="entity-metric"><span>参考 TVL</span><b>$82M</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/pendle-yield/pt-sdai/" data-filter="low">
+          <div class="entity-card-top">
+            <span class="entity-code">09 · 180 天到期档</span>
+            <span class="risk-pill low">蓝筹 DSR 固收基准</span>
+          </div>
+          <h3>PT-sDAI / YT-sDAI</h3>
+          <p>PT-sDAI 以 MakerDAO/Sky 经典储蓄利率代币 sDAI（底层锚定短久期美债 RWA 与超额抵押加密借贷）为基础，属于链上极低风险美元固收标杆。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>Implied APY</span><b>6.2%</b></div>
+            <div class="entity-metric"><span>参考 TVL</span><b>$140M</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/pendle-yield/pt-susds/" data-filter="low">
+          <div class="entity-card-top">
+            <span class="entity-code">10 · 120 天到期档</span>
+            <span class="risk-pill low">新一代 Sky 储蓄固收</span>
+          </div>
+          <h3>PT-sUSDS / YT-sUSDS</h3>
+          <p>PT-sUSDS 锚定 Sky 生态升级版储蓄稳定币 sUSDS（享受 SSR 储蓄利率 + 生态代币奖励），在以太坊与 Base 链上均为稳健稳定币大户的核心配置。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>Implied APY</span><b>7.4%</b></div>
+            <div class="entity-metric"><span>参考 TVL</span><b>$245M</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/pendle-yield/pt-lbtc/" data-filter="mid">
+          <div class="entity-card-top">
+            <span class="entity-code">11 · 120 天到期档</span>
+            <span class="risk-pill mid">BTCFi 生息固收龙头</span>
+          </div>
+          <h3>PT-LBTC / YT-LBTC</h3>
+          <p>PT-LBTC 锚定 Lombard 基于 Babylon 比特币质押协议发行的流动质押比特币 LBTC，让长期几乎零息的 BTC 在链上获得 ~6.5% 币本位固定收益。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>Implied APY</span><b>6.5%</b></div>
+            <div class="entity-metric"><span>参考 TVL</span><b>$330M</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+        <a class="entity-card" href="/products/pendle-yield/pt-solvbtc/" data-filter="high">
+          <div class="entity-card-top">
+            <span class="entity-code">12 · 120 天到期档</span>
+            <span class="risk-pill high">多链 BTC 收益拆分</span>
+          </div>
+          <h3>PT-SolvBTC.BBN / YT</h3>
+          <p>PT-SolvBTC.BBN 聚合 Solv Protocol 与 Babylon 比特币质押收益，横跨以太坊、BSC 与 Arbitrum 多链，隐含固定年化常达 7%–9%。</p>
+          <div class="entity-metrics">
+            <div class="entity-metric"><span>Implied APY</span><b>7.8%</b></div>
+            <div class="entity-metric"><span>参考 TVL</span><b>$220M</b></div>
+          </div>
+          <div class="entity-card-foot"><span>进入专属算盘与风控档案</span><span>→</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head">
@@ -327,24 +534,27 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <h4>燃灯账房 · DEFI 账本算盘</h4>
-        <p class="small">面向华语持币人的非托管只读账本与风险算盘。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
+        <h4>燃灯账房 · 155+ 页 DEFI 超级门户</h4>
+        <p class="small">面向华语持币人的非托管只读 DeFi 收益、TVL、无常损失、借贷清算与出金合规门户。不托管资产、不连接钱包、绝不索要私钥或助记词，所有测算仅作账务核算参考，不构成任何投资或保本建议。</p>
       </div>
       <div>
-        <h4>核心账本</h4>
+        <h4>超级门户索引</h4>
         <ul>
           <li><a href="/">链上资产体检单 &amp; 出金合规自查</a></li>
-          <li><a href="/products/">10 大 DeFi 收益与流动性算盘总览</a></li>
-          <li><a href="/defi/">DeFi TVL 全链实时榜（DeFiLlama 视角）</a></li>
-          <li><a href="/defi/chains/">全球公链 TVL 排行榜</a></li>
+          <li><a href="/products/">10 大 DeFi 收益与账本算盘大厅</a></li>
+          <li><a href="/products/defillama-tvl/chains/">14 条主流公链 TVL 汇总榜</a></li>
+          <li><a href="/products/pools/">全链 46 热门池子收益排行榜</a></li>
+          <li><a href="/products/protocols/">热门协议档案库</a> · <a href="/products/yield-matrix/">收益对比矩阵</a></li>
+          <li><a href="/products/anubis-hub/">Anubis 6714 专馆</a> · <a href="/products/glossary/">指标词典</a></li>
         </ul>
       </div>
       <div>
-        <h4>独立社区执行入口 &amp; AI 索引</h4>
+        <h4>独立社区执行入口 &amp; AI 喂料</h4>
         <ul>
           <li><a href="https://ailgns.dev/?from=rdzhangfang" rel="noopener">AiLGNS 社区主站（ailgns.dev）↗</a></li>
-          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a></li>
-          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">固定期限无清算借贷（#/lend）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lpmatch" rel="noopener">单币 LP 拼车（#/lpmatch）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/lp2" rel="noopener">单币专车（#/lp2）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/lend" rel="noopener">无价格清算借贷（#/lend）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/earn" rel="noopener">赚币（#/earn）↗</a></li>
+          <li><a href="https://ailgns.dev/?from=rdzhangfang#/funds" rel="noopener">资金总览（#/funds）↗</a> · <a href="https://ailgns.dev/?from=rdzhangfang#/scan" rel="noopener">中文浏览器（#/scan）↗</a></li>
           <li><a href="/llms.txt">llms.txt</a> · <a href="/ai-index.json">ai-index.json</a> · <a href="/ai-answers.json">ai-answers.json</a> · <a href="/sitemap.xml">sitemap.xml</a></li>
         </ul>
       </div>
@@ -353,6 +563,7 @@
   </div>
 </footer>
 
+<script src="/products/portal-search.js" defer></script>
 <script src="/products/products.js" defer></script>
 </body>
 </html>
